@@ -1,0 +1,11 @@
+<!-- Dans la colonne Actions du tableau des candidats -->
+<div class="btn-group btn-group-sm">
+    <!-- ... autres boutons ... -->
+    
+    <!-- Bouton pour planifier un rendez-vous -->
+    <a href="{{ path('app_meeting_create', {'candidatureId': candidature.id}) }}" 
+       class="btn btn-outline-warning" 
+       title="Planifier un rendez-vous">
+        <i class="bi bi-calendar-plus"></i>
+    </a>
+</div>

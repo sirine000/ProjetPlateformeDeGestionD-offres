@@ -1,0 +1,124 @@
+{% extends 'baseCandidat.html.twig' %}
+
+{% block title %}Créer un nouveau CV{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-center cv-form-container">
+        <div class="cv-container col-12 col-md-8">
+      
+            <h1 class="text-center">Créer un nouveau CV</h1>
+
+            {{ form_start(form, {'attr': {'class': 'cv-form'}}) }}
+            <div class="cv-section p-4 shadow-sm rounded">
+                <h2>Informations personnelles</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.photoFile, {'label': 'Nouvelle photo (JPG/PNG)', 'attr': {'class': 'form-control'}}) }}
+                        {{ form_row(form.posteRerchercher, {'label': 'Poste recherché', 'attr': {'class': 'form-control'}}) }}
+                        {{ form_row(form.descriptionPoste, {'label': 'Description ...', 'attr': {'class': 'form-control'}}) }}
+                        {{ form_row(form.TypeEmploi, {'label': 'Type d\'emploi', 'attr': {'class': 'form-control'}}) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.loisirs, {'label': 'Loisirs', 'attr': {'class': 'form-control'}}) }}
+                        {{ form_row(form.adresse, {'label': 'Adresse', 'attr': {'class': 'form-control'}}) }}
+                        {{ form_row(form.tel, {'label': 'Téléphone', 'attr': {'class': 'form-control'}}) }}
+                        {{ form_row(form.langue, {'label': 'Langue', 'attr': {'class': 'form-control'}}) }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="cv-section mt-4 p-4 shadow-sm rounded">
+                <h2>Expériences Professionnelles</h2>
+                <div class="experiences" data-prototype="{{ form_widget(form.experiences.vars.prototype)|e('html_attr') }}">
+                    {% for experience in form.experiences %}
+                        <div class="experience p-3 bg-light border-left border-primary mt-3">
+                            {{ form_row(experience.nomEntreprisee, {'label': 'Entreprise', 'attr': {'class': 'form-control'}}) }}
+                            {{ form_row(experience.TitrePoste, {'label': 'Titre du poste', 'attr': {'class': 'form-control'}}) }}
+                            {{ form_row(experience.DateDebut, {'label': 'Date de début', 'attr': {'class': 'form-control'}}) }}
+                            {{ form_row(experience.dateFin, {'label': 'Date de fin', 'attr': {'class': 'form-control', 'placeholder': 'Laisser vide si en cours'}}) }}
+                            <button type="button" class="btn btn-danger btn-sm remove-experience mt-2"><i class="fas fa-trash"></i> Supprimer</button>
+                        </div>
+                    {% endfor %}
+                </div>
+                <button type="button" class="btn btn-success btn-sm add-experience mt-3"><i class="fas fa-plus"></i> Ajouter une expérience</button>
+            </div>
+
+            <div class="cv-section mt-4 p-4 shadow-sm rounded">
+                <h2>Formations</h2>
+                <div class="educations" data-prototype="{{ form_widget(form.educations.vars.prototype)|e('html_attr') }}">
+                    {% for education in form.educations %}
+                        <div class="education p-3 bg-light border-left border-primary mt-3">
+                            {{ form_row(education.specialite, {'label': 'Spécialité', 'attr': {'class': 'form-control'}}) }}
+                            {{ form_row(education.ecole, {'label': 'École', 'attr': {'class': 'form-control'}}) }}
+                            {{ form_row(education.dateDebut, {'label': 'Date de début', 'attr': {'class': 'form-control'}}) }}
+                            {{ form_row(education.dateFin, {'label': 'Date de fin', 'attr': {'class': 'form-control'}}) }}
+                            {{ form_row(education.diplome, {'label': 'Diplôme', 'attr': {'class': 'form-control'}}) }}
+                            <button type="button" class="btn btn-danger btn-sm remove-education mt-2"><i class="fas fa-trash"></i> Supprimer</button>
+                        </div>
+                    {% endfor %}
+                </div>
+                <button type="button" class="btn btn-success btn-sm add-education mt-3"><i class="fas fa-plus"></i> Ajouter une formation</button>
+            </div>
+
+            <div class="mt-4 text-center">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Enregistrer</button>
+                <a href="{{ path('app_cv_index') }}" class="btn btn-secondary ms-2"><i class="fas fa-arrow-left"></i> Retour</a>
+            </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const experienceContainer = document.querySelector('.experiences');
+            const addExperienceButton = document.querySelector('.add-experience');
+            addExperienceButton.addEventListener('click', function() {
+                if (experienceContainer.children.length >= 10) {
+                    alert('Vous avez atteint la limite de 10 expériences.');
+                    return;
+                }
+                const prototype = experienceContainer.dataset.prototype;
+                const index = experienceContainer.children.length;
+                const newForm = prototype.replace(/__name__/g, index);
+                const div = document.createElement('div');
+                div.classList.add('experience', 'p-3', 'bg-light', 'border-left', 'border-primary', 'mt-3', 'added');
+                div.innerHTML = newForm + '<button type="button" class="btn btn-danger btn-sm remove-experience mt-2"><i class="fas fa-trash"></i> Supprimer</button>';
+                experienceContainer.appendChild(div);
+                setTimeout(() => div.classList.remove('added'), 1000);
+            });
+
+            experienceContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-experience') || e.target.closest('.remove-experience')) {
+                    if (confirm('Voulez-vous vraiment supprimer cette expérience ?')) {
+                        e.target.closest('.experience').remove();
+                    }
+                }
+            });
+
+            const educationContainer = document.querySelector('.educations');
+            const addEducationButton = document.querySelector('.add-education');
+            addEducationButton.addEventListener('click', function() {
+                if (educationContainer.children.length >= 10) {
+                    alert('Vous avez atteint la limite de 10 formations.');
+                    return;
+                }
+                const prototype = educationContainer.dataset.prototype;
+                const index = educationContainer.children.length;
+                const newForm = prototype.replace(/__name__/g, index);
+                const div = document.createElement('div');
+                div.classList.add('education', 'p-3', 'bg-light', 'border-left', 'border-primary', 'mt-3', 'added');
+                div.innerHTML = newForm + '<button type="button" class="btn btn-danger btn-sm remove-education mt-2"><i class="fas fa-trash"></i> Supprimer</button>';
+                educationContainer.appendChild(div);
+                setTimeout(() => div.classList.remove('added'), 1000);
+            });
+
+            educationContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-education') || e.target.closest('.remove-education')) {
+                    if (confirm('Voulez-vous vraiment supprimer cette formation ?')) {
+                        e.target.closest('.education').remove();
+                    }
+                }
+            });
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,1038 @@
+{% extends 'baseRecruteur.html.twig' %}
+
+{% block title %}Calendrier des rendez-vous{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+<style>
+    /* Styles pour centrer le calendrier */
+    .calendar-container {
+        max-width: 1400px;
+        width: 100%;
+margin: 80px auto 0 80%;
+    }
+    
+    .fc .fc-toolbar {
+        justify-content: center;
+    }
+    
+    .fc .fc-toolbar-title {
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+    
+    .fc-header-toolbar {
+        margin-bottom: 1.5em !important;
+    }
+    
+    .fc .fc-button {
+        border-radius: 6px;
+    }
+    
+    .fc .fc-view-harness {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4 calendar-container">
+    <!-- Messages flash -->
+    <div class="row mb-4">
+        <div class="col-12">
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-circle me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Header avec bouton d'ajout -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-1">
+                        <i class="bi bi-calendar-event text-primary me-2"></i>
+                        Calendrier des entretiens
+                    </h1>
+                    <p class="text-muted mb-0">Gérez vos rendez-vous avec les candidats</p>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary" id="newMeetingBtn">
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Nouveau rendez-vous
+                    </button>
+                    <a href="{{ path('app_offre_index') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-briefcase me-2"></i>
+                        Mes offres
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistiques rapides -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card bg-primary text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0" id="plannedCount">0</h4>
+                            <p class="mb-0">Planifiés</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-clock display-6 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card bg-success text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0" id="confirmedCount">0</h4>
+                            <p class="mb-0">Confirmés</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-check-circle display-6 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card bg-warning text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0" id="todayCount">0</h4>
+                            <p class="mb-0">Aujourd'hui</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-calendar-day display-6 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card bg-info text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0" id="totalCount">0</h4>
+                            <p class="mb-0">Total</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-calendar-week display-6 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contrôles du calendrier -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body py-3">
+                    <div class="row g-3 align-items-center justify-content-center">
+                        <div class="col-md-3">
+                            <div class="btn-group w-100">
+                                <button type="button" class="btn btn-outline-primary" id="todayBtn">
+                                    <i class="bi bi-calendar-day me-2"></i>Aujourd'hui
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="prevBtn" title="Précédent">
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="nextBtn" title="Suivant">
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="viewSelector">
+                                <option value="timeGridWeek">Vue semaine</option>
+                                <option value="timeGridDay">Vue jour</option>
+                                <option value="dayGridMonth">Vue mois</option>
+                                <option value="listWeek">Liste</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="statusFilter">
+                                <option value="all">Tous les statuts</option>
+                                <option value="planned">Planifiés</option>
+                                <option value="confirmed">Confirmés</option>
+                                <option value="cancelled">Annulés</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white">
+                                    <i class="bi bi-search text-muted"></i>
+                                </span>
+                                <input type="text" class="form-control" id="searchMeetings" placeholder="Rechercher...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendrier -->
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-0">
+                    <div id="calendar" style="min-height: 600px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Légende -->
+    <div class="row mt-3 justify-content-center">
+        <div class="col-12 text-center">
+            <div class="d-flex flex-wrap gap-4 align-items-center justify-content-center">
+                <span class="text-muted">Légende :</span>
+                <div class="d-flex align-items-center">
+                    <div class="color-indicator bg-primary me-2" style="width: 16px; height: 16px; border-radius: 3px;"></div>
+                    <small>Planifié</small>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="color-indicator bg-success me-2" style="width: 16px; height: 16px; border-radius: 3px;"></div>
+                    <small>Confirmé</small>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="color-indicator bg-danger me-2" style="width: 16px; height: 16px; border-radius: 3px;"></div>
+                    <small>Annulé</small>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="color-indicator bg-secondary me-2" style="width: 16px; height: 16px; border-radius: 3px;"></div>
+                    <small>Terminé</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal pour ajouter un rendez-vous -->
+<div class="modal fade" id="addMeetingModal" tabindex="-1" aria-labelledby="addMeetingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="addMeetingModalLabel">
+                    <i class="bi bi-calendar-plus me-2"></i>
+                    Nouveau rendez-vous
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="quickMeetingForm" action="{{ path('app_meeting_quick_create') }}" method="POST">
+                    <input type="hidden" name="_token" value="{{ csrf_token('meeting_create') }}">
+                    
+                    <div class="row g-3">
+                        <!-- Candidat -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold required">Candidat</label>
+                            <select class="form-select" name="candidatureId" required id="candidateSelect">
+                                <option value="">Choisir un candidat...</option>
+                                {% for offre in offres %}
+                                    {% if candidaturesParOffre[offre.id] is defined %}
+                                        <optgroup label="{{ offre.nomOffre }} - {{ offre.entreprise }}">
+                                            {% for candidature in candidaturesParOffre[offre.id] %}
+                                                {% if candidature.status != 'refusée' and candidature.candidat %}
+                                                    <option value="{{ candidature.id }}">
+                                                        {{ candidature.candidat.nomEtPrenom }} - {{ candidature.candidat.email }}
+                                                    </option>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </optgroup>
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Sélectionnez un candidat parmi vos offres
+                            </div>
+                        </div>
+
+                        <!-- Type d'entretien -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold required">Type d'entretien</label>
+                            <select class="form-select" name="meetingType" required>
+                                <option value="">Choisir le type...</option>
+                                <option value="Entretien téléphonique">Entretien téléphonique</option>
+                                <option value="Entretien technique">Entretien technique</option>
+                                <option value="Entretien RH">Entretien RH</option>
+                                <option value="Entretien final">Entretien final</option>
+                                <option value="Réunion de suivi">Réunion de suivi</option>
+                            </select>
+                        </div>
+
+                        <!-- Date et heure -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold required">Date</label>
+                            <input type="date" class="form-control" name="meetingDate" required 
+                                   min="{{ 'now'|date('Y-m-d') }}" id="meetingDateInput">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold required">Heure de début</label>
+                            <select class="form-select" name="startTime" required id="startTimeSelect">
+                                <option value="">Choisir l'heure...</option>
+                                {% for hour in 8..20 %}
+                                    {% for minute in ['00', '15', '30', '45'] %}
+                                        <option value="{{ "%02d"|format(hour) }}:{{ minute }}">
+                                            {{ "%02d"|format(hour) }}:{{ minute }}
+                                        </option>
+                                    {% endfor %}
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold required">Durée</label>
+                            <select class="form-select" name="duration" required id="durationSelect">
+                                <option value="30">30 minutes</option>
+                                <option value="45">45 minutes</option>
+                                <option value="60" selected>1 heure</option>
+                                <option value="90">1 heure 30</option>
+                                <option value="120">2 heures</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Heure de fin</label>
+                            <input type="text" class="form-control" id="endTimeDisplay" readonly>
+                            <input type="hidden" name="endTime" id="endTimeInput">
+                        </div>
+
+                        <!-- Lien de réunion -->
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Lien de la réunion</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-link-45deg"></i>
+                                </span>
+                                <input type="url" class="form-control" name="meetingLink" 
+                                       placeholder="https://meet.google.com/xxx-xxxx-xxx ou https://teams.microsoft.com/...">
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Notes supplémentaires</label>
+                            <textarea class="form-control" name="description" rows="3" 
+                                      placeholder="Objectifs de l'entretien, points à aborder..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Aperçu rapide -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="card-title">
+                                        <i class="bi bi-eye me-2"></i>Aperçu du rendez-vous
+                                    </h6>
+                                    <div id="meetingPreview" class="text-muted">
+                                        Renseignez les informations pour voir l'aperçu...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-1"></i>Annuler
+                </button>
+                <button type="button" class="btn btn-success" id="submitMeetingBtn">
+                    <i class="bi bi-calendar-check me-1"></i>Planifier le rendez-vous
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de détails du rendez-vous -->
+<div class="modal fade" id="meetingDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="meetingDetailTitle"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="meetingDetailContent">
+                    <!-- Contenu chargé dynamiquement -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x me-1"></i>Fermer
+                </button>
+                <div class="btn-group">
+                    <a href="#" id="editMeetingBtn" class="btn btn-primary">
+                        <i class="bi bi-pencil me-1"></i>Modifier
+                    </a>
+                    <a href="#" id="cancelMeetingBtn" class="btn btn-outline-danger">
+                        <i class="bi bi-calendar-x me-1"></i>Annuler
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.calendar-container {
+    margin: 80px auto 0 auto; /* Margin-top de 80px pour descendre le contenu */
+    padding: 20px;
+    max-width: 1400px;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border-radius: 0.75rem;
+}
+
+#calendar {
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.fc-event {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.fc-day-today {
+    background-color: rgba(13, 110, 253, 0.05) !important;
+}
+
+.color-indicator {
+    border: 2px solid #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin: -8px 0 0 -8px;
+    border: 2px solid transparent;
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 1s ease infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0turn); }
+    100% { transform: rotate(1turn); }
+}
+
+/* Styles pour centrer le calendrier */
+.fc .fc-toolbar {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fc .fc-toolbar-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 15px;
+}
+
+.fc-header-toolbar {
+    margin-bottom: 1.5em !important;
+}
+
+.fc .fc-button {
+    border-radius: 6px;
+}
+
+.fc .fc-view-harness {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .calendar-container {
+        padding: 10px;
+        margin: 60px auto 0 auto; /* Margin-top réduit sur mobile */
+    }
+    
+    .fc .fc-toolbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .fc .fc-toolbar-title {
+        font-size: 1.2rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/fr.js'></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM chargé - initialisation du calendrier');
+
+    let calendar; // Déclarer calendar en scope global
+
+    // Initialisation du calendrier
+    function initCalendar() {
+        const calendarEl = document.getElementById('calendar');
+        calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'timeGridWeek',
+            locale: 'fr',
+            timeZone: 'Europe/Paris',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'timeGridWeek,timeGridDay,dayGridMonth,listWeek'
+            },
+            events: function(fetchInfo, successCallback, failureCallback) {
+                fetch('{{ path('app_meeting_api_events') }}')
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Erreur HTTP: ' + response.status);
+                        }
+                        return response.json();
+                    })
+                    .then(events => {
+                        console.log('Événements chargés:', events);
+                        successCallback(events);
+                        // Mettre à jour les statistiques après le chargement des événements
+                        updateCalendarStats(events);
+                    })
+                    .catch(error => {
+                        console.error('Erreur lors du chargement des événements:', error);
+                        failureCallback(error);
+                        showAlert('Erreur lors du chargement des rendez-vous', 'error');
+                    });
+            },
+            eventClick: function(info) {
+                console.log('Événement cliqué:', info.event);
+                showMeetingDetails(info.event);
+            },
+            navLinks: true,
+            businessHours: {
+                daysOfWeek: [1, 2, 3, 4, 5],
+                startTime: '08:00',
+                endTime: '20:00',
+            },
+            slotMinTime: '07:00:00',
+            slotMaxTime: '22:00:00',
+            allDaySlot: false,
+            nowIndicator: true,
+            height: 'auto',
+            dayMaxEvents: true,
+            eventTimeFormat: {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            },
+            loading: function(isLoading) {
+                if (isLoading) {
+                    console.log('Chargement des événements...');
+                } else {
+                    console.log('Événements chargés');
+                }
+            }
+        });
+
+        calendar.render();
+        console.log('Calendrier initialisé');
+    }
+
+    // Initialiser le calendrier
+    initCalendar();
+
+    // Gestion du bouton "Nouveau rendez-vous"
+    const newMeetingBtn = document.getElementById('newMeetingBtn');
+    if (newMeetingBtn) {
+        newMeetingBtn.addEventListener('click', function() {
+            console.log('Bouton Nouveau rendez-vous cliqué');
+            // Ouvrir le modal manuellement
+            const modal = new bootstrap.Modal(document.getElementById('addMeetingModal'));
+            modal.show();
+        });
+    }
+
+    // Navigation du calendrier
+    document.getElementById('todayBtn').addEventListener('click', () => {
+        calendar.today();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+        calendar.prev();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+        calendar.next();
+    });
+
+    // Filtres
+    document.getElementById('viewSelector').addEventListener('change', function() {
+        calendar.changeView(this.value);
+    });
+
+    document.getElementById('statusFilter').addEventListener('change', function() {
+        console.log('Filtre appliqué:', this.value);
+        calendar.refetchEvents();
+    });
+
+    // Recherche
+    document.getElementById('searchMeetings').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        // Implémentation basique de la recherche
+        if (searchTerm.length > 2) {
+            console.log('Recherche:', searchTerm);
+            // Vous pouvez implémenter une recherche plus avancée ici
+        }
+    });
+
+    // Calcul de l'heure de fin
+    function calculateEndTime() {
+        const startTime = document.getElementById('startTimeSelect').value;
+        const duration = parseInt(document.getElementById('durationSelect').value);
+        
+        if (startTime && duration) {
+            const [hours, minutes] = startTime.split(':').map(Number);
+            const startDate = new Date();
+            startDate.setHours(hours, minutes, 0, 0);
+            
+            const endDate = new Date(startDate.getTime() + duration * 60000);
+            const endTime = endDate.toTimeString().substring(0, 5);
+            
+            document.getElementById('endTimeDisplay').value = endTime;
+            document.getElementById('endTimeInput').value = endTime;
+            
+            updateMeetingPreview();
+        }
+    }
+
+    // Écouteurs pour le calcul de l'heure de fin
+    document.getElementById('startTimeSelect').addEventListener('change', calculateEndTime);
+    document.getElementById('durationSelect').addEventListener('change', calculateEndTime);
+    document.getElementById('meetingDateInput').addEventListener('change', updateMeetingPreview);
+    document.getElementById('candidateSelect').addEventListener('change', updateMeetingPreview);
+    document.querySelector('select[name="meetingType"]').addEventListener('change', updateMeetingPreview);
+
+    // Mise à jour de l'aperçu
+    function updateMeetingPreview() {
+        const candidateSelect = document.getElementById('candidateSelect');
+        const meetingType = document.querySelector('select[name="meetingType"]')?.value;
+        const meetingDate = document.getElementById('meetingDateInput')?.value;
+        const startTime = document.getElementById('startTimeSelect')?.value;
+        const candidateText = candidateSelect?.options[candidateSelect?.selectedIndex]?.text || 'Non sélectionné';
+        
+        let preview = '';
+        if (candidateSelect?.value && meetingType && meetingDate && startTime) {
+            const date = new Date(meetingDate + 'T' + startTime);
+            preview = `
+                <div class="row">
+                    <div class="col-6">
+                        <strong>Candidat:</strong> ${candidateText.split(' - ')[0]}
+                    </div>
+                    <div class="col-6">
+                        <strong>Type:</strong> ${meetingType}
+                    </div>
+                    <div class="col-6">
+                        <strong>Date:</strong> ${date.toLocaleDateString('fr-FR')}
+                    </div>
+                    <div class="col-6">
+                        <strong>Heure:</strong> ${startTime} - ${document.getElementById('endTimeDisplay').value}
+                    </div>
+                </div>
+            `;
+        } else {
+            preview = 'Renseignez les informations pour voir l\'aperçu...';
+        }
+        
+        const previewElement = document.getElementById('meetingPreview');
+        if (previewElement) {
+            previewElement.innerHTML = preview;
+        }
+    }
+
+    // Fonction pour valider et formater les dates
+    function validateAndFormatDates() {
+        const meetingDate = document.getElementById('meetingDateInput').value;
+        const startTime = document.getElementById('startTimeSelect').value;
+        const endTime = document.getElementById('endTimeInput').value;
+
+        if (!meetingDate || !startTime || !endTime) {
+            showAlert('Veuillez remplir tous les champs de date et heure', 'error');
+            return null;
+        }
+
+        // S'assurer du format ISO complet
+        const startDateTime = meetingDate + 'T' + startTime + ':00';
+        const endDateTime = meetingDate + 'T' + endTime + ':00';
+
+        // Validation supplémentaire
+        const start = new Date(startDateTime);
+        const end = new Date(endDateTime);
+        
+        if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+            showAlert('Format de date ou heure invalide', 'error');
+            return null;
+        }
+
+        if (end <= start) {
+            showAlert('L\'heure de fin doit être après l\'heure de début', 'error');
+            return null;
+        }
+
+        return { startDateTime, endDateTime };
+    }
+
+    // Gestion de la soumission du formulaire
+    const submitBtn = document.getElementById('submitMeetingBtn');
+    if (submitBtn) {
+        submitBtn.addEventListener('click', async function() {
+            console.log('Bouton de soumission cliqué');
+            const form = document.getElementById('quickMeetingForm');
+            
+            if (!form) {
+                console.error('Formulaire non trouvé');
+                return;
+            }
+
+            // Validation
+            if (!form.checkValidity()) {
+                console.log('Formulaire invalide');
+                form.reportValidity();
+                return;
+            }
+
+            // Valider et formater les dates
+            const dateTimes = validateAndFormatDates();
+            if (!dateTimes) {
+                return;
+            }
+
+            console.log('Dates envoyées:', dateTimes);
+
+            // État de chargement
+            const originalText = this.innerHTML;
+            this.disabled = true;
+            this.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Création en cours...';
+
+            try {
+                // Créer FormData et ajouter les champs datetime complets
+                const formData = new FormData(form);
+                formData.append('startTime', dateTimes.startDateTime);
+                formData.append('endTime', dateTimes.endDateTime);
+
+                // Soumission AJAX
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erreur réseau: ' + response.status);
+                }
+
+                const data = await response.json();
+                console.log('Réponse reçue:', data);
+
+                if (data.success) {
+                    // Fermer le modal
+                    const modalElement = document.getElementById('addMeetingModal');
+                    const modal = bootstrap.Modal.getInstance(modalElement);
+                    if (modal) {
+                        modal.hide();
+                    }
+
+                    // Afficher message de succès
+                    showAlert(data.message, 'success');
+                    
+                    // Réinitialiser le formulaire
+                    form.reset();
+                    document.getElementById('endTimeDisplay').value = '';
+                    document.getElementById('endTimeInput').value = '';
+                    document.getElementById('meetingPreview').innerHTML = 'Renseignez les informations pour voir l\'aperçu...';
+                    
+                    // FORCER le rechargement complet du calendrier et des statistiques
+                    console.log('Rechargement complet du calendrier...');
+                    calendar.refetchEvents();
+                    
+                    // Afficher les détails du nouveau rendez-vous
+                    if (data.meeting) {
+                        setTimeout(() => {
+                            showNewMeetingDetails(data.meeting);
+                            // Naviguer vers la date du nouveau rendez-vous
+                            calendar.gotoDate(data.meeting.start.split('T')[0]);
+                        }, 1000);
+                    }
+
+                } else {
+                    throw new Error(data.message || 'Erreur inconnue lors de la création');
+                }
+
+            } catch (error) {
+                console.error('Erreur détaillée:', error);
+                showAlert('Erreur lors de la création: ' + error.message, 'error');
+            } finally {
+                this.disabled = false;
+                this.innerHTML = originalText;
+            }
+        });
+    }
+
+    // Fonction pour afficher les détails du NOUVEAU rendez-vous
+    // Fonction pour afficher les détails d'un meeting existant
+async function showMeetingDetails(event) {
+    try {
+        console.log('Chargement des détails pour:', event.id);
+        
+        // Vérifier que l'ID est valide
+        if (!event.id) {
+            console.error('ID d\'événement manquant');
+            showAlert('Impossible de charger les détails: ID manquant', 'error');
+            return;
+        }
+
+        const response = await fetch(`/meeting/${event.id}/details`);
+        if (!response.ok) {
+            throw new Error('Erreur HTTP: ' + response.status);
+        }
+        
+        const html = await response.text();
+        
+        // Vérifier que le contenu HTML est valide
+        if (!html || html.trim() === '') {
+            throw new Error('Contenu des détails vide');
+        }
+        
+        document.getElementById('meetingDetailContent').innerHTML = html;
+        document.getElementById('meetingDetailTitle').textContent = event.title || 'Détails du rendez-vous';
+        
+        // Mettre à jour les liens d'action
+        const editBtn = document.getElementById('editMeetingBtn');
+        const cancelBtn = document.getElementById('cancelMeetingBtn');
+        
+        if (editBtn) editBtn.href = `/meeting/${event.id}/edit`;
+        if (cancelBtn) cancelBtn.href = `/meeting/${event.id}/cancel`;
+        
+        // Ouvrir le modal des détails
+        const detailModalElement = document.getElementById('meetingDetailModal');
+        if (detailModalElement) {
+            const detailModal = new bootstrap.Modal(detailModalElement);
+            detailModal.show();
+            console.log('Modal des détails ouvert avec succès');
+        } else {
+            throw new Error('Élément modal non trouvé');
+        }
+        
+    } catch (error) {
+        console.error('Erreur lors du chargement des détails:', error);
+        
+        // Afficher un message d'erreur dans le modal
+        document.getElementById('meetingDetailContent').innerHTML = `
+            <div class="alert alert-danger">
+                <h5><i class="bi bi-exclamation-triangle me-2"></i>Erreur</h5>
+                <p class="mb-0">Impossible de charger les détails du rendez-vous.</p>
+                <small>${error.message}</small>
+            </div>
+        `;
+        
+        document.getElementById('meetingDetailTitle').textContent = 'Erreur';
+        
+        // Ouvrir le modal malgré l'erreur
+        const detailModalElement = document.getElementById('meetingDetailModal');
+        if (detailModalElement) {
+            const detailModal = new bootstrap.Modal(detailModalElement);
+            detailModal.show();
+        }
+    }
+}
+
+    // Fonction pour afficher les détails d'un meeting existant
+    async function showMeetingDetails(event) {
+        try {
+            console.log('Chargement des détails pour:', event.id);
+            const response = await fetch(`/meeting/${event.id}/details`);
+            if (!response.ok) {
+                throw new Error('Erreur HTTP: ' + response.status);
+            }
+            const html = await response.text();
+            
+            document.getElementById('meetingDetailContent').innerHTML = html;
+            document.getElementById('meetingDetailTitle').textContent = event.title;
+            
+            // Mettre à jour les liens d'action
+            document.getElementById('editMeetingBtn').href = `/meeting/${event.id}/edit`;
+            document.getElementById('cancelMeetingBtn').href = `/meeting/${event.id}/cancel`;
+            
+            const detailModalElement = document.getElementById('meetingDetailModal');
+            const detailModal = new bootstrap.Modal(detailModalElement);
+            detailModal.show();
+        } catch (error) {
+            console.error('Erreur lors du chargement des détails:', error);
+            showAlert('Erreur lors du chargement des détails', 'error');
+        }
+    }
+
+    // Fonction pour afficher les alertes
+    function showAlert(message, type) {
+        // Supprimer les anciennes alertes
+        document.querySelectorAll('.alert').forEach(alert => alert.remove());
+        
+        const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+        const icon = type === 'success' ? 'bi-check-circle' : 'bi-exclamation-circle';
+        
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert ${alertClass} alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+            <i class="bi ${icon} me-2"></i>${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        const container = document.querySelector('.container-fluid');
+        if (container) {
+            container.insertBefore(alertDiv, container.firstChild);
+        }
+        
+        setTimeout(() => {
+            if (alertDiv.parentNode) {
+                alertDiv.remove();
+            }
+        }, 5000);
+    }
+
+    // Mise à jour des statistiques
+    function updateCalendarStats(events = null) {
+        if (events) {
+            // Utiliser les événements passés en paramètre
+            calculateAndDisplayStats(events);
+        } else {
+            // Charger les événements depuis l'API
+            fetch('{{ path('app_meeting_api_events') }}')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erreur HTTP: ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(events => {
+                    calculateAndDisplayStats(events);
+                })
+                .catch(error => {
+                    console.error('Erreur statistiques:', error);
+                    // Ne pas afficher d'alerte pour éviter les spams
+                    console.log('Erreur lors du chargement des statistiques, réessai dans 5 secondes');
+                    setTimeout(updateCalendarStats, 5000);
+                });
+        }
+    }
+
+    // Calcul et affichage des statistiques
+    function calculateAndDisplayStats(events) {
+        console.log('Calcul des statistiques pour:', events.length, 'événements');
+        
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const todayEnd = new Date(todayStart.getTime() + 24 * 60 * 60 * 1000);
+
+        let planned = 0;
+        let confirmed = 0;
+        let today = 0;
+        let total = events.length;
+
+        events.forEach(event => {
+            // Compter par statut
+            if (event.extendedProps?.status === 'confirmed' || event.backgroundColor === '#28a745') {
+                confirmed++;
+            } else if (event.extendedProps?.status === 'planned' || event.backgroundColor === '#007bff') {
+                planned++;
+            }
+
+            // Compter les événements d'aujourd'hui
+            try {
+                const eventDate = new Date(event.start);
+                if (eventDate >= todayStart && eventDate < todayEnd) {
+                    today++;
+                }
+            } catch (error) {
+                console.error('Erreur date événement:', event.start, error);
+            }
+        });
+
+        console.log('Statistiques calculées:', { planned, confirmed, today, total });
+
+        // Mettre à jour l'interface
+        document.getElementById('plannedCount').textContent = planned;
+        document.getElementById('confirmedCount').textContent = confirmed;
+        document.getElementById('todayCount').textContent = today;
+        document.getElementById('totalCount').textContent = total;
+    }
+
+    // Charger les statistiques initiales
+    updateCalendarStats();
+
+    // Rafraîchir automatiquement toutes les 30 secondes
+    setInterval(() => {
+        console.log('Rafraîchissement automatique du calendrier...');
+        calendar.refetchEvents();
+    }, 30000);
+
+    // Test de débogage Bootstrap
+    console.log('Bootstrap disponible:', typeof bootstrap !== 'undefined');
+    if (typeof bootstrap !== 'undefined') {
+        console.log('Bootstrap.Modal disponible:', typeof bootstrap.Modal !== 'undefined');
+    }
+});
+</script>
+{% endblock %}

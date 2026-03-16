@@ -1,0 +1,13 @@
+controllers:
+    resource:
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute
+# config/routes.yaml
+app_accueil:
+    path: /accueil
+    controller: App\Controller\frontController\loginController::login
+    
+# app_accueil:
+#     path: /accueil
+#     controller: App\Controller\frontController\AccueilController::index

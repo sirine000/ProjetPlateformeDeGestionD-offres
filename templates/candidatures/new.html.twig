@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postuler à l'offre - ProLink</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .main-content {
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0022cf89 0%, #00176aff 100%);
+            min-height: 100vh;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #4b5ba2ff 100%);
+            color: white;
+            padding: 30px;
+            border-bottom: none;
+        }
+        
+        .card-header h1 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 2rem;
+        }
+        
+        .offre-details {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .company-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 3px solid #e2e8f0;
+            padding: 8px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .detail-item i {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            width: 25px;
+            text-align: center;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #4a5568;
+            min-width: 150px;
+        }
+        
+        .detail-value {
+            color: #2d3748;
+            font-weight: 500;
+        }
+        
+        .form-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 15px 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #718096;
+            border: none;
+            padding: 15px 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #4a5568;
+            transform: translateY(-2px);
+        }
+        
+        .char-counter {
+            text-align: right;
+            font-size: 0.875rem;
+            color: #718096;
+            margin-top: 5px;
+        }
+        
+        .char-counter.warning {
+            color: #e53e3e;
+        }
+        
+        .file-upload-area {
+            border: 2px dashed #cbd5e0;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            background: #f7fafc;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .file-upload-area:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+        
+        .file-upload-area.dragover {
+            border-color: #667eea;
+            background: #e6fffa;
+        }
+        
+        .file-upload-area i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .alert-custom {
+            border-radius: 12px;
+            border: none;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .candidat-info {
+            background: linear-gradient(135deg, #fed7e2 0%, #fed7d7 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 15px;
+        }
+        
+        .step.active .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .step-line {
+            flex: 1;
+            height: 3px;
+            background: #e2e8f0;
+            margin: 0 20px;
+        }
+        
+        .step-text {
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .step.active .step-text {
+            color: #667eea;
+        }
+        
+        .file-preview {
+            display: none;
+            margin-top: 15px;
+        }
+        
+        .file-preview.show {
+            display: block;
+        }
+        
+        .custom-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            max-width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px 10px;
+            }
+            
+            .card-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .detail-label {
+                min-width: auto;
+                margin-bottom: 5px;
+            }
+            
+            .step-indicator {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-line {
+                width: 3px;
+                height: 40px;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="{{ path('app_offres') }}">
+                <i class="bi bi-arrow-left me-2"></i>Retour aux offres
+            </a>
+            <div class="navbar-nav ms-auto">
+                {% if app.user %}
+                    <span class="navbar-text">
+                        <i class="bi bi-person-circle me-2"></i>{{ app.user.nomEtPrenom }}
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header text-center">
+                            <h1>
+                                <i class="bi bi-briefcase me-3"></i>
+                                Postuler à l'offre
+                            </h1>
+                        </div>
+                        
+                        <div class="card-body p-4">
+                            <!-- Indicateur d'étapes -->
+                            <div class="step-indicator">
+                                <div class="step active">
+                                    <div class="step-number">1</div>
+                                    <div class="step-text">Détails de l'offre</div>
+                                </div>
+                                <div class="step-line"></div>
+                                <div class="step active">
+                                    <div class="step-number">2</div>
+                                    <div class="step-text">Votre candidature</div>
+                                </div>
+                            </div>
+
+                            <!-- Messages flash -->
+                            {% for message in app.flashes('success') %}
+                                <div class="alert alert-success alert-custom">
+                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+
+                            {% for message in app.flashes('error') %}
+                                <div class="alert alert-danger alert-custom">
+                                    <i class="bi bi-exclamation-circle-fill me-2"></i>
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+
+                            <!-- Section Détails de l'offre -->
+                            {% if offre %}
+                            <div class="offre-details">
+                                <div class="row align-items-center mb-4">
+                                    <div class="col-md-8">
+                                        <h2 class="mb-2" style="color: #2d3748;">{{ offre.nomOffre }}</h2>
+                                        <h4 class="mb-3" style="color: #667eea;">
+                                            <i class="bi bi-building me-2"></i>{{ offre.entreprise }}
+                                        </h4>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        {% if offre.logo %}
+                                            <img src="{{ asset('Uploads/logos/' ~ offre.logo) }}" class="company-logo" alt="Logo {{ offre.entreprise }}">
+                                        {% else %}
+                                            <img src="{{ asset('images/company-logo-placeholder.png') }}" class="company-logo" alt="Logo entreprise">
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="detail-item">
+                                            <i class="bi bi-briefcase"></i>
+                                            <span class="detail-label">Type d'emploi:</span>
+                                            <span class="detail-value">{{ offre.typeEmploi }}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="bi bi-people"></i>
+                                            <span class="detail-label">Postes disponibles:</span>
+                                            <span class="detail-value">{{ offre.nbrePoste }} poste(s)</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="bi bi-geo-alt"></i>
+                                            <span class="detail-label">Localisation:</span>
+                                            <span class="detail-value">{{ offre.adresse }}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="bi bi-cash"></i>
+                                            <span class="detail-label">Salaire:</span>
+                                            <span class="detail-value">{{ offre.renumeration }} DT</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="detail-item">
+                                            <i class="bi bi-clock"></i>
+                                            <span class="detail-label">Expérience:</span>
+                                            <span class="detail-value">{{ offre.experience }}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="bi bi-mortarboard"></i>
+                                            <span class="detail-label">Niveau d'études:</span>
+                                            <span class="detail-value">{{ offre.niveauEtude }}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="bi bi-chat-left-text"></i>
+                                            <span class="detail-label">Langue:</span>
+                                            <span class="detail-value">{{ offre.langue }}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="bi bi-person"></i>
+                                            <span class="detail-label">Genre:</span>
+                                            <span class="detail-value">{{ offre.genre }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Description du poste -->
+                                <div class="mt-4">
+                                    <h5 style="color: #2d3748; border-bottom: 2px solid #667eea; padding-bottom: 10px;">
+                                        <i class="bi bi-file-text me-2"></i>Description du poste
+                                    </h5>
+                                    <p class="mt-3" style="color: #4a5568; line-height: 1.6;">{{ offre.DescriptionPoste }}</p>
+                                </div>
+
+                                <!-- Exigences -->
+                                {% if offre.exigence %}
+                                <div class="mt-4">
+                                    <h5 style="color: #2d3748; border-bottom: 2px solid #667eea; padding-bottom: 10px;">
+                                        <i class="bi bi-list-check me-2"></i>Exigences et compétences
+                                    </h5>
+                                    <p class="mt-3" style="color: #4a5568; line-height: 1.6;">{{ offre.exigence }}</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+
+                            <!-- Informations du candidat -->
+                            {% if candidat %}
+                            <div class="candidat-info">
+                                <h5 class="mb-3">
+                                    <i class="bi bi-person-check me-2"></i>Vos informations
+                                </h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <strong>Nom complet:</strong>
+                                            <p class="mb-0">{{ candidat.nom ?? app.user.nomEtPrenom }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <strong>Email:</strong>
+                                            <p class="mb-0">{{ candidat.email ?? app.user.email }}</p>
+                                        </div>
+                                        <div class="mb-3">
+                                            <strong>Profil:</strong>
+                                            <p class="mb-0">Candidat connecté</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <!-- Formulaire de candidature -->
+                            {% if candidat %}
+                                {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate', 'enctype': 'multipart/form-data'}}) }}
+                                
+                                <div class="form-section">
+                                    <h4 class="mb-4">
+                                        <i class="bi bi-envelope me-2"></i>Lettre de motivation
+                                    </h4>
+                                    
+                                    <div class="mb-4">
+                                        {{ form_label(form.lettreDeMotivation, null, {'label_attr': {'class': 'form-label'}}) }}
+                                        {{ form_widget(form.lettreDeMotivation, {'attr': {
+                                            'class': 'form-control', 
+                                            'rows': 8,
+                                            'placeholder': 'Expliquez pourquoi vous êtes le candidat idéal pour ce poste. Décrivez vos compétences, votre expérience et votre motivation...',
+                                            'maxlength': '2000'
+                                        }}) }}
+                                        <div class="char-counter" id="char-counter">0/2000 caractères</div>
+                                        <div class="form-text text-muted">
+                                            Votre lettre de motivation doit expliquer pourquoi vous êtes le candidat idéal pour ce poste.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h4 class="mb-4">
+                                        <i class="bi bi-file-earmark-pdf me-2"></i>Curriculum Vitae (PDF)
+                                    </h4>
+                                    
+                                    <div class="file-upload-area" id="fileUploadArea">
+                                        <i class="bi bi-cloud-arrow-up"></i>
+                                        <h5>Glissez-déposez ou cliquez pour sélectionner</h5>
+                                        <p class="text-muted">Format PDF uniquement - Taille max: 2MB</p>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        {{ form_widget(form.cheminPdf, {'attr': {
+                                            'class': 'form-control d-none',
+                                            'accept': '.pdf'
+                                        }}) }}
+                                    </div>
+                                    
+                                    <!-- Aperçu du fichier -->
+                                    <div class="file-preview" id="filePreview">
+                                        <div class="alert alert-success d-flex align-items-center">
+                                            <i class="bi bi-file-earmark-pdf-fill text-danger me-3 fs-4"></i>
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-1" id="fileName"></h6>
+                                                <small class="text-muted" id="fileSize"></small>
+                                            </div>
+                                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeFile()">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-text text-muted">
+                                        Téléchargez votre CV au format PDF. Taille maximale: 2MB.
+                                    </div>
+                                    {{ form_errors(form.cheminPdf) }}
+                                </div>
+
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                    <a href="{{ path('app_offres') }}" class="btn btn-secondary me-md-2">
+                                        <i class="bi bi-arrow-left me-1"></i>Annuler
+                                    </a>
+                                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                                        <i class="bi bi-send me-1"></i>Soumettre ma candidature
+                                    </button>
+                                </div>
+                                
+                                {{ form_end(form) }}
+                            {% else %}
+                                <div class="alert alert-warning text-center py-4">
+                                    <i class="bi bi-exclamation-triangle display-4"></i>
+                                    <h4 class="mt-3">Impossible de postuler</h4>
+                                    <p class="mb-3">Votre profil candidat n'est pas configuré correctement.</p>
+                                    <a href="{{ path('app_offres') }}" class="btn btn-primary">
+                                        <i class="bi bi-arrow-left me-1"></i>Retour aux offres
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Éléments DOM
+            const lettreTextarea = document.getElementById('{{ form.lettreDeMotivation.vars.id }}');
+            const charCounter = document.getElementById('char-counter');
+            const fileInput = document.getElementById('{{ form.cheminPdf.vars.id }}');
+            const fileUploadArea = document.getElementById('fileUploadArea');
+            const filePreview = document.getElementById('filePreview');
+            const fileName = document.getElementById('fileName');
+            const fileSize = document.getElementById('fileSize');
+            const submitBtn = document.getElementById('submitBtn');
+            const form = document.querySelector('form');
+
+            // Compteur de caractères
+            function updateCharCounter() {
+                if (!lettreTextarea) return;
+                
+                const count = lettreTextarea.value.length;
+                charCounter.textContent = `${count}/2000 caractères`;
+                
+                if (count > 1800) {
+                    charCounter.className = 'char-counter warning';
+                } else {
+                    charCounter.className = 'char-counter';
+                }
+            }
+
+            // Gestion des fichiers
+            function handleFileSelect(file) {
+                if (!file) return;
+
+                // Validation du type
+                if (file.type !== 'application/pdf') {
+                    showNotification('Veuillez sélectionner un fichier PDF valide.', 'error');
+                    return false;
+                }
+
+                // Validation de la taille (2MB)
+                if (file.size > 2 * 1024 * 1024) {
+                    showNotification('Le fichier est trop volumineux. Taille maximale: 2MB.', 'error');
+                    return false;
+                }
+
+                // Afficher l'aperçu
+                fileName.textContent = file.name;
+                fileSize.textContent = formatFileSize(file.size);
+                filePreview.classList.add('show');
+                
+                // Mettre à jour l'aire d'upload
+                fileUploadArea.innerHTML = `
+                    <i class="bi bi-check-circle-fill text-success"></i>
+                    <h5 class="text-success">Fichier sélectionné</h5>
+                    <p class="text-muted">Cliquez pour changer de fichier</p>
+                `;
+
+                return true;
+            }
+
+            // Formater la taille du fichier
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            // Supprimer le fichier
+            function removeFile() {
+                fileInput.value = '';
+                filePreview.classList.remove('show');
+                fileUploadArea.innerHTML = `
+                    <i class="bi bi-cloud-arrow-up"></i>
+                    <h5>Glissez-déposez ou cliquez pour sélectionner</h5>
+                    <p class="text-muted">Format PDF uniquement - Taille max: 2MB</p>
+                `;
+            }
+
+            // Notification
+            function showNotification(message, type = 'info') {
+                const existingNotifications = document.querySelectorAll('.custom-notification');
+                existingNotifications.forEach(notif => notif.remove());
+
+                const alertClass = {
+                    'success': 'alert-success',
+                    'error': 'alert-danger',
+                    'warning': 'alert-warning',
+                    'info': 'alert-info'
+                }[type] || 'alert-info';
+
+                const iconClass = {
+                    'success': 'bi-check-circle-fill',
+                    'error': 'bi-exclamation-circle-fill',
+                    'warning': 'bi-exclamation-triangle-fill',
+                    'info': 'bi-info-circle-fill'
+                }[type] || 'bi-info-circle-fill';
+
+                const notification = document.createElement('div');
+                notification.className = `alert ${alertClass} alert-dismissible fade show custom-notification`;
+                notification.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <i class="bi ${iconClass} me-3" style="font-size: 1.5rem;"></i>
+                        <div class="flex-grow-1">${message}</div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        const bsAlert = new bootstrap.Alert(notification);
+                        bsAlert.close();
+                    }
+                }, 5000);
+            }
+
+            // Validation du formulaire
+            function validateForm() {
+                let isValid = true;
+                const errors = [];
+
+                // Valider la lettre de motivation
+                if (!lettreTextarea.value.trim()) {
+                    errors.push('Veuillez rédiger votre lettre de motivation.');
+                    isValid = false;
+                } else if (lettreTextarea.value.length > 2000) {
+                    errors.push('La lettre de motivation ne doit pas dépasser 2000 caractères.');
+                    isValid = false;
+                }
+
+                // Valider le fichier PDF
+                if (!fileInput.files.length) {
+                    errors.push('Veuillez sélectionner votre CV en format PDF.');
+                    isValid = false;
+                }
+
+                // Afficher les erreurs
+                if (errors.length > 0) {
+                    showNotification(errors.join(' '), 'error');
+                }
+
+                return isValid;
+            }
+
+            // Événements
+            if (lettreTextarea) {
+                lettreTextarea.addEventListener('input', updateCharCounter);
+                updateCharCounter();
+            }
+
+            // Gestion du clic sur l'aire d'upload
+            fileUploadArea.addEventListener('click', () => fileInput.click());
+
+            // Gestion du changement de fichier
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileSelect(e.target.files[0]);
+                }
+            });
+
+            // Drag and drop
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, () => {
+                    fileUploadArea.classList.add('dragover');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, () => {
+                    fileUploadArea.classList.remove('dragover');
+                }, false);
+            });
+
+            fileUploadArea.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if (files.length > 0) {
+                    fileInput.files = files;
+                    handleFileSelect(files[0]);
+                }
+            });
+
+            // Soumission du formulaire
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    if (!validateForm()) {
+                        e.preventDefault();
+                        return false;
+                    }
+
+                    // Afficher le loading
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = `
+                        <span class="spinner-border spinner-border-sm" role="status"></span>
+                        Envoi en cours...
+                    `;
+                    submitBtn.disabled = true;
+
+                    // Réactiver le bouton après 5 secondes au cas où
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 5000);
+                });
+            }
+
+            // Vérifier les paramètres d'URL pour les messages
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('success')) {
+                showNotification(urlParams.get('success'), 'success');
+            }
+            if (urlParams.has('error')) {
+                showNotification(urlParams.get('error'), 'error');
+            }
+            if (urlParams.has('warning')) {
+                showNotification(urlParams.get('warning'), 'warning');
+            }
+        });
+
+        // Interception des erreurs globales
+window.addEventListener('error', function(e) {
+    const errorMsg = e.error?.message || e.message || '';
+    
+    if (errorMsg.includes('candidature.candidat_id') || 
+        errorMsg.includes('Duplicata') || 
+        errorMsg.includes('23000') ||
+        errorMsg.includes('1062')) {
+        
+        e.preventDefault();
+        e.stopPropagation();
+        
+        showNotification('Vous avez déjà postulé à cette offre d\'emploi.', 'warning');
+        
+        // Réactiver le bouton de soumission
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn) {
+            submitBtn.innerHTML = '<i class="bi bi-send me-1"></i>Soumettre ma candidature';
+            submitBtn.disabled = false;
+        }
+        
+        return true;
+    }
+    return false;
+});
+
+// Interception des réponses non réussies
+window.addEventListener('unhandledrejection', function(e) {
+    const errorMsg = e.reason?.message || '';
+    
+    if (errorMsg.includes('candidature.candidat_id') || 
+        errorMsg.includes('Duplicata') || 
+        errorMsg.includes('23000') ||
+        errorMsg.includes('1062')) {
+        
+        e.preventDefault();
+        showNotification('Vous avez déjà postulé à cette offre d\'emploi.', 'warning');
+        return true;
+    }
+    return false;
+});
+    </script>
+</body>
+</html>

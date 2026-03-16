@@ -1,0 +1,30 @@
+{% extends 'baseCandidat.html.twig' %}
+
+{% block title %}Mon CV{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1>Mon CV</h1>
+
+        {% for flashSuccess in app.flashes('success') %}
+            <div class="alert alert-success">{{ flashSuccess }}</div>
+        {% endfor %}
+        {% for flashError in app.flashes('error') %}
+            <div class="alert alert-danger">{{ flashError }}</div>
+        {% endfor %}
+
+        {% if cv %}
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">{{ cv.posteRerchercher }}</h3>
+                    <p class="card-text">Description : {{ cv.descriptionPoste|slice(0, 100) }}...</p>
+                    <a href="{{ path('app_cv_show', {'id': cv.id}) }}" class="btn btn-primary">Voir en détail</a>
+                    <a href="{{ path('app_cv_edit', {'id': cv.id}) }}" class="btn btn-warning">Modifier</a>
+                    {{ include('cv/_delete_form.html.twig', {'cv': cv}) }}
+                </div>
+            </div>
+        {% else %}
+            <p>Vous n'avez pas encore de CV. <a href="{{ path('app_cv_new') }}">Créez-le maintenant !</a></p>
+        {% endif %}
+    </div>
+{% endblock %}

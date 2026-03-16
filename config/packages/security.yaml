@@ -1,0 +1,50 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+        App\Entity\Candidat:
+            algorithm: auto
+        App\Entity\Recruteurs:
+            algorithm: auto
+
+    providers:
+        candidat_provider:
+            entity:
+                class: App\Entity\Candidat
+                property: email
+        recruteurs_provider:
+            entity:
+                class: App\Entity\Recruteurs
+                property: email
+        app_user_provider:
+            chain:
+                providers: ['candidat_provider', 'recruteurs_provider']
+
+    firewalls:
+        main:
+            provider: app_user_provider
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                username_parameter: _username
+                password_parameter: _password
+                enable_csrf: true
+                csrf_parameter: _csrf_token
+                csrf_token_id: authenticate
+            logout:
+                path: app_logout
+                target: app_accueil
+
+
+    access_control:
+        # - { path: ^/loginAdmin, roles: ROLE_ADMIN }
+        # - { path: ^/dashboard, roles: ROLE_ADMIN }
+
+    
+        - { path: ^/accueil, roles: PUBLIC_ACCESS }
+
+        # - { path: ^/candidat/dashboard, roles: ROLE_CANDIDATE }
+        # - { path: ^/recruteur/dashboard, roles: ROLE_RECRUTEUR }
+
+     
+    role_hierarchy:
+        ROLE_USER: [ROLE_CANDIDATE, ROLE_RECRUTEUR]

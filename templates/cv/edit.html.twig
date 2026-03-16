@@ -1,0 +1,353 @@
+{% extends 'baseCandidat.html.twig' %}
+
+{% block title %}Modifier le CV - {{ cv.id }}{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="col-lg-9 col-md-12 mx-auto">
+        <div class="cv-container">
+            <!-- Formulaire d'édition -->
+            {{ form_start(form, {'attr': {'novalidate': 'novalidate', 'class': 'needs-validation'}}) }}
+            
+            <!-- Section Informations Personnelles -->
+            <div class="main-card card cv-section-card shadow-lg mb-4">
+                <div class="card-header cv-card-header">
+                    <h2 class="section-title"><i class="fas fa-id-card me-2"></i> Informations Personnelles</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Carte Photo -->
+                        <div class="col-md-6">
+                            <div class="info-card">
+                                <h4 class="card-title"><i class="fas fa-camera me-2"></i> Photo de profil</h4>
+                                {% if cv.photo %}
+                                    <div class="mb-3">
+                                        <label class="form-label">Photo actuelle</label>
+                                        <div>
+                                            <img src="{{ asset('images/cv/' ~ cv.photo) }}" alt="Photo" class="img-thumbnail cv-main-photo" style="max-height: 150px;">
+                                        </div>
+                                    </div>
+                                {% endif %}
+                                
+                                <div class="mb-3">
+                                    {{ form_label(form.photoFile, 'Nouvelle photo', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.photoFile, {'attr': {'class': 'form-control'}}) }}
+                                    <div class="form-text"><i class="fas fa-info-circle me-2"></i>Téléchargez une nouvelle photo de profil (format JPG, PNG)</div>
+                                    {{ form_errors(form.photoFile) }}
+                                </div>
+                            </div>
+                            
+                            <!-- Carte Poste recherché -->
+                            <div class="info-card">
+                                <h4 class="card-title"><i class="fas fa-briefcase me-2"></i> Poste recherché</h4>
+                                <div class="mb-3">
+                                    {{ form_label(form.posteRerchercher, 'Intitulé du poste', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.posteRerchercher, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Développeur Web Fullstack'}}) }}
+                                    {{ form_errors(form.posteRerchercher) }}
+                                </div>
+                                
+                                <div class="mb-3">
+                                    {{ form_label(form.descriptionPoste, 'Description du poste', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.descriptionPoste, {'attr': {'class': 'form-control', 'rows': 4, 'placeholder': 'Décrivez le poste que vous recherchez...'}}) }}
+                                    {{ form_errors(form.descriptionPoste) }}
+                                </div>
+                                
+                                <div class="mb-3">
+                                    {{ form_label(form.TypeEmploi, 'Type d\'emploi', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.TypeEmploi, {'attr': {'class': 'form-select'}}) }}
+                                    {{ form_errors(form.TypeEmploi) }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <!-- Carte Coordonnées -->
+                            <div class="info-card">
+                                <h4 class="card-title"><i class="fas fa-address-card me-2"></i> Coordonnées</h4>
+                                <div class="mb-3">
+                                    {{ form_label(form.adresse, 'Adresse', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.adresse, {'attr': {'class': 'form-control', 'placeholder': 'Ex: 123 Rue Example, 75000 Paris'}}) }}
+                                    {{ form_errors(form.adresse) }}
+                                </div>
+                                
+                                <div class="mb-3">
+                                    {{ form_label(form.tel, 'Téléphone', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.tel, {'attr': {'class': 'form-control', 'placeholder': 'Ex: 01 23 45 67 89'}}) }}
+                                    {{ form_errors(form.tel) }}
+                                </div>
+                            </div>
+                            
+                            <!-- Carte Compétences -->
+                            <div class="info-card">
+                                <h4 class="card-title"><i class="fas fa-globe me-2"></i> Langues</h4>
+                                <div class="mb-3">
+                                    {{ form_label(form.langue, 'Langues parlées', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.langue, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Français, Anglais, Espagnol'}}) }}
+                                    {{ form_errors(form.langue) }}
+                                </div>
+                            </div>
+                            
+                            <!-- Carte Loisirs -->
+                            <div class="info-card">
+                                <h4 class="card-title"><i class="fas fa-heart me-2"></i> Centres d'intérêt</h4>
+                                <div class="mb-3">
+                                    {{ form_label(form.loisirs, 'Loisirs et intérêts', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.loisirs, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Ex: Lecture, Sport, Voyages, Musique...'}}) }}
+                                    <div class="form-text"><i class="fas fa-info-circle me-2"></i>Séparez vos loisirs par des virgules</div>
+                                    {{ form_errors(form.loisirs) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Expériences Professionnelles -->
+            <div class="main-card card cv-section-card shadow-lg mb-4">
+                <div class="card-header cv-card-header">
+                    <h2 class="section-title"><i class="fas fa-suitcase me-2"></i> Expériences Professionnelles</h2>
+                </div>
+                <div class="card-body">
+                    <div id="experiences-container" data-prototype="{{ form_widget(form.experiences.vars.prototype)|e('html_attr') }}">
+                        {{ form_errors(form.experiences) }}
+                        {% for experienceForm in form.experiences %}
+                            <div class="experience-item mb-3 p-3 border rounded">
+                                {{ form_row(experienceForm.titrePoste, {'attr': {'class': 'form-control mb-2', 'placeholder': 'Titre du poste'}}) }}
+                                {{ form_row(experienceForm.nomEntreprisee, {'attr': {'class': 'form-control mb-2', 'placeholder': 'Nom de l\'entreprise'}}) }}
+                                {{ form_row(experienceForm.dateDebut, {'attr': {'class': 'form-control mb-2'}}) }}
+                                {{ form_row(experienceForm.dateFin, {'attr': {'class': 'form-control mb-2'}}) }}
+                                <button type="button" class="btn btn-danger btn-sm remove-experience"><i class="fas fa-trash me-2"></i> Supprimer</button>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i> Aucune expérience professionnelle enregistrée.
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-success mt-3 add-experience"><i class="fas fa-plus me-2"></i> Ajouter une expérience</button>
+                </div>
+            </div>
+
+            <!-- Section Formations -->
+            <div class="main-card card cv-section-card shadow-lg mb-4">
+                <div class="card-header cv-card-header">
+                    <h2 class="section-title"><i class="fas fa-university me-2"></i> Formations</h2>
+                </div>
+                <div class="card-body">
+                    <div id="educations-container" data-prototype="{{ form_widget(form.educations.vars.prototype)|e('html_attr') }}">
+                        {{ form_errors(form.educations) }}
+                        {% for educationForm in form.educations %}
+                            <div class="education-item mb-3 p-3 border rounded">
+                                {{ form_row(educationForm.diplome, {'attr': {'class': 'form-control mb-2', 'placeholder': 'Diplôme obtenu'}}) }}
+                                {{ form_row(educationForm.ecole, {'attr': {'class': 'form-control mb-2', 'placeholder': 'École/Université'}}) }}
+                                {{ form_row(educationForm.specialite, {'attr': {'class': 'form-control mb-2', 'placeholder': 'Spécialité'}}) }}
+                                {{ form_row(educationForm.dateDebut, {'attr': {'class': 'form-control mb-2'}}) }}
+                                {{ form_row(educationForm.dateFin, {'attr': {'class': 'form-control mb-2'}}) }}
+                                <button type="button" class="btn btn-danger btn-sm remove-education"><i class="fas fa-trash me-2"></i> Supprimer</button>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i> Aucune formation enregistrée.
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="button-container text-center mt-3">
+                        <button type="button" class="btn btn-custom add-education"><i class="fas fa-plus me-2"></i> Ajouter une formation</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex gap-2 justify-content-end mt-4">
+                <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-save me-2"></i> Enregistrer les modifications</button>
+            </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+
+<style>
+    .container-fluid {
+        margin-top: 50px;
+    }
+    .cv-container {
+        background: #ffffff;
+        min-height: 100vh;
+        padding: 30px 0;
+    }
+    .cv-section-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        margin-bottom: 20px;
+    }
+    .cv-section-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .cv-card-header {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-bottom: 1px solid #e9ecef;
+        padding: 20px 25px;
+        border-radius: 15px 15px 0 0;
+    }
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+    }
+    .section-title i {
+        color: #667eea;
+        font-size: 1.2rem;
+    }
+    .info-card {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    .card-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .card-title i {
+        color: #667eea;
+        font-size: 1.1rem;
+    }
+    .form-control, .form-select {
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+    }
+    .experience-item, .education-item {
+        background: #ffffff;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        border-left: 4px solid #667eea;
+    }
+    .btn-custom {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+    }
+    .btn-custom:hover {
+        background-color: #45a049;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Animation pour les cartes
+    const cards = document.querySelectorAll('.cv-section-card');
+    cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        setTimeout(() => {
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 200);
+    });
+
+    // Gestion des expériences
+    const experiencesContainer = document.getElementById('experiences-container');
+    const experiencePrototype = experiencesContainer.getAttribute('data-prototype');
+    let experienceIndex = experiencesContainer.querySelectorAll('.experience-item').length;
+
+    document.querySelector('.add-experience').addEventListener('click', function() {
+        const newForm = experiencePrototype.replace(/__name__/g, experienceIndex);
+        const newExperienceDiv = document.createElement('div');
+        newExperienceDiv.classList.add('experience-item', 'mb-3', 'p-3', 'border', 'rounded');
+        newExperienceDiv.innerHTML = newForm;
+        
+        // Ajouter le bouton de suppression
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.classList.add('btn', 'btn-danger', 'btn-sm', 'remove-experience');
+        deleteButton.innerHTML = '<i class="fas fa-trash me-2"></i> Supprimer';
+        newExperienceDiv.appendChild(deleteButton);
+        
+        // Insérer avant le bouton d'ajout
+        experiencesContainer.appendChild(newExperienceDiv);
+        experienceIndex++;
+        
+        // Mettre à jour les indices des champs
+        updateFieldNames(experiencesContainer, 'experiences');
+    });
+
+    // Gestion des formations
+    const educationsContainer = document.getElementById('educations-container');
+    const educationPrototype = educationsContainer.getAttribute('data-prototype');
+    let educationIndex = educationsContainer.querySelectorAll('.education-item').length;
+
+    document.querySelector('.add-education').addEventListener('click', function() {
+        const newForm = educationPrototype.replace(/__name__/g, educationIndex);
+        const newEducationDiv = document.createElement('div');
+        newEducationDiv.classList.add('education-item', 'mb-3', 'p-3', 'border', 'rounded');
+        newEducationDiv.innerHTML = newForm;
+        
+        // Ajouter le bouton de suppression
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.classList.add('btn', 'btn-danger', 'btn-sm', 'remove-education');
+        deleteButton.innerHTML = '<i class="fas fa-trash me-2"></i> Supprimer';
+        newEducationDiv.appendChild(deleteButton);
+        
+        // Insérer avant le bouton d'ajout
+        educationsContainer.appendChild(newEducationDiv);
+        educationIndex++;
+        
+        // Mettre à jour les indices des champs
+        updateFieldNames(educationsContainer, 'educations');
+    });
+
+    // Suppression des éléments
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.remove-experience')) {
+            e.target.closest('.experience-item').remove();
+            updateFieldNames(experiencesContainer, 'experiences');
+        }
+        
+        if (e.target.closest('.remove-education')) {
+            e.target.closest('.education-item').remove();
+            updateFieldNames(educationsContainer, 'educations');
+        }
+    });
+
+    // Fonction pour mettre à jour les noms des champs
+    function updateFieldNames(container, collectionName) {
+        const items = container.querySelectorAll(`.${collectionName === 'experiences' ? 'experience-item' : 'education-item'}`);
+        items.forEach((item, index) => {
+            const inputs = item.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                const name = input.getAttribute('name');
+                if (name) {
+                    const newName = name.replace(/\[\d+\]/, `[${index}]`);
+                    input.setAttribute('name', newName);
+                    input.setAttribute('id', newName.replace(/\[/g, '_').replace(/\]/g, ''));
+                }
+            });
+            
+            const labels = item.querySelectorAll('label');
+            labels.forEach(label => {
+                const forAttr = label.getAttribute('for');
+                if (forAttr) {
+                    const newFor = forAttr.replace(/_\d+_/, `_${index}_`);
+                    label.setAttribute('for', newFor);
+                }
+            });
+        });
+    }
+});
+</script>
+{% endblock %}

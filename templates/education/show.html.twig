@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Education{% endblock %}
+
+{% block body %}
+    <h1>Education</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ education.id }}</td>
+            </tr>
+            <tr>
+                <th>Specialite</th>
+                <td>{{ education.specialite }}</td>
+            </tr>
+            <tr>
+                <th>Ecole</th>
+                <td>{{ education.ecole }}</td>
+            </tr>
+            <tr>
+                <th>DateDebut</th>
+                <td>{{ education.dateDebut ? education.dateDebut|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>DateFin</th>
+                <td>{{ education.dateFin ? education.dateFin|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Diplome</th>
+                <td>{{ education.diplome }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_education_index') }}">back to list</a>
+
+    <a href="{{ path('app_education_edit', {'id': education.id}) }}">edit</a>
+
+    {{ include('education/_delete_form.html.twig') }}
+{% endblock %}

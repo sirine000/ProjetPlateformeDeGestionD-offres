@@ -1,0 +1,419 @@
+{% extends 'baseCandidat.html.twig' %}
+
+{% block title %}Mon CV - {{ cv.posteRerchercher }}{% endblock %}
+
+{% block body %}
+<div class="container-fluid offre-detail-container">
+    <div class="container">
+        <!-- Header avec navigation -->
+        <div class="offre-header mb-5">
+            <div class="row">
+                <div class="col-12">
+                    <nav aria-label="breadcrumb" class="mb-3">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{{ path('app_mon_cv') }}" class="text-decoration-none">Mon CV</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Détails du CV</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <!-- Affichage du CV complet -->
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-primary text-white py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h3 class="h4 mb-0">
+                                <i class="bi bi-file-person me-2"></i>
+                                Mon CV - {{ cv.posteRerchercher }}
+                            </h3>
+                            <div>
+                                <a href="{{ path('app_cv_edit', {'id': cv.id}) }}" class="btn btn-warning btn-sm">
+                                    <i class="bi bi-pencil me-1"></i> Modifier
+                                </a>
+                                <a href="{{ path('app_mon_cv') }}" class="btn btn-secondary btn-sm">
+                                    <i class="bi bi-arrow-left me-1"></i> Retour
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <!-- Contenu du CV ici -->
+                        <div class="cv-container p-4">
+                            <div class="row justify-content-center">
+                                <div class="col-12">
+                                    <!-- En-tête principal avec photo et informations personnelles -->
+                                    <div class="card cv-main-card shadow-lg mb-4">
+                                        <div class="card-body p-4">
+                                            <div class="row align-items-center">
+                                                <!-- Photo -->
+                                                <div class="col-md-3 text-center">
+                                                    {% if cv.photo %}
+                                                        <div class="cv-photo-wrapper">
+                                                            <img src="{{ asset('images/cv/' ~ cv.photo) }}" alt="Photo de profil" class="cv-main-photo">
+                                                        </div>
+                                                    {% else %}
+                                                        <div class="cv-photo-placeholder">
+                                                            <i class="fas fa-user"></i>
+                                                        </div>
+                                                    {% endif %}
+                                                </div>
+                                                
+                                                <!-- Informations personnelles -->
+                                                <div class="col-md-9">
+                                                    <div class="cv-header-content">
+                                                        <h1 class="cv-fullname">{{ cv.candidat.nomEtPrenom ?? 'Non renseigné' }}</h1>
+                                                        {% if cv.posteRerchercher %}
+                                                            <h2 class="cv-profession">{{ cv.posteRerchercher }}</h2>
+                                                        {% endif %}
+                                                        
+                                                        <div class="cv-contact-grid">
+                                                            {% if cv.adresse %}
+                                                                <div class="contact-item">
+                                                                    <i class="fas fa-map-marker-alt"></i>
+                                                                    <span>{{ cv.adresse }}</span>
+                                                                </div>
+                                                            {% endif %}
+                                                            {% if cv.tel %}
+                                                                <div class="contact-item">
+                                                                    <i class="fas fa-phone"></i>
+                                                                    <span>{{ cv.tel }}</span>
+                                                                </div>
+                                                            {% endif %}
+                                                            <div class="contact-item">
+                                                                <i class="fas fa-envelope"></i>
+                                                                <span>{{ cv.candidat.email }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Reste du CV -->
+                                    <div class="row">
+                                        <div class="col-lg-8">
+                                            <!-- Profil professionnel -->
+                                            {% if cv.descriptionPoste %}
+                                            <div class="card cv-section-card mb-4">
+                                                <div class="card-header cv-card-header">
+                                                    <i class="fas fa-user-tie me-2"></i>
+                                                    <h3 class="mb-0">Profil Professionnel</h3>
+                                                </div>
+                                                <div class="card-body">
+                                                    <p class="cv-description">{{ cv.descriptionPoste }}</p>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+
+                                            <!-- Expériences professionnelles -->
+                                            {% if cv.experiences is defined and cv.experiences|length > 0 %}
+                                            <div class="card cv-section-card mb-4">
+                                                <div class="card-header cv-card-header">
+                                                    <i class="fas fa-briefcase me-2"></i>
+                                                    <h3 class="mb-0">Expériences Professionnelles</h3>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="cv-timeline">
+                                                        {% for experience in cv.experiences %}
+                                                        <div class="timeline-item">
+                                                            <div class="timeline-marker">
+                                                                <i class="fas fa-circle"></i>
+                                                            </div>
+                                                            <div class="timeline-content">
+                                                                <div class="timeline-header">
+                                                                    <h4 class="timeline-title">{{ experience.titrePoste|default('Titre non spécifié') }}</h4>
+                                                                    <span class="timeline-date">{{ experience.dateDebut|date('m/Y') }} - {% if experience.dateFin %}{{ experience.dateFin|date('m/Y') }}{% else %}Présent{% endif %}</span>
+                                                                </div>
+                                                                <div class="timeline-company">{{ experience.nomEntreprisee|default('Entreprise non spécifiée') }}</div>
+                                                                {# {% if experience.description %}
+                                                                    <p class="timeline-description">{{ experience.description }}</p>
+                                                                {% endif %} #}
+                                                            </div>
+                                                        </div>
+                                                        {% endfor %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+
+                                            <!-- Formations -->
+                                            {% if cv.educations is defined and cv.educations|length > 0 %}
+                                            <div class="card cv-section-card mb-4">
+                                                <div class="card-header cv-card-header">
+                                                    <i class="fas fa-graduation-cap me-2"></i>
+                                                    <h3 class="mb-0">Formations</h3>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="cv-timeline">
+                                                        {% for education in cv.educations %}
+                                                        <div class="timeline-item">
+                                                            <div class="timeline-marker education-marker">
+                                                                <i class="fas fa-graduation-cap"></i>
+                                                            </div>
+                                                            <div class="timeline-content">
+                                                                <div class="timeline-header">
+                                                                    <h4 class="timeline-title">{{ education.diplome|default('Diplôme non spécifié') }}</h4>
+                                                                    <span class="timeline-date">{{ education.dateDebut|date('m/Y') }} - {% if education.dateFin %}{{ education.dateFin|date('m/Y') }}{% else %}Présent{% endif %}</span>
+                                                                </div>
+                                                                <div class="timeline-company">
+                                                                    {{ education.ecole|default('École non spécifiée') }}
+                                                                </div>
+                                                                {% if education.specialite %}
+                                                                    <p class="timeline-description"><strong>Spécialité :</strong> {{ education.specialite }}</p>
+                                                                {% endif %}
+                                                            </div>
+                                                        </div>
+                                                        {% endfor %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="col-lg-4">
+                                            <!-- Compétences -->
+                                            {# {% if cv.competences %}
+                                            <div class="card cv-section-card mb-4">
+                                                <div class="card-header cv-card-header">
+                                                    <i class="fas fa-star me-2"></i>
+                                                    <h3 class="mb-0">Compétences</h3>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="skills-list">
+                                                        {% set competences = cv.competences|split(',') %}
+                                                        {% for competence in competences %}
+                                                            <div class="skill-item">
+                                                                <span class="skill-name">{{ competence|trim }}</span>
+                                                            </div>
+                                                        {% endfor %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endif %} #}
+
+                                            <!-- Langues -->
+                                            {% if cv.langue %}
+                                            <div class="card cv-section-card mb-4">
+                                                <div class="card-header cv-card-header">
+                                                    <i class="fas fa-language me-2"></i>
+                                                    <h3 class="mb-0">Langues</h3>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="skills-list">
+                                                        <div class="skill-item">
+                                                            <span class="skill-name">{{ cv.langue }}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+
+                                            <!-- Centres d'intérêt -->
+                                            {% if cv.loisirs %}
+                                            <div class="card cv-section-card mb-4">
+                                                <div class="card-header cv-card-header">
+                                                    <i class="fas fa-heart me-2"></i>
+                                                    <h3 class="mb-0">Centres d'intérêt</h3>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="interests-grid">
+                                                        {% set loisirs = cv.loisirs|split(',') %}
+                                                        {% for loisir in loisirs %}
+                                                            <span class="interest-badge">{{ loisir|trim }}</span>
+                                                        {% endfor %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section : Mes candidatures -->
+                {# <div class="card shadow-lg border-0 mt-4">
+                    <div class="card-header bg-warning text-dark py-3">
+                        <h3 class="h4 mb-0 d-flex align-items-center">
+                            <i class="bi bi-people-fill me-2"></i>
+                            Mes Candidatures
+                            <span class="badge bg-dark ms-2 fs-6">{{ candidatures_offre|length }} candidature(s)</span>
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        {% if candidatures_offre is defined and candidatures_offre|length > 0 %}
+                            <div class="table-responsive">
+                                <table class="table table-hover table-striped">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Offre</th>
+                                            <th scope="col">Date candidature</th>
+                                            <th scope="col">Statut</th>
+                                            <th scope="col">Lettre de motivation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for candidature in candidatures_offre %}
+                                            <tr>
+                                                <td>{{ loop.index }}</td>
+                                                <td>
+                                                    <strong>{{ candidature.offre.titre ?? 'Offre sans titre' }}</strong>
+                                                </td>
+                                                <td>
+                                                    <small class="text-muted">{{ candidature.dateCandidature|date('d/m/Y') }}</small>
+                                                    <br>
+                                                    <small>{{ candidature.dateCandidature|date('H:i') }}</small>
+                                                </td>
+                                                <td>
+                                                    {% set status_class = {
+                                                        'en_attente': 'bg-warning text-dark',
+                                                        'acceptee': 'bg-success text-white',
+                                                        'refusee': 'bg-danger text-white'
+                                                    } %}
+                                                    <span class="badge {{ status_class[candidature.status] ?? 'bg-secondary' }}">
+                                                        {% if candidature.status == 'en_attente' %}
+                                                            En attente
+                                                        {% elseif candidature.status == 'acceptee' %}
+                                                            Acceptée
+                                                        {% elseif candidature.status == 'refusee' %}
+                                                            Refusée
+                                                        {% else %}
+                                                            {{ candidature.status }}
+                                                        {% endif %}
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    {% if candidature.lettreDeMotivation %}
+                                                        <button type="button" class="btn btn-sm btn-outline-info" 
+                                                                data-bs-toggle="modal" 
+                                                                data-bs-target="#lettreModal{{ candidature.id }}">
+                                                            <i class="bi bi-envelope"></i> Voir
+                                                        </button>
+                                                    {% else %}
+                                                        <span class="text-muted">Aucune</span>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-5">
+                                <i class="bi bi-people display-1 text-muted"></i>
+                                <h4 class="text-muted mt-3">Aucune candidature</h4>
+                                <p class="text-muted">Vous n'avez pas encore postulé à des offres.</p>
+                            </div>
+                        {% endif %} #}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals pour les lettres de motivation -->
+{% for candidature in candidatures_offre %}
+    {% if candidature.lettreDeMotivation %}
+    <div class="modal fade" id="lettreModal{{ candidature.id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-envelope me-2"></i>
+                        Lettre de motivation
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <strong>Offre :</strong> {{ candidature.offre.titre ?? 'Non spécifiée' }}
+                    </div>
+                    <div class="border p-3 bg-light rounded">
+                        {{ candidature.lettreDeMotivation|nl2br }}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+{% endfor %}
+
+<!-- Styles CSS -->
+<style>
+.offre-detail-container {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.cv-main-card {
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.cv-main-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.cv-photo-placeholder {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+}
+
+.cv-fullname {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.cv-section-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.contact-item i {
+    color: #667eea;
+    margin-right: 10px;
+    font-size: 1.1rem;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+{% endblock %}

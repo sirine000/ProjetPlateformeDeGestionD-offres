@@ -1,0 +1,83 @@
+{# templates/meeting/create.html.twig #}
+{# {% extends 'baseRecruteur.html.twig' %} #}
+
+{% block title %}Planifier un rendez-vous{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-calendar-plus me-2"></i>
+                        Planifier un rendez-vous
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- Informations du candidat -->
+                    <div class="alert alert-info">
+                        <h6 class="alert-heading">Candidat : {{ candidature.candidat.nomEtPrenom }}</h6>
+                        <p class="mb-1"><strong>Offre :</strong> {{ candidature.offre.nomOffre }}</p>
+                        <p class="mb-0"><strong>Email :</strong> {{ candidature.candidat.email }}</p>
+                    </div>
+
+                    {{ form_start(form) }}
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form_row(form.title) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form_row(form.status) }}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form_row(form.startTime) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form_row(form.endTime) }}
+                            </div>
+                        </div>
+
+                        {{ form_row(form.meetingLink) }}
+                        {{ form_row(form.description) }}
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Planifier le rendez-vous
+                            </button>
+                            <a href="{{ path('app_offre_show', {'id': candidature.offre.id}) }}" 
+                               class="btn btn-secondary">
+                                Annuler
+                            </a>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Flatpickr pour les datetime pickers -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Configuration des datetime pickers
+    flatpickr('.datetime-picker', {
+        enableTime: true,
+        dateFormat: "Y-m-d H:i",
+        time_24hr: true,
+        locale: "fr",
+        minDate: "today",
+        minuteIncrement: 15,
+        disableMobile: true
+    });
+});
+</script>
+{% endblock %}

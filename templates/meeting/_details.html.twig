@@ -1,0 +1,70 @@
+<div class="meeting-details">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <strong><i class="bi bi-briefcase me-2 text-primary"></i>Offre :</strong>
+                <p class="mb-0 mt-1">{{ meeting.offre.nomOffre }}</p>
+            </div>
+            <div class="mb-3">
+                <strong><i class="bi bi-building me-2 text-primary"></i>Entreprise :</strong>
+                <p class="mb-0 mt-1">{{ meeting.offre.entreprise }}</p>
+            </div>
+            <div class="mb-3">
+                <strong><i class="bi bi-person me-2 text-primary"></i>Candidat :</strong>
+                <p class="mb-0 mt-1">{{ meeting.candidat.nomEtPrenom }}</p>
+                <small class="text-muted">{{ meeting.candidat.email }}</small>
+            </div>
+            {% if isRecruteur %}
+            <div class="mb-3">
+                <strong><i class="bi bi-telephone me-2 text-primary"></i>Téléphone :</strong>
+                <p class="mb-0 mt-1">{{ meeting.candidat.telephone ?? 'Non renseigné' }}</p>
+            </div>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <strong><i class="bi bi-clock me-2 text-primary"></i>Début :</strong>
+                <p class="mb-0 mt-1">{{ meeting.startTime|date('d/m/Y H:i') }}</p>
+            </div>
+            <div class="mb-3">
+                <strong><i class="bi bi-clock-fill me-2 text-primary"></i>Fin :</strong>
+                <p class="mb-0 mt-1">{{ meeting.endTime|date('d/m/Y H:i') }}</p>
+            </div>
+            <div class="mb-3">
+                <strong><i class="bi bi-link-45deg me-2 text-primary"></i>Lien de réunion :</strong>
+                {% if meeting.meetingLink %}
+                    <a href="{{ meeting.meetingLink }}" target="_blank" class="btn btn-sm btn-outline-primary mt-1 d-block">
+                        Rejoindre la réunion
+                    </a>
+                {% else %}
+                    <span class="text-muted mt-1">Aucun lien fourni</span>
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                <strong><i class="bi bi-info-circle me-2 text-primary"></i>Statut :</strong>
+                <span class="badge mt-1 
+                    {% if meeting.status == 'planned' %}bg-primary
+                    {% elseif meeting.status == 'confirmed' %}bg-success
+                    {% elseif meeting.status == 'cancelled' %}bg-danger
+                    {% else %}bg-secondary{% endif %}">
+                    {{ meeting.status|upper }}
+                </span>
+            </div>
+            <div class="mb-3">
+                <strong><i class="bi bi-chat-quote me-2 text-primary"></i>Type :</strong>
+                <p class="mb-0 mt-1">{{ meeting.title }}</p>
+            </div>
+        </div>
+    </div>
+
+    {% if meeting.description %}
+    <div class="row mt-3">
+        <div class="col-12">
+            <strong><i class="bi bi-chat-text me-2 text-primary"></i>Description :</strong>
+            <div class="mt-2 p-3 bg-light rounded">
+                {{ meeting.description|nl2br }}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>

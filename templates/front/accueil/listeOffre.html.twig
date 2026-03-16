@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Offres d'Emploi - ProLink{% endblock %}</title>
+    
+    <!-- Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{{ asset('css/templatemo-tiya-golf-club.css') }}" rel="stylesheet">
+    
+    <style>
+        /* Styles spécifiques à la page des offres */
+        .main-content {
+            padding: 20px;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .filters-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        
+        .content-area {
+            flex: 1;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f4f8;
+        }
+        
+        .section-header h2 {
+            color: #2d3748;
+            margin: 0;
+            font-weight: 700;
+        }
+        
+        .offres-count-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* ============================== */
+        /* STYLES AJUSTÉS POUR LES CARDS */
+        /* ============================== */
+        .offre-item {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #eef2f7;
+        }
+        
+        .offre-item:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .offre-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .offre-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .offre-company {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .offre-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .offre-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4a5568;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .offre-meta-item i {
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+        
+        .offre-description {
+            color: #4a5568;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        .offre-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        
+        .offre-location, .offre-salary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #718096;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .offre-location i, .offre-salary i {
+            color: #667eea;
+        }
+        
+        .btn-details {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-details:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-postuler {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-postuler:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
+        }
+        
+        /* ============================== */
+        /* FIN DES STYLES AJUSTÉS */
+        /* ============================== */
+        
+        /* Pagination */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .pagination {
+            gap: 8px;
+        }
+        
+        .page-link {
+            border: 1px solid #e2e8f0;
+            color: #4a5568;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .page-link:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .page-item.active .page-link {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+        }
+        
+        /* États des offres */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+            background: #fafbfc;
+            border-radius: 15px;
+            border: 2px dashed #e2e8f0;
+        }
+        
+        .no-results i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #cbd5e0;
+        }
+        
+        .no-results h4 {
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+        
+        .offre-item.hidden {
+            display: none;
+        }
+        
+        /* Checkboxes pour gouvernorats */
+        .governorate-checkboxes {
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px;
+            background: #f8fafc;
+        }
+        
+        .governorate-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+        
+        .governorate-item:hover {
+            background-color: #edf2f7;
+        }
+        
+        .governorate-item input {
+            margin-right: 8px;
+            accent-color: #667eea;
+        }
+        
+        .governorate-item label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 14px;
+            color: #4a5568;
+        }
+        
+        .governorate-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .governorate-actions button {
+            flex: 1;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        
+        /* Modal */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            padding: 20px 30px;
+            border-bottom: none;
+        }
+        
+        .modal-header .btn-close {
+            filter: invert(1);
+            opacity: 0.8;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .company-logo {
+            width: 70%;
+            height: 180px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            padding: 5px;
+            background: white;
+            margin-left:50%;
+        }
+
+        /* Styles pour le modal de candidature */
+        .company-logo-sm {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            padding: 3px;
+            background: white;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+
+        .alert-info {
+            background-color: #f0f4f8;
+            border-color: #667eea;
+            color: #2d3748;
+        }
+
+        .card.bg-light {
+            background-color: #f8fafc !important;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .job-detail-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f4f8;
+        }
+        
+        .job-detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .job-detail-label {
+            font-weight: 600;
+            color: #4a5568;
+            min-width: 120px;
+        }
+        
+        .job-detail-value {
+            color: #2d3748;
+        }
+        
+        .description-box {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        
+        .modal-footer {
+            border-top: 1px solid #e2e8f0;
+            padding: 20px 30px;
+        }
+
+        /* Styles pour les modals - Correction des conflits z-index */
+        .modal {
+            z-index: 1060 !important;
+        }
+
+        .modal-backdrop {
+            z-index: 1050 !important;
+        }
+
+        /* Ajustement pour la navbar */
+        .main-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Correction pour les modals en mode responsive */
+        @media (max-width: 1200px) {
+            .modal {
+                z-index: 1060 !important;
+            }
+            
+            .modal-backdrop {
+                z-index: 1050 !important;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                width: 100%;
+            }
+        }
+
+        /* Assurer que les modals sont toujours visibles */
+        .modal-dialog {
+            z-index: 1061 !important;
+        }
+
+        .modal-content {
+            z-index: 1062 !important;
+        }
+
+        /* Notification styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+        }
+
+        /* Styles pour la navbar */
+        .navbar-custom {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .brand-logo img {
+            max-width: 200px;
+            height: auto;
+        }
+
+        .nav-link {
+            color: #2d3748 !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #667eea !important;
+        }
+
+        .custom-border-btn {
+            border: 2px solid #667eea;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .custom-border-btn:hover {
+            background-color: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <div class="brand-logo">
+                <a href="{{ path('app_accueil') }}">
+                    <img src="{{ asset('imagess/logoo.png') }}" alt="ProLink Logo">
+                </a>
+            </div>
+
+            <div class="d-lg-none ms-auto me-3">
+                {% if app.user %}
+                    <a class="btn custom-btn custom-border-btn" href="{{ path('app_logout') }}">Déconnexion</a>
+                {% else %}
+                    <a class="btn custom-btn custom-border-btn" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">Connexion</a>
+                {% endif %}
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-lg-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_accueil') }}#section_1">Accueil</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_accueil') }}#section_2">À propos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_accueil') }}#section_3">Membre</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ path('app_offres') }}">Offres d'Emploi</a>
+                    </li>
+
+                    {% if app.user %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i> {{ app.user.nomEtPrenom }}
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="#">Mon Profil</a></li>
+                                   <li class="nav-item">
+                                    <a class="nav-link click-scroll" href="{{ path('app_candidat_dashboard')}}"  >Mon espace </a>
+                                </li>
+                                <li><a class="dropdown-item" href="#">Mes Candidatures</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ path('app_logout') }}">Déconnexion</a></li>
+                            </ul>
+                        </li>
+                    {% endif %}
+                </ul>
+
+                <div class="d-none d-lg-block ms-lg-3">
+                    {% if app.user %}
+                        <a class="btn custom-btn custom-border-btn" href="{{ path('app_logout') }}">Déconnexion</a>
+                    {% else %}
+                        <a class="btn custom-btn custom-border-btn" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">Connexion</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Offcanvas Login -->
+    <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">                
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasExampleLabel">Connexion</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        
+        <div class="offcanvas-body d-flex flex-column">
+            <div class="container">
+                <form class="custom-form member-login-form" method="post" action="{{ path('app_login') }}">
+                    <div class="member-login-form-body">
+                        <div class="mb-4">
+                            <label class="form-label mb-2" for="member-login-email">Email</label>
+                            <input type="email" name="_username" id="member-login-email" class="form-control" 
+                                   placeholder="Adresse Email" value="{{ last_username is defined ? last_username : '' }}" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label mb-2" for="member-login-password">Mot de passe</label>
+                            <input type="password" name="_password" id="member-login-password" 
+                                   class="form-control" placeholder="Mot de passe" required>
+                        </div>
+                        
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                        
+                        <div class="col-lg-5 col-md-7 col-8 mx-auto">
+                            <button type="submit" class="form-control">Se connecter</button>
+                        </div>
+                        
+                        {% if error %}
+                            <div class="alert alert-danger mt-3">
+                                {{ error.messageKey|trans(error.messageData, 'security') }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 80 1540 220">
+            <path fill="#d1d1d3ff" fill-opacity="1" d="M0,224L34.3,192C68.6,160,137,96,206,90.7C274.3,85,343,139,411,144C480,149,549,107,617,122.7C685.7,139,754,213,823,240C891.4,267,960,245,1029,224C1097.1,203,1166,181,1234,160C1302.9,139,1371,117,1406,106.7L1440,96L1440,320L1405.7,320C1371.4,320,1303,320,1234,320C1165.7,320,1097,320,1029,320C960,320,891,320,823,320C754.3,320,686,320,617,320C548.6,320,480,320,411,320C342.9,320,274,320,206,320C137.1,320,69,320,34,320L0,320Z"></path>
+        </svg>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="main-container">
+            <!-- Section de filtrage en haut -->
+            <div class="filters-container">
+                <div class="section-header">
+                    <h2>🔍 Filtres de recherche</h2>
+                    <span class="offres-count-badge" id="total-offres">{{ offres|length }} offres totales</span>
+                </div>
+                
+                <div class="filter-row">
+                    <!-- Barre de recherche -->
+                    <div class="filter-group">
+                        <label for="search-input">Recherche</label>
+                        <input type="text" id="search-input" class="form-control" placeholder="Rechercher une offre...">
+                    </div>
+                    
+                    <!-- Filtre par gouvernorat avec checkboxes -->
+                    <div class="filter-group">
+                        <label>Gouvernorat <span id="governorate-count" class="badge bg-secondary">0</span></label>
+                        <div class="governorate-checkboxes">
+                            {% set gouvernorats = [
+                                'Ariana', 'Béja', 'Ben Arous', 'Bizerte', 'Gabès', 'Gafsa', 'Jendouba', 
+                                'Kairouan', 'Kasserine', 'Kébili', 'Le Kef', 'Mahdia', 'Manouba', 
+                                'Médenine', 'Monastir', 'Nabeul', 'Sfax', 'Sidi Bouzid', 'Siliana', 
+                                'Sousse', 'Tataouine', 'Tozeur', 'Tunis', 'Zaghouan'
+                            ] %}
+                            {% for gov in gouvernorats %}
+                            <div class="governorate-item">
+                                <input type="checkbox" class="governorate-checkbox" value="{{ gov|lower }}" id="gov-{{ loop.index }}">
+                                <label for="gov-{{ loop.index }}">{{ gov }}</label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="governorate-actions">
+                            <button type="button" class="btn btn-outline-primary btn-sm" id="select-all-gov">Tout</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="clear-all-gov">Aucun</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Filtre par salaire -->
+                    <div class="filter-group">
+                        <label for="salary-range">Salaire minimum: <span id="salary-value">0 DT</span></label>
+                        <input type="range" class="form-range" id="salary-range" min="0" max="5000" step="100" value="0">
+                    </div>
+                    
+                    <!-- Actions des filtres -->
+                    <div class="filter-actions">
+                        <button type="button" class="btn btn-outline-secondary" id="reset-filters">Réinitialiser</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section des offres -->
+            <div class="content-area">
+                <div id="offres-container">
+                    {% if offres is not empty %}
+                        {% for offre in offres %}
+                        <div class="offre-item" 
+                             data-nom="{{ offre.nomOffre|lower }}"
+                             data-entreprise="{{ offre.entreprise|lower }}"
+                             data-type="{{ offre.typeEmploi|lower }}"
+                             data-gouvernorat="{{ offre.adresse|lower }}"
+                             data-salaire="{{ offre.renumeration }}"
+                             data-competences="{{ offre.exigence|lower }}"
+                             data-description="{{ offre.DescriptionPoste|lower }}">
+                            <div class="offre-header">
+                                <div>
+                                    <h3 class="offre-title">{{ offre.nomOffre }}</h3>
+                                    <div class="offre-company">{{ offre.entreprise }}</div>
+                                </div>
+                                {% if offre.logo %}
+                                    <img src="{{ asset('Uploads/logos/' ~ offre.logo) }}" class="company-logo" alt="Logo de {{ offre.entreprise }}">
+                                {% else %}
+                                    <img src="{{ asset('images/company-logo-placeholder.png') }}" class="company-logo" alt="Logo de l'entreprise">
+                                {% endif %}
+                            </div>
+                            
+                            <div class="offre-meta">
+                                <div class="offre-meta-item">
+                                    <i class="bi bi-briefcase"></i>
+                                    <span>{{ offre.typeEmploi }}</span>
+                                </div>
+                                <div class="offre-meta-item">
+                                    <i class="bi bi-people"></i>
+                                    <span>{{ offre.nbrePoste }} poste(s)</span>
+                                </div>
+                                <div class="offre-meta-item">
+                                    <i class="bi bi-clock"></i>
+                                    <span>{{ offre.experience }}</span>
+                                </div>
+                                <div class="offre-meta-item">
+                                    <i class="bi bi-mortarboard"></i>
+                                    <span>{{ offre.niveauEtude }}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="offre-description">
+                                {{ offre.DescriptionPoste|slice(0, 200) }}...
+                            </div>
+                            
+                            <div class="offre-actions">
+                                <div>
+                                    <div class="offre-location">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <span>{{ offre.adresse }}</span>
+                                    </div>
+                                    <div class="offre-salary">
+                                        <i class="bi bi-cash"></i>
+                                        <span>{{ offre.renumeration }} DT</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-details" 
+                                            data-offre-id="{{ offre.id }}"
+                                            data-offre-nom="{{ offre.nomOffre }}" 
+                                            data-offre-type="{{ offre.typeEmploi }}"
+                                            data-offre-postes="{{ offre.nbrePoste }}" 
+                                            data-offre-experience="{{ offre.experience }}"
+                                            data-offre-etudes="{{ offre.niveauEtude }}" 
+                                            data-offre-adresse="{{ offre.adresse }}"
+                                            data-offre-salaire="{{ offre.renumeration }}" 
+                                            data-offre-logo="{{ offre.logo ? asset('Uploads/logos/' ~ offre.logo) : asset('images/company-logo-placeholder.png') }}"
+                                            data-offre-entreprise="{{ offre.entreprise }}" 
+                                            data-offre-description="{{ offre.DescriptionPoste }}"
+                                            data-offre-exigence="{{ offre.exigence }}" 
+                                            data-offre-langue="{{ offre.langue }}"
+                                            data-offre-genre="{{ offre.genre }}" 
+                                            data-offre-contrat="{{ offre.typeContrat }}"
+                                            data-offre-tel="{{ offre.tel }}" 
+                                            data-offre-email="{{ offre.email }}">
+                                        Voir Détails
+                                    </button>
+                                    <button class="btn btn-postuler apply-btn" 
+                                            data-offre-id="{{ offre.id }}"
+                                            data-offre-nom="{{ offre.nomOffre }}"
+                                            data-offre-entreprise="{{ offre.entreprise }}"
+                                            data-offre-logo="{{ offre.logo ? asset('Uploads/logos/' ~ offre.logo) : asset('images/company-logo-placeholder.png') }}">
+                                        Postuler
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="no-results">
+                            <i class="bi bi-search"></i>
+                            <h4>Aucune offre disponible</h4>
+                            <p>Il n'y a actuellement aucune offre d'emploi disponible.</p>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Message aucun résultat -->
+                <div id="no-results" class="no-results" style="display: none;">
+                    <i class="bi bi-search"></i>
+                    <h4>Aucune offre ne correspond à vos critères</h4>
+                    <p>Essayez de modifier vos filtres ou votre recherche</p>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container">
+                    <nav aria-label="Pagination des offres">
+                        <ul class="pagination" id="pagination">
+                            <!-- La pagination sera générée dynamiquement en JavaScript -->
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bootstrap pour les détails de l'offre -->
+    <div class="modal fade" id="jobModal" tabindex="-1" aria-labelledby="jobModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="jobModalLabel">Détails de l'Offre</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-4">
+                        <div class="col-md-2">
+                            <img id="modal-logo" src="" class="company-logo" alt="Logo entreprise">
+                        </div>
+                        <div class="col-md-10">
+                            <h4 id="modal-nom" class="mb-2"></h4>
+                            <h5 id="modal-entreprise" class="text-primary mb-3"></h5>
+                            <div class="d-flex flex-wrap gap-3">
+                                <span class="badge bg-primary" id="modal-type"></span>
+                                <span class="badge bg-success" id="modal-contrat"></span>
+                                <span class="badge bg-info" id="modal-adresse"></span>
+                                <span class="badge bg-warning" id="modal-salaire"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="job-detail-item d-flex">
+                                <span class="job-detail-label">Postes disponibles:</span>
+                                <span class="job-detail-value" id="modal-postes"></span>
+                            </div>
+                            <div class="job-detail-item d-flex">
+                                <span class="job-detail-label">Expérience requise:</span>
+                                <span class="job-detail-value" id="modal-experience"></span>
+                            </div>
+                            <div class="job-detail-item d-flex">
+                                <span class="job-detail-label">Niveau d'études:</span>
+                                <span class="job-detail-value" id="modal-etudes"></span>
+                            </div>
+                            <div class="job-detail-item d-flex">
+                                <span class="job-detail-label">Langue:</span>
+                                <span class="job-detail-value" id="modal-langue"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="job-detail-item d-flex">
+                                <span class="job-detail-label">Genre:</span>
+                                <span class="job-detail-value" id="modal-genre"></span>
+                            </div>
+                            <div class="job-detail-item d-flex">
+                                <span class="job-detail-label">Téléphone:</span>
+                                <span class="job-detail-value" id="modal-tel"></span>
+                            </div>
+                            <div class="job-detail-item d-flex">
+                                <span class="job-detail-label">Email:</span>
+                                <span class="job-detail-value" id="modal-email"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="job-detail-item">
+                        <h6 class="job-detail-label">Description du poste:</h6>
+                        <div class="description-box">
+                            <p id="modal-description"></p>
+                        </div>
+                    </div>
+
+                    <div class="job-detail-item">
+                        <h6 class="job-detail-label">Exigences et compétences:</h6>
+                        <div class="description-box">
+                            <p id="modal-exigence"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-primary" id="postuler-btn">Postuler maintenant</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Bootstrap pour postuler (AJOUT) -->
+<div class="modal fade" id="candidatureModal" tabindex="-1" aria-labelledby="candidatureModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="candidatureModalLabel">Postuler à l'offre</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="candidature-form" method="post" enctype="multipart/form-data" action="{{ path('app_candidatures_new') }}">
+                <div class="modal-body">
+                    <input type="hidden" id="candidature-offre-id" name="offre_id">
+                    
+                    <!-- Informations de l'offre -->
+                    <div class="alert alert-info">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <img id="candidature-logo" src="" class="company-logo-sm" alt="Logo entreprise">
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h6 class="mb-1" id="candidature-offre-title"></h6>
+                                <p class="mb-0 text-muted" id="candidature-company-name"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lettre de motivation -->
+                    <div class="mb-4">
+                        <label for="lettreDeMotivation" class="form-label">
+                            Lettre de motivation <small class="text-muted">(Optionnel)</small>
+                        </label>
+                        <textarea 
+                            class="form-control" 
+                            id="lettreDeMotivation" 
+                            name="lettreDeMotivation" 
+                            rows="6" 
+                            placeholder="Rédigez votre lettre de motivation ici..."
+                            maxlength="2000"
+                        ></textarea>
+                        <div class="form-text">
+                            Maximum 2000 caractères. Vous pouvez également uploader un PDF.
+                        </div>
+                    </div>
+                    
+                    <!-- Upload PDF -->
+                    <div class="mb-4">
+                        <label for="cheminPdf" class="form-label">
+                            Ou uploader votre lettre de motivation (PDF)
+                        </label>
+                        <input 
+                            type="file" 
+                            class="form-control" 
+                            id="cheminPdf" 
+                            name="cheminPdf" 
+                            accept=".pdf"
+                        >
+                        <div class="form-text">
+                            Fichier PDF uniquement, taille maximum : 2MB
+                        </div>
+                    </div>
+                    
+                    <!-- Informations du candidat -->
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h6 class="card-title">Vos informations</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <small class="text-muted">Nom complet:</small>
+                                    <p id="candidat-nom" class="mb-2">
+                                        {% if app.user %}
+                                            {{ app.user.nomEtPrenom }}
+                                        {% else %}
+                                            Non connecté
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <small class="text-muted">Email:</small>
+                                    <p id="candidat-email" class="mb-2">
+                                        {% if app.user %}
+                                            {{ app.user.email }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="alert alert-warning mt-2">
+                                <small>
+                                    <i class="bi bi-info-circle"></i>
+                                    Assurez-vous que votre profil est à jour avant de postuler.
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-primary" id="submit-candidature">
+                        <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                        <span class="btn-text">Soumettre ma candidature</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+       <footer class="site-footer">
+            <div class="container">
+                <div class="row">
+
+                    <div class="col-lg-6 col-12 me-auto mb-5 mb-lg-0">
+                        <a class="navbar-brand d-flex align-items-center" href="index.html">
+                            <img src="images/logo.png" class="navbar-brand-image img-fluid" alt="">
+                            <span class="navbar-brand-text">
+                                Tiya
+                                <small>Golf Club</small>
+                            </span>
+                        </a>
+                    </div>
+
+                    <div class="col-lg-3 col-12">
+                        <h5 class="site-footer-title mb-4">Join Us</h5>
+
+                        <p class="d-flex border-bottom pb-3 mb-3 me-lg-3">
+                            <span>Mon-Fri</span>
+                            6:00 AM - 6:00 PM
+                        </p>
+
+                        <p class="d-flex me-lg-3">
+                            <span>Sat-Sun</span>
+                            6:30 AM - 8:30 PM
+                        </p>
+                        <br>
+                        <p class="copyright-text">Copyright © 2048 Tiya Golf Club</p>
+                    </div>
+
+                        <div class="col-lg-2 col-12 ms-auto">
+                            <ul class="social-icon mt-lg-5 mt-3 mb-4">
+                                <li class="social-icon-item">
+                                    <a href="#" class="social-icon-link bi-instagram"></a>
+                                </li>
+
+                                <li class="social-icon-item">
+                                    <a href="#" class="social-icon-link bi-twitter"></a>
+                                </li>
+
+                                <li class="social-icon-item">
+                                    <a href="#" class="social-icon-link bi-whatsapp"></a>
+                                </li>
+                            </ul>
+                            <p class="copyright-text">Design: <a rel="nofollow" href="https://templatemo.com" target="_blank">TemplateMo</a></p>
+                            
+                        </div>
+
+                </div>
+            </div>
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#81B29A" fill-opacity="1" d="M0,224L34.3,192C68.6,160,137,96,206,90.7C274.3,85,343,139,411,144C480,149,549,107,617,122.7C685.7,139,754,213,823,240C891.4,267,960,245,1029,224C1097.1,203,1166,181,1234,160C1302.9,139,1371,117,1406,106.7L1440,96L1440,320L1405.7,320C1371.4,320,1303,320,1234,320C1165.7,320,1097,320,1029,320C960,320,891,320,823,320C754.3,320,686,320,617,320C548.6,320,480,320,411,320C342.9,320,274,320,206,320C137.1,320,69,320,34,320L0,320Z"></path></svg>
+        </footer>
+
+</div>
+
+
+
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Éléments du DOM
+    const searchInput = document.getElementById('search-input');
+    const governorateCheckboxes = document.querySelectorAll('.governorate-checkbox');
+    const salaryRange = document.getElementById('salary-range');
+    const salaryValue = document.getElementById('salary-value');
+    const offresContainer = document.getElementById('offres-container');
+    const noResults = document.getElementById('no-results');
+    const totalOffres = document.getElementById('total-offres');
+    const governorateCount = document.getElementById('governorate-count');
+    const selectAllGov = document.getElementById('select-all-gov');
+    const clearAllGov = document.getElementById('clear-all-gov');
+    const resetFilters = document.getElementById('reset-filters');
+    const pagination = document.getElementById('pagination');
+
+    // Variables de configuration
+    const offresPerPage = 5;
+    let currentPage = 1;
+    let totalPages = 1;
+    let filteredOffres = [];
+
+    // Variables de filtrage
+    let currentFilters = {
+        search: '',
+        governorates: [],
+        minSalary: 0
+    };
+
+    // Timer pour la recherche en temps réel
+    let searchTimer;
+
+    // Initialisation
+    updateSalaryDisplay();
+    updateGovernorateCount();
+    initPagination();
+
+    // Événements avec AJAX en temps réel
+    searchInput.addEventListener('input', function() {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function() {
+            currentFilters.search = searchInput.value.toLowerCase().trim();
+            currentPage = 1;
+            filterOffres();
+        }, 300);
+    });
+
+    governorateCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            updateSelectedGovernorates();
+            currentPage = 1;
+            filterOffres();
+        });
+    });
+
+    salaryRange.addEventListener('input', function() {
+        updateSalaryDisplay();
+        currentFilters.minSalary = parseInt(this.value);
+        currentPage = 1;
+        filterOffres();
+    });
+
+    selectAllGov.addEventListener('click', function() {
+        governorateCheckboxes.forEach(checkbox => {
+            checkbox.checked = true;
+        });
+        updateSelectedGovernorates();
+        currentPage = 1;
+        filterOffres();
+    });
+
+    clearAllGov.addEventListener('click', function() {
+        governorateCheckboxes.forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        updateSelectedGovernorates();
+        currentPage = 1;
+        filterOffres();
+    });
+
+    resetFilters.addEventListener('click', function() {
+        resetAllFilters();
+    });
+
+    // Fonctions de filtrage et pagination
+    function updateSalaryDisplay() {
+        salaryValue.textContent = salaryRange.value + ' DT';
+    }
+
+    function updateSelectedGovernorates() {
+        currentFilters.governorates = Array.from(governorateCheckboxes)
+            .filter(checkbox => checkbox.checked)
+            .map(checkbox => checkbox.value.toLowerCase());
+        updateGovernorateCount();
+    }
+
+    function updateGovernorateCount() {
+        const count = currentFilters.governorates.length;
+        governorateCount.textContent = count;
+    }
+
+    function filterOffres() {
+        const allOffres = document.querySelectorAll('.offre-item');
+        filteredOffres = [];
+
+        allOffres.forEach((offre, index) => {
+            const nom = offre.dataset.nom;
+            const entreprise = offre.dataset.entreprise;
+            const type = offre.dataset.type;
+            const gouvernorat = offre.dataset.gouvernorat;
+            const salaire = parseInt(offre.dataset.salaire) || 0;
+            const competences = offre.dataset.competences;
+            const description = offre.dataset.description;
+
+            let matchesSearch = true;
+            let matchesGovernorate = true;
+            let matchesSalary = true;
+
+            if (currentFilters.search) {
+                const searchTerms = currentFilters.search.split(' ');
+                matchesSearch = searchTerms.some(term => 
+                    nom.includes(term) || 
+                    entreprise.includes(term) || 
+                    type.includes(term) ||
+                    competences.includes(term) ||
+                    description.includes(term)
+                );
+            }
+
+            if (currentFilters.governorates.length > 0) {
+                matchesGovernorate = currentFilters.governorates.some(gov => 
+                    gouvernorat.includes(gov)
+                );
+            }
+
+            if (currentFilters.minSalary > 0) {
+                matchesSalary = salaire >= currentFilters.minSalary;
+            }
+
+            if (matchesSearch && matchesGovernorate && matchesSalary) {
+                filteredOffres.push(index);
+            }
+        });
+
+        updateOffresDisplay();
+        updatePagination();
+    }
+
+    function updateOffresDisplay() {
+        const allOffres = document.querySelectorAll('.offre-item');
+        const startIndex = (currentPage - 1) * offresPerPage;
+        const endIndex = startIndex + offresPerPage;
+        const currentOffres = filteredOffres.slice(startIndex, endIndex);
+
+        allOffres.forEach(offre => {
+            offre.style.display = 'none';
+        });
+
+        currentOffres.forEach(offreIndex => {
+            allOffres[offreIndex].style.display = 'block';
+        });
+
+        if (filteredOffres.length === 0) {
+            noResults.style.display = 'block';
+            offresContainer.style.display = 'none';
+        } else {
+            noResults.style.display = 'none';
+            offresContainer.style.display = 'block';
+        }
+
+        totalOffres.textContent = `${filteredOffres.length} offres trouvées`;
+    }
+
+    function initPagination() {
+        totalPages = Math.ceil(document.querySelectorAll('.offre-item').length / offresPerPage);
+        updatePagination();
+    }
+
+    function updatePagination() {
+        totalPages = Math.ceil(filteredOffres.length / offresPerPage);
+
+        if (totalPages <= 1) {
+            pagination.style.display = 'none';
+            return;
+        }
+
+        pagination.style.display = 'flex';
+        pagination.innerHTML = '';
+
+        const prevLi = document.createElement('li');
+        prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+        prevLi.innerHTML = `<a class="page-link" href="#" data-page="${currentPage - 1}">Précédent</a>`;
+        pagination.appendChild(prevLi);
+
+        for (let i = 1; i <= totalPages; i++) {
+            const pageLi = document.createElement('li');
+            pageLi.className = `page-item ${i === currentPage ? 'active' : ''}`;
+            pageLi.innerHTML = `<a class="page-link" href="#" data-page="${i}">${i}</a>`;
+            pagination.appendChild(pageLi);
+        }
+
+        const nextLi = document.createElement('li');
+        nextLi.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+        nextLi.innerHTML = `<a class="page-link" href="#" data-page="${currentPage + 1}">Suivant</a>`;
+        pagination.appendChild(nextLi);
+
+        pagination.querySelectorAll('.page-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = parseInt(this.dataset.page);
+                if (page >= 1 && page <= totalPages) {
+                    currentPage = page;
+                    updateOffresDisplay();
+                    updatePagination();
+                }
+            });
+        });
+    }
+
+    function resetAllFilters() {
+        searchInput.value = '';
+        currentFilters.search = '';
+        governorateCheckboxes.forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        currentFilters.governorates = [];
+        salaryRange.value = 0;
+        currentFilters.minSalary = 0;
+        updateSalaryDisplay();
+        currentPage = 1;
+        updateGovernorateCount();
+        filterOffres();
+    }
+
+    // Initialisation des modals Bootstrap
+    const jobModalElement = document.getElementById('jobModal');
+    let jobModal;
+
+    if (typeof bootstrap !== 'undefined') {
+        jobModal = new bootstrap.Modal(jobModalElement);
+    }
+
+    // Gestion des clics sur les boutons
+    document.addEventListener('click', function(e) {
+        if (e.target.matches('.btn-details') || e.target.closest('.btn-details')) {
+            e.preventDefault();
+            const button = e.target.matches('.btn-details') ? e.target : e.target.closest('.btn-details');
+            openJobModal(button);
+        }
+
+        if (e.target.matches('.apply-btn') || e.target.closest('.apply-btn')) {
+            e.preventDefault();
+            const button = e.target.matches('.apply-btn') ? e.target : e.target.closest('.apply-btn');
+            checkCvBeforeApply(button);
+        }
+    });
+
+    // Fonction pour vérifier le CV avant d'ouvrir le modal de candidature
+// Fonction pour vérifier le CV avant d'ouvrir le modal de candidature
+function checkCvBeforeApply(button) {
+    console.log('Vérification de la connexion...');
+    
+    // Vérification basique : est-ce que l'utilisateur est connecté ?
+    const userConnected = {{ app.user ? 'true' : 'false' }};
+    
+    if (!userConnected) {
+        // Utilisateur non connecté
+        showNotification(
+            'Vous devez être connecté pour postuler. Veuillez créer un compte ou vous connecter.', 
+            'warning', 
+            '{{ path("app_login") }}'
+        );
+        return;
+    }
+    
+    // Si connecté, rediriger vers la page de candidature
+    console.log('Utilisateur connecté, redirection vers la page de candidature...');
+    openApplyModal(button);
+}
+
+// Fonction pour ouvrir le modal de candidature (redirection vers la page de candidature)
+function openApplyModal(button) {
+    const offreId = button.getAttribute('data-offre-id');
+    
+    // Construire l'URL avec l'ID de l'offre
+    const applyUrl = `{{ path('app_candidatures_new') }}?offre_id=${offreId}`;
+    
+    console.log('Redirection vers:', applyUrl);
+    
+    // Rediriger vers la page de candidature
+    window.location.href = applyUrl;
+}
+    // Fonction pour afficher les notifications avec redirection optionnelle
+    function showNotification(message, type = 'info', redirectUrl = null) {
+        const existingNotifications = document.querySelectorAll('.alert-notification');
+        existingNotifications.forEach(notif => notif.remove());
+
+        const alertClass = {
+            'success': 'alert-success',
+            'error': 'alert-danger',
+            'warning': 'alert-warning',
+            'info': 'alert-info'
+        }[type] || 'alert-info';
+
+        const notification = document.createElement('div');
+        notification.className = `alert ${alertClass} alert-dismissible fade show alert-notification`;
+        notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            max-width: 500px;
+        `;
+        
+        let buttonsHtml = '';
+        if (redirectUrl) {
+            const buttonText = type === 'warning' ? 
+                (message.includes('créer votre CV') ? 'Créer mon CV' : 'Compléter mon CV') :
+                'Créer un compte';
+            
+            buttonsHtml = `
+                <div class="mt-2 d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-light redirect-btn flex-fill">
+                        ${buttonText}
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-light" data-bs-dismiss="alert">
+                        Fermer
+                    </button>
+                </div>
+            `;
+        } else {
+            buttonsHtml = '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>';
+        }
+
+        const iconClass = {
+            'success': 'bi-check-circle-fill',
+            'error': 'bi-exclamation-circle-fill',
+            'warning': 'bi-exclamation-triangle-fill',
+            'info': 'bi-info-circle-fill'
+        }[type] || 'bi-info-circle-fill';
+
+        notification.innerHTML = `
+            <div class="d-flex align-items-start">
+                <i class="bi ${iconClass} me-2 mt-1"></i>
+                <div class="flex-grow-1">
+                    <div class="fw-semibold">${type === 'error' ? 'Erreur' : type === 'warning' ? 'Attention' : 'Information'}</div>
+                    ${message}
+                </div>
+            </div>
+            ${buttonsHtml}
+        `;
+
+        document.body.appendChild(notification);
+
+        // Gérer le bouton de redirection
+        if (redirectUrl) {
+            const redirectBtn = notification.querySelector('.redirect-btn');
+            redirectBtn.addEventListener('click', () => {
+                window.location.href = redirectUrl;
+            });
+        }
+
+        // Auto-fermer après 8 secondes seulement si pas de redirection
+        if (!redirectUrl) {
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    const bsAlert = new bootstrap.Alert(notification);
+                    bsAlert.close();
+                }
+            }, 8000);
+        }
+    }
+
+    // Fonction pour ouvrir le modal des détails
+    function openJobModal(button) {
+        const offreNom = button.getAttribute('data-offre-nom');
+        const offreEntreprise = button.getAttribute('data-offre-entreprise');
+        const offreType = button.getAttribute('data-offre-type');
+        const offrePostes = button.getAttribute('data-offre-postes');
+        const offreExperience = button.getAttribute('data-offre-experience');
+        const offreEtudes = button.getAttribute('data-offre-etudes');
+        const offreAdresse = button.getAttribute('data-offre-adresse');
+        const offreSalaire = button.getAttribute('data-offre-salaire');
+        const offreLogo = button.getAttribute('data-offre-logo');
+        const offreDescription = button.getAttribute('data-offre-description');
+        const offreExigence = button.getAttribute('data-offre-exigence');
+        const offreLangue = button.getAttribute('data-offre-langue');
+        const offreGenre = button.getAttribute('data-offre-genre');
+        const offreContrat = button.getAttribute('data-offre-contrat');
+        const offreTel = button.getAttribute('data-offre-tel');
+        const offreEmail = button.getAttribute('data-offre-email');
+
+        document.getElementById('modal-nom').textContent = offreNom;
+        document.getElementById('modal-entreprise').textContent = offreEntreprise;
+        document.getElementById('modal-type').textContent = offreType;
+        document.getElementById('modal-contrat').textContent = offreContrat;
+        document.getElementById('modal-adresse').textContent = offreAdresse;
+        document.getElementById('modal-salaire').textContent = offreSalaire + ' DT';
+        document.getElementById('modal-postes').textContent = offrePostes;
+        document.getElementById('modal-experience').textContent = offreExperience;
+        document.getElementById('modal-etudes').textContent = offreEtudes;
+        document.getElementById('modal-langue').textContent = offreLangue;
+        document.getElementById('modal-genre').textContent = offreGenre;
+        document.getElementById('modal-tel').textContent = offreTel;
+        document.getElementById('modal-email').textContent = offreEmail;
+        document.getElementById('modal-description').textContent = offreDescription;
+        document.getElementById('modal-exigence').textContent = offreExigence;
+        document.getElementById('modal-logo').src = offreLogo;
+
+        document.getElementById('jobModalLabel').textContent = offreNom + ' - ' + offreEntreprise;
+
+        if (jobModal) {
+            jobModal.show();
+        }
+    }
+
+    // Fonction pour ouvrir le modal de candidature (redirection vers la page de candidature)
+    function openApplyModal(button) {
+        const offreId = button.getAttribute('data-offre-id');
+        
+        // Construire l'URL avec l'ID de l'offre
+        const applyUrl = `{{ path('app_candidatures_new') }}?offre_id=${offreId}`;
+        
+        // Rediriger vers la page de candidature
+        window.location.href = applyUrl;
+    }
+
+    // Gestion du bouton "Postuler maintenant" dans le modal des détails
+    document.getElementById('postuler-btn').addEventListener('click', function() {
+        if (jobModal) {
+            jobModal.hide();
+        }
+
+        const offreNom = document.getElementById('modal-nom').textContent;
+        const applyButton = document.querySelector(`.apply-btn[data-offre-nom="${offreNom}"]`);
+
+        if (applyButton) {
+            checkCvBeforeApply(applyButton);
+        }
+    });
+});
+</script>
+</body>
+</html>

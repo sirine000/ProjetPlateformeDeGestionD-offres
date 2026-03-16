@@ -1,0 +1,22 @@
+# framework:
+#     mailer:
+#         dsn: '%env(MAILER_DSN)%'
+
+
+        # envelope:
+        #     sender: 'sirine.meteoui@gmail.com'
+        # headers:
+        #     From: 'ProLink <sirine.meteoui@gmail.com>'framework:
+# framework:
+#     mailer:
+#         dsn: '%env(MAILER_DSN)%'
+#         envelope:
+#             sender: 'noreply@prolink.tn'
+
+framework:
+    mailer:
+        dsn: '%env(MAILER_DSN)%'
+        envelope:
+            sender: 'noreply@prolink.tn'
+        headers:
+            from: 'ProLink <noreply@prolink.tn>'
