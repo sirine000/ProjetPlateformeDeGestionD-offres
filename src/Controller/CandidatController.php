@@ -23,7 +23,7 @@ class CandidatController extends AbstractController
         // Récupérer le CV du candidat connecté (un seul CV par candidat)
         $cv = $cvRepository->findOneBy(['candidat' => $this->getUser()]);
 
-        return $this->render('baseCandidat.html.twig', [
+        return $this->render('candidat/dashboard.html.twig', [
             'cv' => $cv,  // Passer 'cv' au template
         ]);
     }

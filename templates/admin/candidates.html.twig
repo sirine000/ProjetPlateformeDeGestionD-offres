@@ -1,0 +1,76 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Candidats | ProLink Admin{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 font-weight-bold mb-1">Gestion des Candidats</h1>
+            <p class="text-muted small mb-0">Consultez la liste des talents et leurs activités</p>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Candidat</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>Statut</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for candidate in candidates %}
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-shape bg-info-soft me-3" style="width: 40px; height: 40px; font-size: 0.9rem;">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">{{ candidate.nomEtPrenom }}</div>
+                                            <small class="text-muted">Inscrit le : {{ candidate.dateDeCreation|date('d/m/Y') }}</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{ candidate.email }}</td>
+                                <td>
+                                    {{ candidate.dateDeNaissance ? candidate.dateDeNaissance.diff(date('now')).y ~ ' ans' : 'N/A' }}
+                                </td>
+                                <td>
+                                    {% if candidate.isActive %}
+                                        <span class="badge bg-success-soft text-success px-3">Actif</span>
+                                    {% else %}
+                                        <span class="badge bg-danger-soft text-danger px-3">Suspendu</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end pe-4">
+                                    <form action="{{ path('app_admin_user_toggle', {'id': candidate.id}) }}" method="POST" style="display:inline;">
+                                        <button type="submit" class="btn btn-toggle {{ candidate.isActive ? 'btn-outline-danger' : 'btn-outline-success' }}">
+                                            {% if candidate.isActive %}
+                                                <i class="fas fa-lock me-1"></i> Bloquer
+                                            {% else %}
+                                                <i class="fas fa-lock-open me-1"></i> Débloquer
+                                            {% endif %}
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="fas fa-users fa-3x mb-3 opacity-25"></i>
+                                    <p>Aucun candidat inscrit pour le moment.</p>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -111,18 +111,15 @@ final class AccueilController extends AbstractController
     #[Route('/inscription', name: 'app_inscription', methods: ['POST'])]
     public function inscription(Request $request): JsonResponse
     {
-        $this->logger->info('=== INSCRIPTION AJAX REQUEST ===');
+        $this->logger->info('=== INSCRIPTION REQUEST ===');
         
-        // Récupérer les données JSON
-        $data = json_decode($request->getContent(), true);
-        $this->logger->info('Données reçues: ' . json_encode($data));
-
-        if (!$data) {
-            return new JsonResponse([
-                'success' => false,
-                'message' => 'Données manquantes'
-            ], 400);
+        // Récupérer les données (soit JSON, soit POST direct pour les fichiers)
+        $data = $request->request->all();
+        if (empty($data)) {
+            $data = json_decode($request->getContent(), true) ?? [];
         }
+        
+        $this->logger->info('Données reçues: ' . json_encode($data));
 
         try {
             // Validation des données requises
@@ -178,6 +175,21 @@ final class AccueilController extends AbstractController
                 $user = $this->createCandidat($data);
             } else {
                 $user = $this->createRecruteur($data);
+                
+                // Gestion du téléchargement du logo
+                $logoFile = $request->files->get('logoEntreprise');
+                if ($logoFile) {
+                    $newFilename = uniqid().'.'.$logoFile->guessExtension();
+                    try {
+                        $logoFile->move(
+                            $this->getParameter('kernel.project_dir').'/public/Uploads/logos',
+                            $newFilename
+                        );
+                        $user->setLogoEntreprise($newFilename);
+                    } catch (\Exception $e) {
+                        $this->logger->error('Erreur upload logo: ' . $e->getMessage());
+                    }
+                }
             }
 
             // Hasher le mot de passe

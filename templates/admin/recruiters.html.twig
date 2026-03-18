@@ -1,0 +1,83 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Recruteurs | ProLink Admin{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 font-weight-bold mb-1">Gestion des Recruteurs</h1>
+            <p class="text-muted small mb-0">Surveillez et gérez les comptes entreprises</p>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Entreprise</th>
+                            <th>Contact</th>
+                            <th>Offres</th>
+                            <th>Statut</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for recruiter in recruiters %}
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        {% if recruiter.logoEntreprise %}
+                                            <img src="{{ asset('uploads/logos/' ~ recruiter.logoEntreprise) }}" class="rounded-circle me-3" style="width: 40px; height: 40px; object-fit: cover;" onerror="this.src='https://ui-avatars.com/api/?name={{ recruiter.nomEntreprise }}&background=E7EAFB&color=4361EE'">
+                                        {% else %}
+                                            <div class="icon-shape bg-primary-soft me-3" style="width: 40px; height: 40px; font-size: 0.9rem;">
+                                                <i class="fas fa-building"></i>
+                                            </div>
+                                        {% endif %}
+                                        <div>
+                                            <div class="fw-bold">{{ recruiter.nomEntreprise }}</div>
+                                            <small class="text-muted">{{ recruiter.adresse }}</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div>{{ recruiter.nomEtPrenom }}</div>
+                                    <small class="text-muted">{{ recruiter.email }}</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info-soft text-info">{{ recruiter.offres|length }} offres</span>
+                                </td>
+                                <td>
+                                    {% if recruiter.isActive %}
+                                        <span class="badge bg-success-soft text-success px-3">Actif</span>
+                                    {% else %}
+                                        <span class="badge bg-danger-soft text-danger px-3">Suspendu</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end pe-4">
+                                    <form action="{{ path('app_admin_user_toggle', {'id': recruiter.id}) }}" method="POST" style="display:inline;">
+                                        <button type="submit" class="btn btn-toggle {{ recruiter.isActive ? 'btn-outline-danger' : 'btn-outline-success' }}">
+                                            {% if recruiter.isActive %}
+                                                <i class="fas fa-user-slash me-1"></i> Suspendre
+                                            {% else %}
+                                                <i class="fas fa-user-check me-1"></i> Activer
+                                            {% endif %}
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="fas fa-building fa-3x mb-3 opacity-25"></i>
+                                    <p>Aucun recruteur n'est inscrit pour le moment.</p>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

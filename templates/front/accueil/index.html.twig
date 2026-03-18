@@ -23,19 +23,21 @@
     /* NAVBAR AMÉLIORÉE */
     /* ============================== */
     .navbar-custom {
-        background-color: rgba(255, 255, 255, 0.98);
-        backdrop-filter: blur(10px);
-        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
-        position: sticky;
+        background-color: transparent !important;
+        position: fixed !important;
+        width: 100%;
         top: 0;
         z-index: 1040;
-        transition: all 0.3s ease;
-        padding: 12px 0;
+        transition: all 0.3s ease-in-out;
+        padding: 20px 0 !important;
+        border: none !important;
+        box-shadow: none !important;
     }
 
     .navbar-custom.scrolled {
-        background: rgba(255, 255, 255, 0.98);
-        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.12);
+        background-color: rgba(255, 255, 255, 0.98) !important;
+        padding: 10px 0 !important;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
     }
 
     .brand-logo img {
@@ -48,13 +50,214 @@
         transform: scale(1.05);
     }
 
-    .nav-link {
-        color: #2d3748 !important;
-        font-weight: 600;
-        font-size: 15px;
-        padding: 8px 16px !important;
-        transition: all 0.3s ease;
+    /* Premium Modal Styles */
+    .premium-modal .modal-content {
+        border: none;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .premium-modal .modal-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        color: white;
+        padding: 40px 30px;
+        border: none;
         position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .premium-modal .modal-header .btn-close {
+        position: absolute;
+        top: 25px;
+        right: 25px;
+        filter: brightness(0) invert(1);
+        opacity: 0.8;
+        transition: all 0.2s ease;
+    }
+
+    .premium-modal .modal-header .btn-close:hover {
+        opacity: 1;
+        transform: rotate(90deg);
+    }
+
+    .premium-modal .company-logo-container {
+        width: 90px;
+        height: 90px;
+        background: white;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        margin-bottom: 20px;
+    }
+
+    .premium-modal .company-logo-container img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .premium-modal .modal-title {
+        font-size: 1.75rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+        letter-spacing: -0.02em;
+    }
+
+    .premium-modal .modal-company-subtitle {
+        font-size: 1.15rem;
+        opacity: 0.95;
+        font-weight: 500;
+        color: #dbeafe;
+    }
+
+    .premium-modal .modal-body {
+        padding: 40px;
+        background-color: #fff;
+    }
+
+    .premium-modal .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+
+    .premium-modal .info-card {
+        background: #f8fafc;
+        padding: 15px 10px;
+        border-radius: 18px;
+        text-align: center;
+        border: 1px solid #f1f5f9;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .premium-modal .info-card:hover {
+        background: #ffffff;
+        border-color: #3b82f6;
+        box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.1);
+        transform: translateY(-4px);
+    }
+
+    .premium-modal .info-card i {
+        font-size: 1.4rem;
+        color: #3b82f6;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .premium-modal .info-card .label {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #94a3b8;
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+    }
+
+    .premium-modal .info-card .value {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .premium-modal .section-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .premium-modal .section-title i {
+        width: 32px;
+        height: 32px;
+        background: #eff6ff;
+        color: #3b82f6;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+    }
+
+    .premium-modal .content-box {
+        background: #f8fafc;
+        padding: 24px;
+        border-radius: 20px;
+        line-height: 1.8;
+        color: #475569;
+        margin-bottom: 35px;
+        white-space: pre-line;
+        border: 1px solid #f1f5f9;
+    }
+
+    .premium-modal .modal-footer {
+        padding: 25px 40px 35px;
+        border: none;
+        background-color: white;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .premium-modal .btn-secondary {
+        background: #f1f5f9;
+        color: #64748b;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 14px;
+        font-weight: 700;
+        transition: all 0.2s;
+    }
+
+    .premium-modal .btn-secondary:hover {
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+    .premium-modal .btn-primary {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        border: none;
+        padding: 14px 40px;
+        border-radius: 14px;
+        font-weight: 700;
+        box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+        transition: all 0.3s;
+    }
+
+    .premium-modal .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.5);
+        filter: brightness(1.1);
+    }
+
+    .nav-link {
+        color: white !important;
+        font-weight: 600;
+        font-size: 16px;
+        padding: 10px 18px !important;
+        transition: all 0.3s ease;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .navbar-custom.scrolled .nav-link {
+        color: #1a202c !important;
+        text-shadow: none;
+    }
+    
+    .navbar-custom.scrolled .nav-link:hover {
+        color: #667eea !important;
     }
 
     .nav-link::after {
@@ -96,7 +299,7 @@
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
         background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-        color: white;
+        color: white !important;
     }
 
     .btn-inscription {
@@ -130,7 +333,11 @@
     }
 
     .navbar-toggler-icon {
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgb%28255, 255, 255%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    }
+
+    .navbar-custom.scrolled .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgb%280, 0, 0%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
     }
 
     .dropdown-menu {
@@ -358,11 +565,7 @@
         background-color: #efefef54;
     }
 
-    .navbar .navbar-expand-lg{
-        background-color: #ffffff33;
-    }
     nav{
-        background-color : white;
     }
 
     /* Styles pour le formulaire d'inscription */
@@ -487,13 +690,80 @@
     color: white;
 }
 
-.role-selector-card.active .text-muted {
-    color: rgba(255,255,255,0.8) !important;
-}
+    .role-selector-card.active i {
+        color: white;
+    }
 
-.role-selector-card.active i {
-    color: white;
-}
+    /* Form Validation Premium Styles */
+    .form-control.is-invalid {
+        border-color: #dc3545 !important;
+        background-image: none !important;
+        box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.1) !important;
+    }
+
+    .form-control.is-valid {
+        border-color: #198754 !important;
+        background-image: none !important;
+        box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.1) !important;
+    }
+
+    .invalid-feedback {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #dc3545;
+        margin-top: 5px;
+        display: none;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .form-control.is-invalid + .invalid-feedback {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Password Toggle Component */
+    .password-field-container {
+        position: relative;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #94a3b8;
+        z-index: 10;
+        transition: color 0.2s;
+        padding: 5px;
+    }
+
+    .password-toggle:hover {
+        color: #667eea;
+    }
+
+    /* Password Strength Bar Improvements */
+    .password-strength-container {
+        height: 6px;
+        background: #e2e8f0;
+        border-radius: 10px;
+        margin-top: 8px;
+        overflow: hidden;
+    }
+
+    .password-strength-progress {
+        height: 100%;
+        width: 0;
+        transition: all 0.4s ease;
+    }
+
+    .strength-weak { background: #dc3545; width: 33%; }
+    .strength-medium { background: #ffc107; width: 66%; }
+    .strength-strong { background: #198754; width: 100%; }
 </style>
         {% endblock %}
     </head>
@@ -501,26 +771,25 @@
     <body>
         <main>
             {% block navbar %}
-<nav class="navbar navbar-expand-lg navbar-custom">
+<nav class="navbar navbar-expand-lg navbar-custom" id="site-navbar">
     <div class="container">
-        <div class="brand-logo">
-            <a href="#">
-                <img src="{{ asset('imagess/logoo.png') }}" alt="ProLink Logo" style="max-width: 200px;">
+        <a class="navbar-brand me-4" href="#">
+            <img src="{{ asset('imagess/logoo.png') }}" alt="ProLink Logo" style="max-height: 50px; width: auto;">
+        </a>
+
+        <div class="d-flex align-items-center ms-auto order-lg-last">
+            <a class="btn custom-border-btn d-flex align-items-center" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button">
+                <i class="fas fa-sign-in-alt me-2"></i>
+                <span>Se connecter</span>
             </a>
+
+            <button class="navbar-toggler ms-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
         </div>
 
-        <div class="d-lg-none ms-auto me-3">
-            <a class="btn custom-border-btn" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
-                <i class="fas fa-sign-in-alt me-2"></i>Connexion
-            </a>
-        </div>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse">
-            <ul class="navbar-nav ms-lg-auto align-items-center">
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
                 <li class="nav-item">
                     <a class="nav-link click-scroll" href="#section_1">Accueil</a>
                 </li>
@@ -551,20 +820,8 @@
                             <li><a class="dropdown-item" href="{{ path('app_logout') }}">Déconnexion</a></li>
                         </ul>
                     </li>
-                {% else %}
-                    <li class="nav-item d-none d-lg-block">
-                        <a class="btn btn-inscription" href="#section_3">
-                            <i class="fas fa-user-plus me-2"></i>Inscription
-                        </a>
-                    </li>
                 {% endif %}
             </ul>
-
-            <div class="d-none d-lg-block ms-lg-3">
-                <a class="btn custom-border-btn" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
-                    <i class="fas fa-sign-in-alt me-2"></i>Connexion
-                </a>
-            </div>
         </div>
     </div>
 </nav>
@@ -574,7 +831,7 @@
 <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">                
     <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="offcanvasExampleLabel">
-            <span id="offcanvas-main-title">Connexion</span>
+            <span id="offcanvas-main-title">Se connecter</span>
         </h5>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
@@ -594,14 +851,19 @@
                             <input type="email" name="_username" id="member-login-email" class="form-control" 
                                    placeholder="sirine.metoui.1@esprit.tn" 
                                    value="{{ last_username is defined ? last_username : '' }}" required>
+                            <div class="invalid-feedback" id="login-email-error">Veuillez entrer une adresse email valide.</div>
                         </div>
                         
                         <div class="mb-4">
                             <label class="form-label mb-2" for="member-login-password">
                                 <i class="fas fa-lock me-2"></i>Mot de passe
                             </label>
-                            <input type="password" name="_password" id="member-login-password" 
-                                   class="form-control" placeholder="Votre mot de passe" required>
+                            <div class="password-field-container">
+                                <input type="password" name="_password" id="member-login-password" 
+                                       class="form-control" placeholder="Votre mot de passe" required>
+                                <i class="fas fa-eye password-toggle" data-target="member-login-password"></i>
+                            </div>
+                            <div class="invalid-feedback" id="login-password-error">Veuillez entrer votre mot de passe.</div>
                         </div>
                         
                         <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
@@ -625,10 +887,23 @@
                         </div>
                         
                         {% if error %}
-                            <div class="alert alert-danger mt-3">
-                                <i class="fas fa-exclamation-triangle me-2"></i>
-                                {{ error.messageKey|trans(error.messageData, 'security') }}
+                            <div class="alert alert-danger mt-3 shadow-sm border-start border-4 border-danger animate__animated animate__shakeX">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-exclamation-circle fa-2x me-3"></i>
+                                    <div>
+                                        <h6 class="alert-heading mb-1 fw-bold">Échec de connexion</h6>
+                                        <p class="mb-0 small">
+                                            Identifiants incorrects pour : <strong>{{ last_username }}</strong>
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
+                            <script>
+                                document.addEventListener('DOMContentLoaded', function() {
+                                    const emailInput = document.getElementById('member-login-email');
+                                    if (emailInput) emailInput.classList.add('is-invalid');
+                                });
+                            </script>
                         {% endif %}
                         
                         <div class="text-center mt-4 pt-3 border-top">
@@ -1194,7 +1469,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </label>
                             <input type="text" class="form-control" id="nomEtPrenom" name="nomEtPrenom" 
                                    placeholder="Ex: Jean Dupont" required>
-                            <div class="error-message" id="nomEtPrenom-error"></div>
+                            <div class="invalid-feedback" id="nomEtPrenom-error">Ce champ est requis.</div>
                         </div>
                         <div class="col-md-6">
                             <label for="email" class="form-label">
@@ -1202,7 +1477,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </label>
                             <input type="email" class="form-control" id="email" name="email" 
                                    placeholder="exemple@email.com" required>
-                            <div class="error-message" id="email-error"></div>
+                            <div class="invalid-feedback" id="email-error">Adresse email invalide.</div>
                         </div>
                     </div>
 
@@ -1211,21 +1486,27 @@ document.addEventListener('DOMContentLoaded', function() {
                             <label for="password" class="form-label">
                                 <i class="fas fa-lock me-2"></i>Mot de passe *
                             </label>
-                            <input type="password" class="form-control" id="password" name="password" 
-                                   minlength="6" placeholder="••••••••" required>
-                            <div class="password-strength">
-                                <div class="password-strength-bar" id="password-strength-bar"></div>
+                            <div class="password-field-container">
+                                <input type="password" class="form-control" id="password" name="password" 
+                                       minlength="6" placeholder="••••••••" required>
+                                <i class="fas fa-eye password-toggle" data-target="password"></i>
+                            </div>
+                            <div class="password-strength-container">
+                                <div class="password-strength-progress" id="password-strength-progress"></div>
                             </div>
                             <div class="form-note">Minimum 6 caractères (majuscule, minuscule, chiffre)</div>
-                            <div class="error-message" id="password-error"></div>
+                            <div class="invalid-feedback" id="password-error">Le mot de passe doit respecter les critères.</div>
                         </div>
                         <div class="col-md-6">
                             <label for="confirmPassword" class="form-label">
                                 <i class="fas fa-lock me-2"></i>Confirmer le mot de passe *
                             </label>
-                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" 
-                                   placeholder="••••••••" required>
-                            <div class="error-message" id="confirmPassword-error"></div>
+                            <div class="password-field-container">
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" 
+                                       placeholder="••••••••" required>
+                                <i class="fas fa-eye password-toggle" data-target="confirmPassword"></i>
+                            </div>
+                            <div class="invalid-feedback" id="confirmPassword-error">Les mots de passe ne correspondent pas.</div>
                         </div>
                     </div>
 
@@ -1242,7 +1523,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 </label>
                                 <input type="date" class="form-control" id="dateDeNaissance" name="dateDeNaissance">
                                 <div class="form-note">Vous devez avoir au moins 18 ans</div>
-                                <div class="error-message" id="dateDeNaissance-error"></div>
+                                <div class="invalid-feedback" id="dateDeNaissance-error">Vous devez avoir au moins 18 ans.</div>
                             </div>
                             <div class="col-md-6">
                                 <label for="telephone" class="form-label">
@@ -1267,7 +1548,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 </label>
                                 <input type="text" class="form-control" id="nomEntreprise" name="nomEntreprise" 
                                        placeholder="Ex: Tech Solutions">
-                                <div class="error-message" id="nomEntreprise-error"></div>
+                                <div class="invalid-feedback" id="nomEntreprise-error">Ce champ est requis.</div>
                             </div>
                             <div class="col-md-6">
                                 <label for="adresse" class="form-label">
@@ -1275,7 +1556,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 </label>
                                 <input type="text" class="form-control" id="adresse" name="adresse" 
                                        placeholder="Ex: Tunis, Tunisie">
-                                <div class="error-message" id="adresse-error"></div>
+                                <div class="invalid-feedback" id="adresse-error">Ce champ est requis.</div>
                             </div>
                         </div>
 
@@ -1314,7 +1595,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                       rows="4" minlength="20" maxlength="500" 
                                       placeholder="Décrivez votre entreprise, ses activités, sa culture..."></textarea>
                             <div class="form-note">20 à 500 caractères (<span id="char-count">0</span>/500)</div>
-                            <div class="error-message" id="descriptionEntreprise-error"></div>
+                            <div class="invalid-feedback" id="descriptionEntreprise-error">La description doit contenir entre 20 et 500 caractères.</div>
                         </div>
                     </div>
 
@@ -1331,460 +1612,424 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-
-
     document.addEventListener('DOMContentLoaded', function() {
-    console.log('🔐 Initialisation du système de réinitialisation de mot de passe');
+        console.log('🚀 System Initialization: Authentication Validation & Premium UI');
 
-    // Éléments DOM
-    const loginSection = document.getElementById('login-section');
-    const forgotPasswordSection = document.getElementById('forgot-password-section');
-    const showForgotPasswordBtn = document.getElementById('show-forgot-password');
-    const backToLoginBtns = document.querySelectorAll('#back-to-login, #back-to-login-success');
-    const forgotPasswordForm = document.getElementById('forgot-password-form');
-    const forgotAlert = document.getElementById('forgot-alert');
-    const forgotSuccess = document.getElementById('forgot-success');
-    const offcanvasTitle = document.getElementById('offcanvas-main-title');
-    const forgotSubmitBtn = document.getElementById('forgot-submit-btn');
-    const roleSelectorCards = document.querySelectorAll('.role-selector-card');
-    const roleInput = document.getElementById('forgot-role');
+        // ==========================================
+        // 0. AUTO-OPEN LOGIN IF ERROR
+        // ==========================================
+        {% if error %}
+            console.log('⚠️ Login error detected, opening offcanvas...');
+            const loginOffcanvas = new bootstrap.Offcanvas(document.getElementById('offcanvasExample'));
+            loginOffcanvas.show();
+        {% endif %}
 
-    // Gestion des sélecteurs de rôle
-    function initRoleSelection() {
-        roleSelectorCards.forEach(card => {
-            card.addEventListener('click', function() {
-                // Retirer active de toutes les cartes
-                roleSelectorCards.forEach(c => c.classList.remove('active'));
-                
-                // Activer la carte cliquée
-                this.classList.add('active');
-                
-                // Mettre à jour la valeur du rôle
-                const role = this.dataset.role;
-                roleInput.value = role;
-                
-                console.log('🎯 Rôle sélectionné:', role);
+        // ==========================================
+        // 1. HELPERS & UTILITIES
+        // ==========================================
+        const ValidationHelper = {
+            isValidEmail: (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+            
+            showError: (input, errorId, message) => {
+                input.classList.add('is-invalid');
+                input.classList.remove('is-valid');
+                const errorDiv = document.getElementById(errorId);
+                if (errorDiv) {
+                    errorDiv.textContent = message;
+                    errorDiv.style.display = 'block';
+                }
+            },
+            
+            showSuccess: (input, errorId) => {
+                input.classList.remove('is-invalid');
+                input.classList.add('is-valid');
+                const errorDiv = document.getElementById(errorId);
+                if (errorDiv) errorDiv.style.display = 'none';
+            },
+            
+            reset: (input, errorId) => {
+                input.classList.remove('is-invalid', 'is-valid');
+                const errorDiv = document.getElementById(errorId);
+                if (errorDiv) errorDiv.style.display = 'none';
+            }
+        };
+
+        // ==========================================
+        // 2. PASSWORD VISIBILITY TOGGLE
+        // ==========================================
+        document.querySelectorAll('.password-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const targetId = this.dataset.target;
+                const input = document.getElementById(targetId);
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.classList.replace('fa-eye', 'fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    this.classList.replace('fa-eye-slash', 'fa-eye');
+                }
             });
         });
 
-        // Activer "candidate" par défaut
-        document.querySelector('.role-selector-card[data-role="candidate"]').classList.add('active');
-    }
+        // ==========================================
+        // 3. LOGIN FORM VALIDATION
+        // ==========================================
+        const loginForm = document.querySelector('.member-login-form');
+        if (loginForm) {
+            const emailInput = document.getElementById('member-login-email');
+            const passwordInput = document.getElementById('member-login-password');
 
-    // Fonction pour afficher la section mot de passe oublié
-    function showForgotPasswordSection() {
-        console.log('Affichage de la section mot de passe oublié');
-        loginSection.style.display = 'none';
-        forgotPasswordSection.style.display = 'block';
-        offcanvasTitle.textContent = 'Réinitialiser le mot de passe';
-        
-        // Réinitialiser le formulaire
-        forgotPasswordForm.reset();
-        forgotAlert.style.display = 'none';
-        forgotSuccess.style.display = 'none';
-        document.getElementById('forgot-password-form').style.display = 'block';
-        
-        // Réinitialiser la sélection du rôle
-        initRoleSelection();
-    }
-
-    // Fonction pour revenir à la connexion
-    function showLoginSection() {
-        console.log('Retour à la section connexion');
-        forgotPasswordSection.style.display = 'none';
-        loginSection.style.display = 'block';
-        offcanvasTitle.textContent = 'Connexion';
-    }
-
-    // Événements
-    if (showForgotPasswordBtn) {
-        showForgotPasswordBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            showForgotPasswordSection();
-        });
-    }
-
-    backToLoginBtns.forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            showLoginSection();
-        });
-    });
-
-    // Soumission du formulaire de mot de passe oublié
-    if (forgotPasswordForm) {
-        forgotPasswordForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            console.log('📧 Soumission du formulaire de réinitialisation');
-
-            const email = document.getElementById('forgot-email').value.trim();
-            const role = roleInput.value;
-
-            console.log('🎯 Données:', { email, role });
-
-            // Validation
-            if (!email) {
-                showAlert('Veuillez entrer votre adresse email', 'danger');
-                return;
-            }
-
-            if (!role) {
-                showAlert('Veuillez sélectionner votre profil (candidat ou recruteur)', 'danger');
-                return;
-            }
-
-            if (!isValidEmail(email)) {
-                showAlert('Veuillez entrer une adresse email valide', 'danger');
-                return;
-            }
-
-            // Désactiver le bouton et afficher le spinner
-            forgotSubmitBtn.disabled = true;
-            forgotSubmitBtn.classList.add('loading');
-            const btnText = forgotSubmitBtn.querySelector('span');
-            const originalText = btnText.textContent;
-            btnText.textContent = 'Envoi en cours...';
-
-            try {
-                const response = await fetch('/forgot-password', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Requested-With': 'XMLHttpRequest'
-                    },
-                    body: JSON.stringify({ 
-                        email: email,
-                        role: role // ← IMPORTANT: Envoi du rôle
-                    })
-                });
-
-                console.log('Response status:', response.status);
-                const data = await response.json();
-                console.log('Response data:', data);
-
-                if (data.success) {
-                    // Masquer le formulaire et afficher le succès
-                    forgotPasswordForm.style.display = 'none';
-                    forgotSuccess.style.display = 'block';
-                    document.getElementById('sent-email-display').textContent = email;
-
-                    // En mode développement, afficher l'URL dans la console
-                    if (data.dev_reset_url) {
-                        console.log('🔗 URL de réinitialisation (DEV):', data.dev_reset_url);
-                        showAlert('Mode développement: Consultez la console pour l\'URL', 'info');
-                    }
+            emailInput.addEventListener('blur', () => {
+                if (!emailInput.value.trim()) {
+                    ValidationHelper.showError(emailInput, 'login-email-error', 'L\'email est obligatoire.');
+                } else if (!ValidationHelper.isValidEmail(emailInput.value)) {
+                    ValidationHelper.showError(emailInput, 'login-email-error', 'Format d\'email invalide.');
                 } else {
-                    showAlert(data.message || 'Une erreur est survenue', 'danger');
+                    ValidationHelper.showSuccess(emailInput, 'login-email-error');
                 }
-            } catch (error) {
-                console.error('❌ Erreur:', error);
-                showAlert('Erreur de connexion au serveur. Veuillez réessayer.', 'danger');
-            } finally {
-                // Réactiver le bouton
-                forgotSubmitBtn.disabled = false;
-                forgotSubmitBtn.classList.remove('loading');
-                btnText.textContent = originalText;
-            }
-        });
-    }
+            });
 
-    // Fonction pour afficher les alertes
-    function showAlert(message, type) {
-        if (!forgotAlert) return;
+            passwordInput.addEventListener('blur', () => {
+                if (!passwordInput.value.trim()) {
+                    ValidationHelper.showError(passwordInput, 'login-password-error', 'Le mot de passe est obligatoire.');
+                } else {
+                    ValidationHelper.showSuccess(passwordInput, 'login-password-error');
+                }
+            });
 
-        forgotAlert.style.display = 'block';
-        forgotAlert.textContent = message;
-        forgotAlert.className = 'alert alert-' + type;
-
-        // Masquer après 5 secondes
-        setTimeout(() => {
-            forgotAlert.style.display = 'none';
-        }, 5000);
-    }
-
-    // Validation email
-    function isValidEmail(email) {
-        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return re.test(email);
-    }
-
-    // Réinitialiser quand l'offcanvas se ferme
-    const offcanvas = document.getElementById('offcanvasExample');
-    if (offcanvas) {
-        offcanvas.addEventListener('hidden.bs.offcanvas', function() {
-            showLoginSection();
-            forgotPasswordForm.reset();
-            forgotAlert.style.display = 'none';
-            forgotSuccess.style.display = 'none';
-        });
-    }
-
-    // Initialiser la sélection des rôles
-    initRoleSelection();
-});
-document.addEventListener('DOMContentLoaded', function() {
-    const roleButtons = document.querySelectorAll('.btn-role');
-    const roleInput = document.getElementById('role-input');
-    const roleBadge = document.getElementById('role-badge');
-    const candidateSection = document.getElementById('candidate-section');
-    const recruiterSection = document.getElementById('recruiter-section');
-    const form = document.getElementById('registration-form');
-    const passwordInput = document.getElementById('password');
-    const confirmPasswordInput = document.getElementById('confirmPassword');
-
-    console.log('Initialisation du formulaire d\'inscription');
-
-    // Fonction pour basculer entre les rôles
-    function switchRole(role) {
-        console.log('Changement de rôle:', role);
-        
-        // Mise à jour des boutons
-        roleButtons.forEach(btn => {
-            btn.classList.remove('active');
-            if (btn.dataset.role === role) {
-                btn.classList.add('active');
-            }
-        });
-
-        // Mise à jour du badge
-        roleInput.value = role;
-        roleBadge.textContent = role === 'candidate' ? 'Candidat' : 'Recruteur';
-        roleBadge.className = 'role-badge ' + role;
-
-        // Affichage des sections appropriées
-        if (role === 'candidate') {
-            candidateSection.style.display = 'block';
-            recruiterSection.style.display = 'none';
-        } else {
-            candidateSection.style.display = 'none';
-            recruiterSection.style.display = 'block';
-        }
-    }
-
-    // Événements de clic sur les boutons de rôle
-    roleButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const role = this.dataset.role;
-            switchRole(role);
-        });
-    });
-
-    // Validation en temps réel
-    function showError(fieldId, message) {
-        const errorDiv = document.getElementById(fieldId + '-error');
-        if (errorDiv) {
-            errorDiv.textContent = message;
-            errorDiv.classList.add('show');
-        }
-    }
-
-    function hideError(fieldId) {
-        const errorDiv = document.getElementById(fieldId + '-error');
-        if (errorDiv) {
-            errorDiv.classList.remove('show');
-        }
-    }
-
-    // Validation de l'email
-    const emailInput = document.getElementById('email');
-    emailInput.addEventListener('blur', function() {
-        const email = this.value.trim();
-        if (email && !isValidEmail(email)) {
-            showError('email', 'Adresse email invalide');
-        } else {
-            hideError('email');
-        }
-    });
-
-    // Validation des mots de passe
-    passwordInput.addEventListener('input', function() {
-        if (this.value.length < 6) {
-            showError('password', 'Le mot de passe doit contenir au moins 6 caractères');
-        } else {
-            hideError('password');
-        }
-    });
-
-    confirmPasswordInput.addEventListener('input', function() {
-        if (this.value !== passwordInput.value) {
-            showError('confirmPassword', 'Les mots de passe ne correspondent pas');
-        } else {
-            hideError('confirmPassword');
-        }
-    });
-
-    function isValidEmail(email) {
-        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return re.test(email);
-    }
-
-    // Soumission du formulaire
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        console.log('Soumission du formulaire');
-
-        // Réinitialiser les erreurs
-        document.querySelectorAll('.error-message').forEach(error => {
-            error.classList.remove('show');
-        });
-
-        // Validation
-        let isValid = true;
-
-        // Champs obligatoires communs
-        const requiredCommon = ['nomEtPrenom', 'email', 'password', 'confirmPassword'];
-        requiredCommon.forEach(field => {
-            const input = document.getElementById(field);
-            if (!input.value.trim()) {
-                showError(field, 'Ce champ est requis');
-                isValid = false;
-            }
-        });
-
-        // Validation selon le rôle
-        if (roleInput.value === 'candidate') {
-            const dateNaissance = document.getElementById('dateDeNaissance').value;
-            if (!dateNaissance) {
-                showError('dateDeNaissance', 'La date de naissance est requise');
-                isValid = false;
-            }
-        } else {
-            const requiredRecruiter = ['nomEntreprise', 'adresse', 'descriptionEntreprise'];
-            requiredRecruiter.forEach(field => {
-                const input = document.getElementById(field);
-                if (!input.value.trim()) {
-                    showError(field, 'Ce champ est requis');
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                let isValid = true;
+                
+                // Final validation check
+                if (!emailInput.value.trim() || !ValidationHelper.isValidEmail(emailInput.value)) {
+                    ValidationHelper.showError(emailInput, 'login-email-error', 'Email invalide.');
                     isValid = false;
                 }
+                if (!passwordInput.value.trim()) {
+                    ValidationHelper.showError(passwordInput, 'login-password-error', 'Mot de passe requis.');
+                    isValid = false;
+                }
+                
+                if (!isValid) return;
+
+                // Loading state
+                const submitBtn = loginForm.querySelector('button[type="submit"]');
+                const originalContent = submitBtn.innerHTML;
+                const loginAlertContainer = loginForm.querySelector('.alert-danger');
+                
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Connexion...';
+                
+                // Clear previous transient errors
+                if (loginAlertContainer) loginAlertContainer.remove();
+
+                try {
+                    console.log('📡 Attempting AJAX login for:', emailInput.value);
+                    
+                    const formData = new URLSearchParams();
+                    formData.append('_username', emailInput.value);
+                    formData.append('_password', passwordInput.value);
+                    formData.append('_csrf_token', loginForm.querySelector('input[name="_csrf_token"]').value);
+
+                    const response = await fetch('{{ path("app_login") }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: formData.toString(),
+                        redirect: 'follow'
+                    });
+
+                    // Parse JSON response from our custom handlers
+                    let data = {};
+                    try {
+                        data = await response.json();
+                    } catch(e) {
+                        // Response was not JSON (possible server error)
+                        console.error('Non-JSON response received:', response.status);
+                    }
+
+                    if (data.success && data.redirect) {
+                        // SUCCESS: redirect to the role-specific dashboard
+                        console.log('✅ Login OK! Redirecting to:', data.redirect);
+                        const submitBtn = loginForm.querySelector('button[type="submit"]');
+                        submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Connexion réussie !';
+                        submitBtn.classList.remove('btn-primary');
+                        submitBtn.classList.add('btn-success');
+                        setTimeout(() => { window.location.href = data.redirect; }, 500);
+                    } else {
+                        // FAILURE: show inline error
+                        console.log('❌ Login failed:', data.error || 'Unknown error');
+                        const errorMsg = data.error || "Identifiants incorrects. Vérifiez votre email et mot de passe.";
+                        const alertHtml = `
+                            <div class="alert alert-danger mt-3 shadow-sm border-start border-4 border-danger animate__animated animate__shakeX">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-exclamation-circle fa-2x me-3"></i>
+                                    <div>
+                                        <h6 class="alert-heading mb-1 fw-bold">Alerte directe : Échec</h6>
+                                        <p class="mb-0 small">${errorMsg}</p>
+                                        <p class="mb-0 x-small text-muted mt-1">Essai pour : ${emailInput.value}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        
+                        const body = loginForm.querySelector('.member-login-form-body');
+                        const buttonsRow = loginForm.querySelector('.col-lg-8');
+                        
+                        const existing = body.querySelector('.alert-danger');
+                        if (existing) existing.remove();
+                        
+                        buttonsRow.insertAdjacentHTML('beforebegin', alertHtml);
+                        
+                        emailInput.classList.add('is-invalid');
+                        passwordInput.classList.add('is-invalid');
+                        
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalContent;
+                    }
+                } catch (error) {
+                    console.error('💥 AJAX Error:', error);
+                    showGlobalNotification('Erreur de connexion au serveur.', 'danger');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalContent;
+                }
             });
         }
 
-        // Validation email
-        if (emailInput.value && !isValidEmail(emailInput.value)) {
-            showError('email', 'Adresse email invalide');
-            isValid = false;
-        }
+        // ==========================================
+        // 4. REGISTRATION FORM & REAL-TIME LOGIC
+        // ==========================================
+        const regForm = document.getElementById('registration-form');
+        if (regForm) {
+            const inputs = {
+                nomEtPrenom: document.getElementById('nomEtPrenom'),
+                email: document.getElementById('email'),
+                password: document.getElementById('password'),
+                confirmPassword: document.getElementById('confirmPassword'),
+                dateDeNaissance: document.getElementById('dateDeNaissance'),
+                nomEntreprise: document.getElementById('nomEntreprise'),
+                adresse: document.getElementById('adresse'),
+                descriptionEntreprise: document.getElementById('descriptionEntreprise')
+            };
 
-        // Validation mot de passe
-        if (passwordInput.value.length < 6) {
-            showError('password', 'Le mot de passe doit contenir au moins 6 caractères');
-            isValid = false;
-        }
-
-        if (passwordInput.value !== confirmPasswordInput.value) {
-            showError('confirmPassword', 'Les mots de passe ne correspondent pas');
-            isValid = false;
-        }
-
-        if (!isValid) {
-            console.log('Formulaire invalide');
-            return;
-        }
-
-        // Préparer les données
-        const formData = new FormData();
-        formData.append('role', roleInput.value);
-        formData.append('nomEtPrenom', document.getElementById('nomEtPrenom').value);
-        formData.append('email', document.getElementById('email').value);
-        formData.append('password', document.getElementById('password').value);
-        formData.append('confirmPassword', document.getElementById('confirmPassword').value);
-
-        if (roleInput.value === 'candidate') {
-            formData.append('dateDeNaissance', document.getElementById('dateDeNaissance').value);
-            formData.append('telephone', document.getElementById('telephone').value);
-        } else {
-            formData.append('nomEntreprise', document.getElementById('nomEntreprise').value);
-            formData.append('adresse', document.getElementById('adresse').value);
-            formData.append('secteurActivite', document.getElementById('secteurActivite').value);
-            formData.append('descriptionEntreprise', document.getElementById('descriptionEntreprise').value);
-            
-            const logoFile = document.getElementById('logoEntreprise').files[0];
-            if (logoFile) {
-                formData.append('logoEntreprise', logoFile);
-            }
-        }
-
-        // Afficher le loading
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Inscription en cours...';
-        submitBtn.disabled = true;
-
-        console.log('Envoi des données...');
-
-        // Envoyer les données
-        fetch('/inscription', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(Object.fromEntries(formData))
-        })
-        .then(response => {
-            console.log('Réponse reçue:', response.status);
-            return response.json();
-        })
-        .then(data => {
-            console.log('Données de réponse:', data);
-            
-            if (data.success) {
-                // Succès
-                showNotification(data.message, 'success');
-                form.reset();
+            // Password Strength Meter
+            inputs.password.addEventListener('input', function() {
+                const val = this.value;
+                const progress = document.getElementById('password-strength-progress');
+                let strength = 0;
                 
-                // Redirection après 2 secondes
-                setTimeout(() => {
-                    window.location.href = '/accueil?inscription=success';
-                }, 2000);
-            } else {
-                // Erreur
-                showNotification(data.message, 'error');
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-            }
-        })
-        .catch(error => {
-            console.error('Erreur fetch:', error);
-            showNotification('Erreur réseau: ' + error.message, 'error');
-            submitBtn.innerHTML = originalText;
-            submitBtn.disabled = false;
-        });
-    });
+                if (val.length >= 6) strength++;
+                if (/[A-Z]/.test(val)) strength++;
+                if (/[0-9]/.test(val)) strength++;
+                if (/[^A-Za-z0-9]/.test(val)) strength++;
 
-    // Fonction pour afficher les notifications
-    function showNotification(message, type) {
-        // Créer une notification simple
-        const notification = document.createElement('div');
-        notification.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 15px 20px;
-            border-radius: 5px;
-            color: white;
-            z-index: 10000;
-            font-weight: bold;
-            max-width: 400px;
-        `;
-        
-        if (type === 'success') {
-            notification.style.backgroundColor = '#28a745';
-        } else {
-            notification.style.backgroundColor = '#dc3545';
+                progress.className = 'password-strength-progress';
+                if (val.length === 0) {
+                    progress.style.width = '0';
+                } else if (strength <= 1) {
+                    progress.classList.add('strength-weak');
+                    progress.style.width = '33%';
+                } else if (strength <= 3) {
+                    progress.classList.add('strength-medium');
+                    progress.style.width = '66%';
+                } else {
+                    progress.classList.add('strength-strong');
+                    progress.style.width = '100%';
+                }
+            });
+
+            // Real-time listeners
+            inputs.nomEtPrenom.addEventListener('blur', () => {
+                if (inputs.nomEtPrenom.value.trim().length < 3) {
+                    ValidationHelper.showError(inputs.nomEtPrenom, 'nomEtPrenom-error', 'Le nom complet est requis (min 3 car.).');
+                } else {
+                    ValidationHelper.showSuccess(inputs.nomEtPrenom, 'nomEtPrenom-error');
+                }
+            });
+
+            inputs.email.addEventListener('blur', () => {
+                if (!ValidationHelper.isValidEmail(inputs.email.value)) {
+                    ValidationHelper.showError(inputs.email, 'email-error', 'Veuillez entrer un email valide.');
+                } else {
+                    ValidationHelper.showSuccess(inputs.email, 'email-error');
+                }
+            });
+
+            inputs.confirmPassword.addEventListener('input', () => {
+                if (inputs.confirmPassword.value !== inputs.password.value) {
+                    ValidationHelper.showError(inputs.confirmPassword, 'confirmPassword-error', 'Les mots de passe ne correspondent pas.');
+                } else {
+                    ValidationHelper.showSuccess(inputs.confirmPassword, 'confirmPassword-error');
+                }
+            });
+
+            // Handle Registration Submission
+            regForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let isValid = true;
+                const role = document.getElementById('role-input').value;
+
+                // Validate Common
+                if (inputs.nomEtPrenom.value.trim().length < 3) {
+                    ValidationHelper.showError(inputs.nomEtPrenom, 'nomEtPrenom-error', 'Nom invalide.');
+                    isValid = false;
+                }
+                if (!ValidationHelper.isValidEmail(inputs.email.value)) {
+                    ValidationHelper.showError(inputs.email, 'email-error', 'Email invalide.');
+                    isValid = false;
+                }
+                if (inputs.password.value.length < 6) {
+                    ValidationHelper.showError(inputs.password, 'password-error', 'Trop court.');
+                    isValid = false;
+                }
+                if (inputs.confirmPassword.value !== inputs.password.value) {
+                    ValidationHelper.showError(inputs.confirmPassword, 'confirmPassword-error', 'Mismatch.');
+                    isValid = false;
+                }
+
+                // Role specific
+                if (role === 'candidate') {
+                    if (!inputs.dateDeNaissance.value) {
+                        ValidationHelper.showError(inputs.dateDeNaissance, 'dateDeNaissance-error', 'Requis.');
+                        isValid = false;
+                    }
+                } else {
+                    if (!inputs.nomEntreprise.value.trim()) {
+                        ValidationHelper.showError(inputs.nomEntreprise, 'nomEntreprise-error', 'Requis.');
+                        isValid = false;
+                    }
+                    if (inputs.descriptionEntreprise.value.trim().length < 20) {
+                        ValidationHelper.showError(inputs.descriptionEntreprise, 'descriptionEntreprise-error', 'Trop court (min 20).');
+                        isValid = false;
+                    }
+                }
+
+                if (!isValid) return;
+
+                // Loading State
+                const submitBtn = regForm.querySelector('button[type="submit"]');
+                const originalContent = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Traitement...';
+                submitBtn.disabled = true;
+
+                const formData = new FormData(regForm);
+                fetch('/inscription', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        showGlobalNotification(data.message, 'success');
+                        setTimeout(() => window.location.href = '/accueil?inscription=success', 1500);
+                    } else {
+                        showGlobalNotification(data.message, 'danger');
+                        submitBtn.innerHTML = originalContent;
+                        submitBtn.disabled = false;
+                    }
+                })
+                .catch(err => {
+                    showGlobalNotification('Erreur réseau. Veuillez réessayer.', 'danger');
+                    submitBtn.innerHTML = originalContent;
+                    submitBtn.disabled = false;
+                });
+            });
         }
-        
-        notification.textContent = message;
-        document.body.appendChild(notification);
-        
-        // Supprimer après 5 secondes
-        setTimeout(() => {
-            notification.remove();
-        }, 5000);
-    }
 
-    // Initialisation
-    switchRole('candidate');
-});
+        // ==========================================
+        // 5. ROLE SWITCHER & FORGOT PASSWORD LOGIC
+        // ==========================================
+        window.switchRole = function(role) {
+            const roleButtons = document.querySelectorAll('.btn-role');
+            const roleInput = document.getElementById('role-input');
+            const roleBadge = document.getElementById('role-badge');
+            const candidateSection = document.getElementById('candidate-section');
+            const recruiterSection = document.getElementById('recruiter-section');
+
+            roleButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.role === role);
+            });
+
+            roleInput.value = role;
+            roleBadge.textContent = role === 'candidate' ? 'Candidat' : 'Recruteur';
+            roleBadge.className = 'role-badge ' + role;
+
+            if (candidateSection && recruiterSection) {
+                candidateSection.style.display = role === 'candidate' ? 'block' : 'none';
+                recruiterSection.style.display = role === 'recruiter' ? 'block' : 'none';
+            }
+        };
+
+        document.querySelectorAll('.btn-role').forEach(btn => {
+            btn.addEventListener('click', () => switchRole(btn.dataset.role));
+        });
+
+        // Forgot Password Logic (Maintaining functionality)
+        const showForgotBtn = document.getElementById('show-forgot-password');
+        const backToLoginBtn = document.getElementById('back-to-login');
+        const loginSection = document.getElementById('login-section');
+        const forgotSection = document.getElementById('forgot-password-section');
+
+        if (showForgotBtn) {
+            showForgotBtn.addEventListener('click', () => {
+                loginSection.style.display = 'none';
+                forgotSection.style.display = 'block';
+            });
+        }
+
+        if (backToLoginBtn) {
+            backToLoginBtn.addEventListener('click', () => {
+                forgotSection.style.display = 'none';
+                loginSection.style.display = 'block';
+            });
+        }
+
+        const forgotForm = document.getElementById('forgot-password-form');
+        if (forgotForm) {
+            forgotForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const email = document.getElementById('forgot-email').value;
+                const submitBtn = document.getElementById('forgot-submit-btn');
+                const originalText = submitBtn.innerHTML;
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Envoi...';
+
+                try {
+                    const res = await fetch('/forgot-password', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        forgotForm.style.display = 'none';
+                        document.getElementById('forgot-success').style.display = 'block';
+                        document.getElementById('sent-email-display').textContent = email;
+                    } else {
+                        showGlobalNotification(data.message, 'danger');
+                    }
+                } catch (err) {
+                    showGlobalNotification('Erreur serveur.', 'danger');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            });
+        }
+
+        function showGlobalNotification(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type} position-fixed top-0 end-0 m-3 shadow-lg`;
+            toast.style.zIndex = '9999';
+            toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'} me-2"></i>${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+    });
     </script>
 
 <section class="hero-section d-flex justify-content-center align-items-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 300px;">
@@ -1937,60 +2182,116 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
 
-            <!-- Modal pour chaque offre -->
-            <div class="modal fade" id="jobModal{{ offre.id }}" tabindex="-1" aria-labelledby="jobModalLabel{{ offre.id }}" aria-hidden="true">
-                <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <!-- PREMIUM JOB MODAL FOR {{ offre.nomOffre }} -->
+            <div class="modal fade premium-modal" id="jobModal{{ offre.id }}" tabindex="-1" aria-labelledby="jobModalLabel{{ offre.id }}" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title" id="jobModalLabel{{ offre.id }}">{{ offre.nomOffre }}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <div class="text-center mb-4">
+                            
+                            <div class="company-logo-container">
                                 {% if offre.logo %}
-                                    <img src="{{ asset('Uploads/logos/' ~ offre.logo) }}" alt="Logo" class="img-fluid" style="max-height: 150px;">
+                                    <img src="{{ asset('Uploads/logos/' ~ offre.logo) }}" alt="Logo {{ offre.entreprise }}">
+                                {% else %}
+                                    <i class="fas fa-building fa-2x text-primary"></i>
                                 {% endif %}
-                                <h4 class="mt-3">{{ offre.entreprise }}</h4>
                             </div>
                             
-                            <h6 class="border-bottom pb-2 mb-3"><i class="fas fa-info-circle me-2"></i>Informations générales</h6>
-                            <div class="row mb-3">
-                                <div class="col-md-6">
-                                    <p><strong>Type d'emploi:</strong> {{ offre.typeEmploi }}</p>
-                                    <p><strong>Type de contrat:</strong> {{ offre.typeContrat }}</p>
-                                    <p><strong>Nombre de postes:</strong> {{ offre.nbrePoste }}</p>
-                                    <p><strong>Expérience requise:</strong> {{ offre.experience }}</p>
-                                </div>
-                                <div class="col-md-6">
-                                    <p><strong>Niveau d'études:</strong> {{ offre.niveauEtude }}</p>
-                                    <p><strong>Localisation:</strong> {{ offre.adresse }}</p>
-                                    <p><strong>Rémunération:</strong> {{ offre.renumeration }} DT</p>
-                                    <p><strong>Genre:</strong> {{ offre.genre }}</p>
-                                </div>
+                            <h2 class="modal-title">{{ offre.nomOffre }}</h2>
+                            <div class="modal-company-subtitle">
+                                <i class="bi bi-building me-2"></i>{{ offre.entreprise }}
                             </div>
-                            
-                            <h6 class="border-bottom pb-2 mb-3"><i class="fas fa-file-alt me-2"></i>Description du poste</h6>
-                            <p>{{ offre.DescriptionPoste }}</p>
-                            
-                            <h6 class="border-bottom pb-2 mb-3"><i class="fas fa-check-circle me-2"></i>Exigences</h6>
-                            <p>{{ offre.exigence }}</p>
-                            
-                            <h6 class="border-bottom pb-2 mb-3"><i class="fas fa-language me-2"></i>Langues</h6>
-                            <p>{{ offre.langue }}</p>
-                            
-                            <h6 class="border-bottom pb-2 mb-3"><i class="fas fa-address-book me-2"></i>Contact</h6>
-                            <p><strong>Téléphone:</strong> {{ offre.tel }}</p>
-                            <p><strong>Email:</strong> {{ offre.email }}</p>
                         </div>
+
+                        <div class="modal-body">
+                            <!-- Key Information Grid -->
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <i class="bi bi-briefcase"></i>
+                                    <span class="label">Contrat</span>
+                                    <span class="value">{{ offre.typeContrat }}</span>
+                                </div>
+                                <div class="info-card">
+                                    <i class="bi bi-clock"></i>
+                                    <span class="label">Type</span>
+                                    <span class="value">{{ offre.typeEmploi }}</span>
+                                </div>
+                                <div class="info-card">
+                                    <i class="bi bi-geo-alt"></i>
+                                    <span class="label">Lieu</span>
+                                    <span class="value">{{ offre.adresse }}</span>
+                                </div>
+                                <div class="info-card">
+                                    <i class="bi bi-cash-stack"></i>
+                                    <span class="label">Salaire</span>
+                                    <span class="value">{{ offre.renumeration }} DT</span>
+                                </div>
+                                <div class="info-card">
+                                    <i class="bi bi-mortarboard"></i>
+                                    <span class="label">Études</span>
+                                    <span class="value">{{ offre.niveauEtude }}</span>
+                                </div>
+                                <div class="info-card">
+                                    <i class="bi bi-person-check"></i>
+                                    <span class="label">Postes</span>
+                                    <span class="value">{{ offre.nbrePoste }}</span>
+                                </div>
+                            </div>
+
+                            <!-- Details sections -->
+                            <div class="detail-sections">
+                                <div class="mb-4">
+                                    <h5 class="section-title">
+                                        <i class="bi bi-text-left"></i> Description du poste
+                                    </h5>
+                                    <div class="content-box">{{ offre.DescriptionPoste }}</div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h5 class="section-title">
+                                        <i class="bi bi-list-check"></i> Profil recherché & Exigences
+                                    </h5>
+                                    <div class="content-box">{{ offre.exigence }}</div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5 class="section-title">
+                                            <i class="bi bi-translate"></i> Langues
+                                        </h5>
+                                        <div class="content-box py-2 px-3">{{ offre.langue }}</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5 class="section-title">
+                                            <i class="bi bi-gender-ambiguous"></i> Genre
+                                        </h5>
+                                        <div class="content-box py-2 px-3">{{ offre.genre }}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Bar -->
+                            <div class="mt-4 p-3 rounded-4 bg-light border d-flex flex-wrap justify-content-center gap-4">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-telephone text-primary me-2"></i>
+                                    <span class="fw-semibold">{{ offre.tel }}</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-envelope text-primary me-2"></i>
+                                    <span class="fw-semibold">{{ offre.email }}</span>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
                             {% if app.user %}
-                                <a href="#" class="btn btn-primary">
-                                    <i class="fas fa-paper-plane me-2"></i>Postuler
+                                <a href="#" class="btn btn-primary px-5">
+                                    <i class="bi bi-send me-2"></i>Postuler maintenant
                                 </a>
                             {% else %}
-                                <a href="#" class="btn btn-primary" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" data-bs-dismiss="modal">
-                                    <i class="fas fa-paper-plane me-2"></i>Postuler
+                                <a href="#" class="btn btn-primary px-5" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" data-bs-dismiss="modal">
+                                    <i class="bi bi-send me-2"></i>Postuler maintenant
                                 </a>
                             {% endif %}
                         </div>
@@ -2108,8 +2409,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Effet de scroll pour la navbar
         window.addEventListener('scroll', function() {
-            const navbar = document.querySelector('.navbar-custom');
-            if (window.scrollY > 50) {
+            const navbar = document.getElementById('site-navbar');
+            if (window.scrollY > 20) {
                 navbar.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');

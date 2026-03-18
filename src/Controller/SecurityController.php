@@ -183,7 +183,7 @@ Environment: ' . $this->getParameter('kernel.environment') . '
             
             try {
                 $email = (new Email())
-                    ->from('noreply@prolink.tn')
+                    ->from('sirine.meteoui@gmail.com')
                     ->to($user->getEmail())
                     ->subject('🔐 Réinitialisation de votre mot de passe - ProLink')
                     ->html($this->createResetEmailTemplate($user->getNomEtPrenom(), $resetUrl, $role))

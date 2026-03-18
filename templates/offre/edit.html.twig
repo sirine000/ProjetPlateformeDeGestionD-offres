@@ -1,302 +1,273 @@
 {% extends 'baseRecruteur.html.twig' %}
 
-{% block title %}Modifier l'offre{% endblock %}
+{% block title %}Modifier l'offre | ProLink{% endblock %}
 
 {% block body %}
-<div class="container my-5">
-    <div class="row justify-content-center">
-        <div class="col-md-10 col-lg-8">
-            <div class="card shadow-sm border-0 rounded-4" style="background: #fafbfc;">
-                <div class="card-header bg-light py-4 border-0 rounded-4-top">
-                    <div class="d-flex align-items-center">
-                        <div class="bg-white rounded-3 p-3 me-3 shadow-sm">
-                            <i class="bi bi-pencil-square text-primary fs-2"></i>
-                        </div>
-                        <div>
-                            <h1 class="h3 mb-1 fw-bold text-dark">Modifier l'offre</h1>
-                            <p class="mb-0 text-muted">{{ offre.nomOffre }}</p>
-                        </div>
+<div class="main-container">
+    <div class="pd-ltr-20">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title">
+                        <h4>Modifier l'Offre</h4>
                     </div>
-                </div>
-                
-                <div class="card-body p-5">
-                    {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
-                    
-                    <!-- Section Logo Actuel -->
-                    <div class="row mb-4">
-                        <div class="col-12">
-                            <div class="card bg-white border-light rounded-3 shadow-sm">
-                                <div class="card-body">
-                                    <h5 class="card-title fw-bold text-dark mb-3">
-                                        <i class="bi bi-image me-2 text-primary"></i>Logo actuel
-                                    </h5>
-                                    <div class="d-flex align-items-center gap-4">
-                                        {% if offre.logo and offre.logo != 'null' %}
-                                            <div class="position-relative">
-                                                <img src="{{ asset('Uploads/logos/' ~ offre.logo) }}" 
-                                                     alt="Logo {{ offre.entreprise }}" 
-                                                     class="img-thumbnail rounded-3 border-light"
-                                                     style="width: 120px; height: 120px; object-fit: contain;">
-                                                <div class="position-absolute top-0 start-100 translate-middle">
-                                                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill border-0">
-                                                        <i class="bi bi-check-lg me-1"></i> Actuel
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div class="flex-grow-1">
-                                                <p class="text-muted mb-2">Logo actuellement utilisé</p>
-                                                {% if form.remove_logo is defined %}
-                                                <div class="form-check">
-                                                    {{ form_widget(form.remove_logo, {'attr': {'class': 'form-check-input border-secondary'}}) }}
-                                                    {{ form_label(form.remove_logo, 'Supprimer le logo actuel', {'label_attr': {'class': 'form-check-label text-muted'}}) }}
-                                                </div>
-                                                {% endif %}
-                                            </div>
-                                        {% else %}
-                                            <div class="text-center py-3 w-100">
-                                                <div class="bg-light rounded-3 p-4 d-inline-block">
-                                                    <i class="bi bi-image display-6 text-muted"></i>
-                                                </div>
-                                                <p class="text-muted mt-3 mb-0">Aucun logo actuellement</p>
-                                            </div>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Section Nouveau Logo -->
-                    {% if form.logo_file is defined %}
-                    <div class="row mb-4">
-                        <div class="col-12">
-                            <div class="card border-light rounded-3 shadow-sm bg-white">
-                                <div class="card-header bg-light border-0">
-                                    <h5 class="card-title fw-bold text-dark mb-0">
-                                        <i class="bi bi-cloud-upload me-2 text-primary"></i>Nouveau logo
-                                    </h5>
-                                </div>
-                                <div class="card-body">
-                                    <div class="mb-3">
-                                        {{ form_label(form.logo_file, 'Télécharger un nouveau logo', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                        {{ form_widget(form.logo_file, {'attr': {'class': 'form-control border-light', 'accept': 'image/*'}}) }}
-                                        <div class="form-text text-muted">
-                                            Formats acceptés : JPG, PNG, SVG. Taille max : 2MB
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Aperçu du nouveau logo -->
-                                    <div id="logoPreview" class="mt-3 text-center d-none">
-                                        <p class="fw-semibold text-dark">Aperçu du nouveau logo :</p>
-                                        <img id="previewImage" class="img-thumbnail rounded-3 border-light" 
-                                             style="max-width: 150px; max-height: 150px; object-fit: contain;">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                    <!-- Séparateur -->
-                    <div class="row mb-4">
-                        <div class="col-12">
-                            <hr class="border-light">
-                        </div>
-                    </div>
-
-                    <!-- Informations de l'offre -->
-                    <div class="row mb-4">
-                        <div class="col-12">
-                            <div class="d-flex align-items-center mb-3">
-                                <div class="bg-white rounded-3 p-2 me-2 shadow-sm">
-                                    <i class="bi bi-info-circle text-primary"></i>
-                                </div>
-                                <h5 class="fw-bold text-dark mb-0">Informations de l'offre</h5>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Affichage de tous les champs du formulaire automatiquement -->
-                    {% for child in form %}
-                        {% if child.vars.name not in ['remove_logo', 'logo_file', '_token'] %}
-                            <div class="row mb-3">
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        {{ form_label(child, null, {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                        {{ form_widget(child, {'attr': {'class': 'form-control rounded-3 border-light bg-white'}}) }}
-                                        {{ form_help(child) }}
-                                        {{ form_errors(child) }}
-                                    </div>
-                                </div>
-                            </div>
-                        {% endif %}
-                    {% endfor %}
-
-                    <!-- Boutons d'action -->
-                    <div class="row mt-5 pt-4">
-                        <div class="col-12">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <a href="{{ path('app_offre_index') }}" class="btn btn-light rounded-pill px-4 border-0 text-muted">
-                                    <i class="bi bi-arrow-left me-2"></i>Retour à la liste
-                                </a>
-                                
-                                <div class="d-flex gap-3">
-                                    <a href="{{ path('app_offre_show', {'id': offre.id}) }}" class="btn btn-outline-light rounded-pill px-4 text-dark border-light">
-                                        <i class="bi bi-eye me-2"></i>Voir l'offre
-                                    </a>
-                                    <button type="submit" class="btn btn-primary rounded-pill px-4 border-0 shadow-sm">
-                                        <i class="bi bi-check-circle me-2"></i>Mettre à jour
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{ form_end(form) }}
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{{ path('app_recruteur_dashboard') }}">Accueil</a></li>
+                            <li class="breadcrumb-item"><a href="{{ path('app_offre_index') }}">Mes Offres</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Modifier</li>
+                        </ol>
+                    </nav>
                 </div>
             </div>
+        </div>
+
+        <div class="pd-20 card-box mb-30">
+            <div class="clearfix mb-20">
+                <div class="pull-left">
+                    <h4 class="text-blue h4">Modifier : {{ offre.nomOffre }}</h4>
+                    <p>Mettez à jour les informations de votre offre d'emploi.</p>
+                </div>
+            </div>
+            
+            {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': true, 'enctype': 'multipart/form-data', 'id': 'offreForm'}}) }}
+            
+            <!-- Section Logo -->
+            <div class="row mb-30 border-bottom pb-20">
+                <div class="col-md-4 col-sm-12 text-center">
+                    <h5 class="h5 mb-20">Logo Actuel</h5>
+                    {% if offre.logo and offre.logo != 'null' %}
+                        <img src="{{ asset('Uploads/logos/' ~ offre.logo) }}" alt="Logo" class="rounded shadow-sm mb-2" style="max-height: 120px; object-fit: contain;">
+                        {% if form.remove_logo is defined %}
+                            <div class="custom-control custom-checkbox mt-2">
+                                {{ form_widget(form.remove_logo, {'attr': {'class': 'custom-control-input'}}) }}
+                                <label class="custom-control-label" for="{{ form.remove_logo.vars.id }}">Supprimer ce logo</label>
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="bg-light rounded p-4 d-inline-block mb-2">
+                            <i class="dw dw-image font-45 text-muted"></i>
+                        </div>
+                        <p class="text-muted small">Aucun logo</p>
+                    {% endif %}
+                </div>
+                <div class="col-md-8 col-sm-12">
+                    <h5 class="h5 mb-20">Changer le Logo</h5>
+                    <div class="form-group">
+                        <div class="custom-file">
+                            {{ form_widget(form.logo_file, {'attr': {'class': 'custom-file-input', 'onchange': 'previewImage(this)'}}) }}
+                            <label class="custom-file-label" id="fileNameLabel">Choisir un nouveau fichier</label>
+                        </div>
+                        <div id="previewContainer" class="mt-2" style="display:none;">
+                            <p class="small mb-1">Aperçu du nouveau logo :</p>
+                            <img id="imagePreview" src="" alt="Aperçu" class="img-thumbnail" style="max-height: 80px;">
+                        </div>
+                        <div class="form-error invalid-feedback">{{ form_errors(form.logo_file) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Champs du formulaire (en excluant les logos déjà gérés) -->
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.nomOffre, 'Nom de l\'offre', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.nomOffre, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.nomOffre) }}</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.entreprise, 'Entreprise', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.entreprise, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.entreprise) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.DescripionEntreprise, 'À propos de l\'entreprise', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.DescripionEntreprise, {'attr': {'class': 'form-control', 'rows': 3}}) }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.typeEmploi, 'Type d\'emploi', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.typeEmploi, {'attr': {'class': 'custom-select form-control', 'required': 'required'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.typeContrat, 'Type de contrat', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.typeContrat, {'attr': {'class': 'custom-select form-control', 'required': 'required'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.nbrePoste, 'Nombre de postes', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.nbrePoste, {'attr': {'class': 'form-control', 'type': 'number', 'min': 1, 'required': 'required'}}) }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.DescriptionPoste, 'Description du poste', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.DescriptionPoste, {'attr': {'class': 'form-control', 'rows': 5, 'required': 'required'}}) }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.exigence, 'Exigences / Compétences', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.exigence, {'attr': {'class': 'form-control', 'rows': 5, 'required': 'required'}}) }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.experience, 'Expérience requise', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.experience, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.niveauEtude, 'Niveau d\'étude', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.niveauEtude, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.renumeration, 'Rémunération (DT)', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.renumeration, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.adresse, 'Localisation / Adresse', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.adresse, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.langue, 'Langues requises', {'label_attr': {'class': 'weight-600'}}) }}
+                        <div class="row w-100 m-0">
+                            {% for child in form.langue %}
+                                <div class="col-6 mb-2">
+                                    <div class="custom-control custom-checkbox border rounded bg-white p-2">
+                                        {{ form_widget(child, {'attr': {'class': 'custom-control-input'}}) }}
+                                        {{ form_label(child, null, {'label_attr': {'class': 'custom-control-label font-14'}}) }}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="form-error invalid-feedback d-block">{{ form_errors(form.langue) }}</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.genre, 'Genre', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.genre, {'attr': {'class': 'custom-select form-control', 'required': 'required'}}) }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row border-top pt-20 mt-20">
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.email, 'Email de contact', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.email, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.tel, 'Téléphone', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.tel, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Masquer le token CSRF s'il apparaît dans la boucle (habituellement géré par form_end) -->
+            {{ form_rest(form) }}
+
+            <div class="form-group mb-0 text-center mt-30">
+                <button type="submit" class="btn btn-primary rounded-pill px-5 py-2 font-18" id="submit-button">
+                    <i class="dw dw-checked mr-2"></i> Enregistrer les modifications
+                </button>
+                <a href="{{ path('app_offre_index') }}" class="btn btn-outline-secondary rounded-pill px-4 py-2 ml-2">
+                    Annuler
+                </a>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+
+        <div class="footer-wrap pd-20 mb-20 card-box">
+            ProLink - Portail Recruteur © {{ "now"|date("Y") }}
         </div>
     </div>
 </div>
 
-<!-- Script pour l'aperçu du logo -->
+<style>
+    .custom-file-label::after {
+        content: "Parcourir";
+        background-color: #1b00ff;
+        color: #fff;
+    }
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+    }
+    .weight-600 {
+        font-weight: 600;
+    }
+    .text-blue {
+        color: #1b00ff;
+    }
+</style>
+
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    {% if form.logo_file is defined %}
-    const logoFileInput = document.getElementById('{{ form.logo_file.vars.id }}');
-    const logoPreview = document.getElementById('logoPreview');
-    const previewImage = document.getElementById('previewImage');
-    
-    if (logoFileInput) {
-        logoFileInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('offreForm');
+
+        // Preview image function
+        window.previewImage = function(input) {
+            const previewContainer = document.getElementById('previewContainer');
+            const imagePreview = document.getElementById('imagePreview');
+            const fileNameLabel = document.getElementById('fileNameLabel');
+
+            if (input.files && input.files[0]) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    previewImage.src = e.target.result;
-                    logoPreview.classList.remove('d-none');
+                    imagePreview.src = e.target.result;
+                    previewContainer.style.display = 'block';
+                    fileNameLabel.textContent = input.files[0].name;
                 };
-                reader.readAsDataURL(file);
-            } else {
-                logoPreview.classList.add('d-none');
+                reader.readAsDataURL(input.files[0]);
             }
-        });
-    }
-    {% endif %}
-    
-    // Amélioration de l'apparence des selects
-    const selectElements = document.querySelectorAll('select.form-control');
-    selectElements.forEach(select => {
-        select.classList.add('form-select');
-        select.classList.add('border-light');
+        };
+
+        // Validation client
+        form.addEventListener('submit', function(event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            form.classList.add('was-validated');
+        }, false);
     });
-    
-    // Amélioration de l'apparence des textareas
-    const textareaElements = document.querySelectorAll('textarea.form-control');
-    textareaElements.forEach(textarea => {
-        textarea.style.minHeight = '100px';
-        textarea.style.background = '#fff';
-    });
-});
 </script>
-
-<style>
-.form-control, .form-select {
-    border: 1px solid #e9ecef;
-    background: #fff;
-    transition: all 0.3s ease;
-    color: #495057;
-}
-
-.form-control:focus, .form-select:focus {
-    border-color: #a0c1f9;
-    box-shadow: 0 0 0 0.2rem rgba(160, 193, 249, 0.25);
-    background: #fff;
-}
-
-.form-label {
-    color: #495057;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-}
-
-.card {
-    background: #fff;
-    transition: transform 0.2s ease-in-out;
-}
-
-.card:hover {
-    transform: translateY(-1px);
-}
-
-.btn {
-    border: none;
-    transition: all 0.3s ease;
-    font-weight: 500;
-}
-
-.btn:hover {
-    transform: translateY(-1px);
-}
-
-.btn-light {
-    background: #f8f9fa;
-}
-
-.btn-light:hover {
-    background: #e9ecef;
-}
-
-.btn-outline-light {
-    border: 1px solid #e9ecef;
-    background: transparent;
-}
-
-.btn-outline-light:hover {
-    background: #f8f9fa;
-    border-color: #dee2e6;
-}
-
-.img-thumbnail {
-    border: 1px solid #e9ecef;
-    transition: transform 0.3s ease;
-    background: #fff;
-}
-
-.img-thumbnail:hover {
-    transform: scale(1.02);
-}
-
-.text-muted {
-    color: #6c757d !important;
-}
-
-.text-dark {
-    color: #343a40 !important;
-}
-
-.bg-light {
-    background-color: #f8f9fa !important;
-}
-
-.border-light {
-    border-color: #e9ecef !important;
-}
-
-.shadow-sm {
-    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
-}
-
-.rounded-3 {
-    border-radius: 0.75rem !important;
-}
-
-.rounded-4 {
-    border-radius: 1rem !important;
-}
-
-body {
-    background-color: #fafbfc;
-}
-</style>
 {% endblock %}

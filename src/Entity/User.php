@@ -11,7 +11,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[ORM\Table(name: 'user')]
 #[ORM\InheritanceType("JOINED")]
 #[ORM\DiscriminatorColumn(name: "discr", type: "string")]
-#[ORM\DiscriminatorMap(["user" => "User", "candidat" => "Candidat", "recruteurs" => "Recruteurs"])]
+#[ORM\DiscriminatorMap(["user" => User::class, "candidat" => Candidat::class, "recruteurs" => Recruteurs::class])]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
@@ -36,31 +36,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $password = null;
 
 
-// #[ORM\Column(type: 'datetime_immutable')]
-// private ?\DateTimeImmutable $dateDeCreation = null;
+    #[ORM\Column(type: 'datetime_immutable')]
+    private ?\DateTimeImmutable $dateDeCreation = null;
 
-
-
-
- #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private ?string $nomEtPrenom = null;
+
+    #[ORM\Column(type: 'boolean', options: ["default" => true])]
+    private bool $isActive = true;
+
+    public function __construct()
+    {
+        $this->dateDeCreation = new \DateTimeImmutable();
+    }
+
     public function getNomEtPrenom(): ?string
     {
         return $this->nomEtPrenom;
     }
-    public function setNomEtPrenom(string $nomEtPrenom): static
+
+    public function setNomEtPrenom(?string $nomEtPrenom): static
     {
         $this->nomEtPrenom = $nomEtPrenom;
 
         return $this;
     }
 
-
- public function getDateDeCreation(): ?\DateTimeImmutable
+    public function getDateDeCreation(): ?\DateTimeImmutable
     {
         return $this->dateDeCreation;
-    }   
-
+    }
 
     public function setDateDeCreation(\DateTimeImmutable $dateDeCreation): static
     {
@@ -68,14 +73,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
-public function __construct()
-{
-    // Quand on crée un nouvel utilisateur, la date est mise automatiquement
-    $this->dateDeCreation = new \DateTimeImmutable();
-}
- 
-    #[ORM\Column(type: 'datetime')]
-    private ?\DateTimeInterface $dateDeCreation = null;
 
  
 
@@ -146,18 +143,10 @@ public function __construct()
     /**
      * Ensure the session doesn't contain actual password hashes by CRC32C-hashing them, as supported since Symfony 7.3.
      */
-    public function __serialize(): array
-    {
-        $data = (array) $this;
-        $data["\0".self::class."\0password"] = hash('crc32c', $this->password);
-
-        return $data;
-    }
-
-    #[\Deprecated]
     public function eraseCredentials(): void
     {
-        // @deprecated, to be removed when upgrading to Symfony 8
+        // If you store any temporary, sensitive data on the user, clear it here
+        // $this->plainPassword = null;
     }
 
            public function hasCompleteCv(): bool
@@ -169,5 +158,17 @@ public function __construct()
                !empty($this->adresse) &&
                !empty($this->niveauEtude) &&
                !empty($this->experience);
+    }
+
+    public function isIsActive(): ?bool
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(bool $isActive): static
+    {
+        $this->isActive = $isActive;
+
+        return $this;
     }
 }

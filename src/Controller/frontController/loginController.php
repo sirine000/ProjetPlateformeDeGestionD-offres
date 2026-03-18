@@ -17,12 +17,17 @@ class loginController extends AbstractController
         // Si l'utilisateur est déjà connecté, rediriger selon son rôle
         if ($this->getUser()) {
             $roles = $this->getUser()->getRoles();
+            $this->addFlash('info', 'Déjà connecté en tant que ' . $this->getUser()->getUserIdentifier());
             
-            if (in_array('ROLE_CANDIDAT', $roles)) {
-                return $this->redirectToRoute('app_candidat_dashboard');
+            if (in_array('ROLE_ADMIN', $roles)) {
+                return $this->redirectToRoute('app_admin_dashboard');
             } elseif (in_array('ROLE_RECRUTEUR', $roles)) {
                 return $this->redirectToRoute('app_recruteur_dashboard');
+            } elseif (in_array('ROLE_CANDIDAT', $roles)) {
+                return $this->redirectToRoute('app_candidat_dashboard');
             }
+            
+            return $this->redirectToRoute('app_accueil');
         }
 
         // Récupérer l'erreur de connexion (s'il y en a une)

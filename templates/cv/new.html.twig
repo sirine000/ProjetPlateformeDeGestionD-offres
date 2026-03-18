@@ -3,75 +3,154 @@
 {% block title %}Créer un nouveau CV{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-center cv-form-container">
-        <div class="cv-container col-12 col-md-8">
-      
-            <h1 class="text-center">Créer un nouveau CV</h1>
-
-            {{ form_start(form, {'attr': {'class': 'cv-form'}}) }}
-            <div class="cv-section p-4 shadow-sm rounded">
-                <h2>Informations personnelles</h2>
-                <div class="row">
-                    <div class="col-md-6">
-                        {{ form_row(form.photoFile, {'label': 'Nouvelle photo (JPG/PNG)', 'attr': {'class': 'form-control'}}) }}
-                        {{ form_row(form.posteRerchercher, {'label': 'Poste recherché', 'attr': {'class': 'form-control'}}) }}
-                        {{ form_row(form.descriptionPoste, {'label': 'Description ...', 'attr': {'class': 'form-control'}}) }}
-                        {{ form_row(form.TypeEmploi, {'label': 'Type d\'emploi', 'attr': {'class': 'form-control'}}) }}
+<div class="main-container">
+    <div class="pd-ltr-20">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="title">
+                        <h4>Création de CV</h4>
                     </div>
-                    <div class="col-md-6">
-                        {{ form_row(form.loisirs, {'label': 'Loisirs', 'attr': {'class': 'form-control'}}) }}
-                        {{ form_row(form.adresse, {'label': 'Adresse', 'attr': {'class': 'form-control'}}) }}
-                        {{ form_row(form.tel, {'label': 'Téléphone', 'attr': {'class': 'form-control'}}) }}
-                        {{ form_row(form.langue, {'label': 'Langue', 'attr': {'class': 'form-control'}}) }}
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{{ path('app_candidat_dashboard') }}">Accueil</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Créer mon CV</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="pd-20 card-box mb-30 shadow-sm border-0">
+            <div class="clearfix mb-20">
+                <h4 class="text-blue h4"><i class="dw dw-user-1 mr-2"></i>Mon Profil Candidat</h4>
+                <p>Complétez ces informations pour créer votre CV en ligne et postuler aux offres.</p>
+            </div>
+            
+            {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': true, 'enctype': 'multipart/form-data'}}) }}
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h5 class="mb-3 text-secondary border-bottom pb-2">Informations Générales</h5>
+                    <div class="form-group">
+                        {{ form_label(form.photoFile, 'Photo de profil', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.photoFile, {'attr': {'class': 'form-control-file'}}) }}
+                        <div class="form-text text-muted font-12"><i class="dw dw-info mr-1"></i>Formats acceptés : JPG, PNG</div>
+                        <div class="form-error invalid-feedback">{{ form_errors(form.photoFile) }}</div>
+                    </div>
+                     <div class="form-group">
+                        {{ form_label(form.posteRerchercher, 'Poste recherché', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.posteRerchercher, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Développeur Web'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.posteRerchercher) }}</div>
+                    </div>
+                    <div class="form-group">
+                        {{ form_label(form.descriptionPoste, 'Phrase d\'accroche (Objectif)', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.descriptionPoste, {'attr': {'class': 'form-control', 'rows': 4, 'placeholder': 'Décrivez brièvement votre profil...'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.descriptionPoste) }}</div>
+                    </div>
+                    <div class="form-group">
+                        {{ form_label(form.TypeEmploi, 'Type d\'emploi souhaité', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.TypeEmploi, {'attr': {'class': 'custom-select form-control'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.TypeEmploi) }}</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <h5 class="mb-3 text-secondary border-bottom pb-2">Coordonnées & Compétences</h5>
+                    
+                    <div class="form-group">
+                        {{ form_label(form.adresse, 'Adresse complète', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.adresse, {'attr': {'class': 'form-control', 'placeholder': 'Ex: tunis '}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.adresse) }}</div>
+                    </div>
+                    <div class="form-group">
+                        {{ form_label(form.tel, 'Téléphone', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.tel, {'attr': {'class': 'form-control', 'placeholder': ''}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.tel) }}</div>
+                    </div>
+                    <div class="form-group">
+                        {{ form_label(form.langue, 'Langues maîtrisées', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.langue, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Français courant, Anglais intermédiaire'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.langue) }}</div>
+                    </div>
+                    <div class="form-group">
+                        {{ form_label(form.loisirs, 'Centres d\'intérêt', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.loisirs, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Ex: Lecture, Sport...'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.loisirs) }}</div>
                     </div>
                 </div>
             </div>
 
-            <div class="cv-section mt-4 p-4 shadow-sm rounded">
-                <h2>Expériences Professionnelles</h2>
-                <div class="experiences" data-prototype="{{ form_widget(form.experiences.vars.prototype)|e('html_attr') }}">
-                    {% for experience in form.experiences %}
-                        <div class="experience p-3 bg-light border-left border-primary mt-3">
-                            {{ form_row(experience.nomEntreprisee, {'label': 'Entreprise', 'attr': {'class': 'form-control'}}) }}
-                            {{ form_row(experience.TitrePoste, {'label': 'Titre du poste', 'attr': {'class': 'form-control'}}) }}
-                            {{ form_row(experience.DateDebut, {'label': 'Date de début', 'attr': {'class': 'form-control'}}) }}
-                            {{ form_row(experience.dateFin, {'label': 'Date de fin', 'attr': {'class': 'form-control', 'placeholder': 'Laisser vide si en cours'}}) }}
-                            <button type="button" class="btn btn-danger btn-sm remove-experience mt-2"><i class="fas fa-trash"></i> Supprimer</button>
-                        </div>
-                    {% endfor %}
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <h5 class="mb-3 text-secondary border-bottom pb-2">Expériences Professionnelles</h5>
+                    <div class="experiences" data-prototype="{{ form_widget(form.experiences.vars.prototype)|e('html_attr') }}">
+                        {% for experience in form.experiences %}
+                            <div class="experience-item p-3 mb-3 border rounded shadow-sm bg-light">
+                                <div class="row">
+                                    <div class="col-md-6">{{ form_row(experience.nomEntreprisee, {'label': 'Entreprise', 'attr': {'class': 'form-control'}}) }}</div>
+                                    <div class="col-md-6">{{ form_row(experience.TitrePoste, {'label': 'Titre du poste', 'attr': {'class': 'form-control'}}) }}</div>
+                                    <div class="col-md-6">{{ form_row(experience.DateDebut, {'label': 'Date de début', 'attr': {'class': 'form-control'}}) }}</div>
+                                    <div class="col-md-6">{{ form_row(experience.dateFin, {'label': 'Date de fin', 'attr': {'class': 'form-control', 'placeholder': 'Laisser vide si en cours'}}) }}</div>
+                                </div>
+                                <div class="text-right">
+                                    <button type="button" class="btn btn-sm btn-outline-danger remove-experience mt-2"><i class="dw dw-delete-3 mr-1"></i> Supprimer</button>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary add-experience mt-2"><i class="dw dw-add mr-1"></i> Ajouter une expérience</button>
                 </div>
-                <button type="button" class="btn btn-success btn-sm add-experience mt-3"><i class="fas fa-plus"></i> Ajouter une expérience</button>
             </div>
 
-            <div class="cv-section mt-4 p-4 shadow-sm rounded">
-                <h2>Formations</h2>
-                <div class="educations" data-prototype="{{ form_widget(form.educations.vars.prototype)|e('html_attr') }}">
-                    {% for education in form.educations %}
-                        <div class="education p-3 bg-light border-left border-primary mt-3">
-                            {{ form_row(education.specialite, {'label': 'Spécialité', 'attr': {'class': 'form-control'}}) }}
-                            {{ form_row(education.ecole, {'label': 'École', 'attr': {'class': 'form-control'}}) }}
-                            {{ form_row(education.dateDebut, {'label': 'Date de début', 'attr': {'class': 'form-control'}}) }}
-                            {{ form_row(education.dateFin, {'label': 'Date de fin', 'attr': {'class': 'form-control'}}) }}
-                            {{ form_row(education.diplome, {'label': 'Diplôme', 'attr': {'class': 'form-control'}}) }}
-                            <button type="button" class="btn btn-danger btn-sm remove-education mt-2"><i class="fas fa-trash"></i> Supprimer</button>
-                        </div>
-                    {% endfor %}
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <h5 class="mb-3 text-secondary border-bottom pb-2">Formations / Éducations</h5>
+                    <div class="educations" data-prototype="{{ form_widget(form.educations.vars.prototype)|e('html_attr') }}">
+                        {% for education in form.educations %}
+                            <div class="education-item p-3 mb-3 border rounded shadow-sm bg-light">
+                                <div class="row">
+                                    <div class="col-md-6">{{ form_row(education.specialite, {'label': 'Spécialité', 'attr': {'class': 'form-control'}}) }}</div>
+                                    <div class="col-md-6">{{ form_row(education.ecole, {'label': 'École', 'attr': {'class': 'form-control'}}) }}</div>
+                                    <div class="col-md-6">{{ form_row(education.dateDebut, {'label': 'Date de début', 'attr': {'class': 'form-control'}}) }}</div>
+                                    <div class="col-md-6">{{ form_row(education.dateFin, {'label': 'Date de fin', 'attr': {'class': 'form-control'}}) }}</div>
+                                    <div class="col-md-12">{{ form_row(education.diplome, {'label': 'Diplôme obtenu', 'attr': {'class': 'form-control'}}) }}</div>
+                                </div>
+                                <div class="text-right">
+                                    <button type="button" class="btn btn-sm btn-outline-danger remove-education mt-2"><i class="dw dw-delete-3 mr-1"></i> Supprimer</button>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary add-education mt-2"><i class="dw dw-add mr-1"></i> Ajouter une formation</button>
                 </div>
-                <button type="button" class="btn btn-success btn-sm add-education mt-3"><i class="fas fa-plus"></i> Ajouter une formation</button>
             </div>
 
-            <div class="mt-4 text-center">
-                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Enregistrer</button>
-                <a href="{{ path('app_cv_index') }}" class="btn btn-secondary ms-2"><i class="fas fa-arrow-left"></i> Retour</a>
+            <div class="form-group mb-0 text-center mt-30 pt-20 border-top">
+                <button type="submit" class="btn btn-primary rounded-pill px-5 py-2 font-18">
+                    <i class="dw dw-checked mr-2"></i> Créer mon CV
+                </button>
+                <a href="{{ path('app_candidat_dashboard') }}" class="btn btn-outline-secondary rounded-pill px-4 py-2 ml-2">
+                    Annuler
+                </a>
             </div>
+
             {{ form_end(form) }}
         </div>
+        
+        <div class="footer-wrap pd-20 mb-20 card-box text-muted">
+            ProLink - Portail Candidat © {{ "now"|date("Y") }}
+        </div>
     </div>
+</div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const experienceContainer = document.querySelector('.experiences');
-            const addExperienceButton = document.querySelector('.add-experience');
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Expériences ---
+        const experienceContainer = document.querySelector('.experiences');
+        const addExperienceButton = document.querySelector('.add-experience');
+        
+        if (addExperienceButton && experienceContainer) {
             addExperienceButton.addEventListener('click', function() {
                 if (experienceContainer.children.length >= 10) {
                     alert('Vous avez atteint la limite de 10 expériences.');
@@ -79,24 +158,31 @@
                 }
                 const prototype = experienceContainer.dataset.prototype;
                 const index = experienceContainer.children.length;
-                const newForm = prototype.replace(/__name__/g, index);
+                let newForm = prototype.replace(/__name__/g, index);
+                
+                // Extraire les divs individuels pour le design
+                newForm = newForm.replace(/<div>/g, '<div class="col-md-6 mb-2">').replace(/<\/div>/g, '</div>');
+                
                 const div = document.createElement('div');
-                div.classList.add('experience', 'p-3', 'bg-light', 'border-left', 'border-primary', 'mt-3', 'added');
-                div.innerHTML = newForm + '<button type="button" class="btn btn-danger btn-sm remove-experience mt-2"><i class="fas fa-trash"></i> Supprimer</button>';
+                div.classList.add('experience-item', 'p-3', 'mb-3', 'border', 'rounded', 'shadow-sm', 'bg-light');
+                div.innerHTML = '<div class="row">' + newForm + '</div><div class="text-right"><button type="button" class="btn btn-sm btn-outline-danger remove-experience mt-2"><i class="dw dw-delete-3 mr-1"></i> Supprimer</button></div>';
                 experienceContainer.appendChild(div);
-                setTimeout(() => div.classList.remove('added'), 1000);
             });
 
             experienceContainer.addEventListener('click', function(e) {
                 if (e.target.classList.contains('remove-experience') || e.target.closest('.remove-experience')) {
                     if (confirm('Voulez-vous vraiment supprimer cette expérience ?')) {
-                        e.target.closest('.experience').remove();
+                        e.target.closest('.experience-item').remove();
                     }
                 }
             });
+        }
 
-            const educationContainer = document.querySelector('.educations');
-            const addEducationButton = document.querySelector('.add-education');
+        // --- Formations ---
+        const educationContainer = document.querySelector('.educations');
+        const addEducationButton = document.querySelector('.add-education');
+        
+        if (addEducationButton && educationContainer) {
             addEducationButton.addEventListener('click', function() {
                 if (educationContainer.children.length >= 10) {
                     alert('Vous avez atteint la limite de 10 formations.');
@@ -104,21 +190,33 @@
                 }
                 const prototype = educationContainer.dataset.prototype;
                 const index = educationContainer.children.length;
-                const newForm = prototype.replace(/__name__/g, index);
+                let newForm = prototype.replace(/__name__/g, index);
+                
+                newForm = newForm.replace(/<div>/g, '<div class="col-md-6 mb-2">').replace(/<\/div>/g, '</div>');
+
                 const div = document.createElement('div');
-                div.classList.add('education', 'p-3', 'bg-light', 'border-left', 'border-primary', 'mt-3', 'added');
-                div.innerHTML = newForm + '<button type="button" class="btn btn-danger btn-sm remove-education mt-2"><i class="fas fa-trash"></i> Supprimer</button>';
+                div.classList.add('education-item', 'p-3', 'mb-3', 'border', 'rounded', 'shadow-sm', 'bg-light');
+                div.innerHTML = '<div class="row">' + newForm + '</div><div class="text-right"><button type="button" class="btn btn-sm btn-outline-danger remove-education mt-2"><i class="dw dw-delete-3 mr-1"></i> Supprimer</button></div>';
                 educationContainer.appendChild(div);
-                setTimeout(() => div.classList.remove('added'), 1000);
             });
 
             educationContainer.addEventListener('click', function(e) {
                 if (e.target.classList.contains('remove-education') || e.target.closest('.remove-education')) {
                     if (confirm('Voulez-vous vraiment supprimer cette formation ?')) {
-                        e.target.closest('.education').remove();
+                        e.target.closest('.education-item').remove();
                     }
                 }
             });
-        });
-    </script>
+        }
+    });
+</script>
+
+<style>
+.breadcrumb { background: transparent; padding: 0; }
+.weight-600 { font-weight: 600; }
+.text-blue { color: #1b00ff; }
+.form-control:focus, .custom-select:focus { border-color: #1b00ff; box-shadow: 0 0 0 0.2rem rgba(27, 0, 255, 0.25); }
+.btn-primary { background-color: #1b00ff; border-color: #1b00ff; }
+.btn-primary:hover { background-color: #1300b3; border-color: #1300b3; }
+</style>
 {% endblock %}

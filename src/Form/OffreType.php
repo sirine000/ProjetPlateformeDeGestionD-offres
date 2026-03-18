@@ -131,14 +131,20 @@ class OffreType extends AbstractType
                     ]),
                 ],
             ])
-            ->add('langue', TextType::class, [
-                'label' => 'Langue',
+            ->add('langue', ChoiceType::class, [
+                'label' => 'Langues requises',
+                'choices' => [
+                    'Français' => 'Français',
+                    'Anglais' => 'Anglais',
+                    'Arabe' => 'Arabe',
+                    'Espagnol' => 'Espagnol',
+                    'Allemand' => 'Allemand',
+                    'Italien' => 'Italien',
+                ],
+                'multiple' => true,
+                'expanded' => true,
                 'constraints' => [
-                    new Assert\NotBlank(['message' => 'Veuillez entrer les langues requises.']),
-                    new Assert\Length([
-                        'max' => 255,
-                        'maxMessage' => 'Les langues ne peuvent pas dépasser {{ limit }} caractères.'
-                    ]),
+                    new Assert\NotBlank(['message' => 'Veuillez sélectionner au moins une langue.']),
                 ],
             ])
             ->add('genre', ChoiceType::class, [
@@ -209,6 +215,16 @@ class OffreType extends AbstractType
     ]);
             
             ;
+
+        $builder->get('langue')
+            ->addModelTransformer(new \Symfony\Component\Form\CallbackTransformer(
+                function ($languesAsString) {
+                    return $languesAsString ? explode(', ', $languesAsString) : [];
+                },
+                function ($languesAsArray) {
+                    return is_array($languesAsArray) ? implode(', ', $languesAsArray) : '';
+                }
+            ));
     }
 
     public function configureOptions(OptionsResolver $resolver): void

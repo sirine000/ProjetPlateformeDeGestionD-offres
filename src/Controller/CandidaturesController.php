@@ -8,6 +8,8 @@ use App\Form\Candidature1Type;
 use App\Repository\CandidatRepository;
 use App\Repository\CandidatureRepository;
 use App\Repository\OffreRepository;
+use App\Repository\CvRepository;
+use App\Repository\MeetingRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -21,11 +23,16 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 #[Route('/Candidature')]
 final class CandidaturesController extends AbstractController
 {
-    #[Route('/candidatures', name: 'app_candidatures_index', methods: ['GET'])]
-    public function index(CandidatureRepository $candidatureRepository): Response
+    #[Route('/', name: 'app_candidatures_index', methods: ['GET'])]
+    public function index(CandidatureRepository $candidatureRepository, CvRepository $cvRepository, MeetingRepository $meetingRepository): Response
     {
+        $user = $this->getUser();
+        $cv = $cvRepository->findOneBy(['candidat' => $user]);
+
         return $this->render('candidatures/index.html.twig', [
-            'candidature' => $candidatureRepository->findAll(),
+            'candidatures_offre' => $candidatureRepository->findBy(['candidat' => $user]),
+            'meetings' => $meetingRepository->findBy(['candidat' => $user]),
+            'cv' => $cv,
         ]);
     }
 
@@ -340,42 +347,25 @@ return $this->file($pdfPath, $pdfFilename, ResponseHeaderBag::DISPOSITION_ATTACH
     }
 
 
-      #[Route('/', name: 'app_mes_candidatures', methods: ['GET'])]
-    public function mesCandidatures(CandidatureRepository $candidatureRepository): Response
+    #[Route('/mes-candidatures', name: 'app_mes_candidatures', methods: ['GET'])]
+    public function mesCandidatures(CandidatureRepository $candidatureRepository, MeetingRepository $meetingRepository): Response
     {
-        // Récupérer l'utilisateur connecté
         $user = $this->getUser();
-        
         if (!$user) {
             return $this->redirectToRoute('app_login');
         }
 
-        // Récupérer uniquement les candidatures de l'utilisateur connecté
         $candidatures = $candidatureRepository->findBy(
             ['candidat' => $user],
             ['dateCandidature' => 'DESC']
         );
 
-        return $this->render('candidatures/CandidatureCandidat.html.twig', [
-            'candidatures' => $candidatures,
-        ]);
-    }
-
-        #[Route('/mes-candidatures', name: 'app_mes_candidatures')]
-  
-    public function mesCandidaturess(CandidatureRepository $candidatureRepository): Response
-    {
-        // Récupérer l'utilisateur connecté
-        $user = $this->getUser();
-        
-        // Récupérer uniquement les candidatures de l'utilisateur connecté
-        $candidatures = $candidatureRepository->findBy(
-            ['candidat' => $user],
-            ['dateCandidature' => 'DESC']
-        );
+        // Récupérer les entretiens pour cet utilisateur
+        $meetings = $meetingRepository->findBy(['candidat' => $user]);
 
         return $this->render('candidatures/CandidatureCandidat.html.twig', [
             'candidatures' => $candidatures,
+            'meetings' => $meetings,
         ]);
     }
 }

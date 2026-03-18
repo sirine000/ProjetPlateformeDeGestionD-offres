@@ -1,0 +1,253 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Dashboard | ProLink Admin{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Vue d'ensemble</h1>
+        <p class="text-muted mb-0">Plateforme ProLink — Statistiques en temps réel</p>
+    </div>
+    <span class="badge bg-primary-soft text-primary px-3 py-2 rounded-pill fw-semibold">
+        <i class="fas fa-sync-alt me-1"></i>{{ "now"|date("d/m/Y H:i") }}
+    </span>
+</div>
+
+{# ============ KPI ROW 1 ============ #}
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1 small fw-semibold text-uppercase">Candidats</p>
+                    <h2 class="mb-0 fw-bold">{{ stats.candidates }}</h2>
+                    <small class="text-success"><i class="fas fa-check-circle me-1"></i>{{ stats.activeCandidats }} actifs</small>
+                </div>
+                <div class="icon-shape bg-primary-soft"><i class="fas fa-user-graduate"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1 small fw-semibold text-uppercase">Recruteurs</p>
+                    <h2 class="mb-0 fw-bold">{{ stats.recruiters }}</h2>
+                    <small class="text-success"><i class="fas fa-check-circle me-1"></i>{{ stats.activeRecruteurs }} actifs</small>
+                </div>
+                <div class="icon-shape bg-success-soft"><i class="fas fa-building"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1 small fw-semibold text-uppercase">Offres En Ligne</p>
+                    <h2 class="mb-0 fw-bold">{{ stats.offers }}</h2>
+                    <small class="text-muted">offres publiées</small>
+                </div>
+                <div class="icon-shape bg-warning-soft"><i class="fas fa-briefcase"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1 small fw-semibold text-uppercase">Candidatures</p>
+                    <h2 class="mb-0 fw-bold">{{ stats.candidatures }}</h2>
+                    <small class="text-warning"><i class="fas fa-clock me-1"></i>{{ candidature_stats['en_attente'] }} en attente</small>
+                </div>
+                <div class="icon-shape bg-info-soft"><i class="fas fa-paper-plane"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ============ CHARTS ROW ============ #}
+<div class="row g-4 mb-4">
+
+    {# Chart 1: Candidature status (Doughnut) #}
+    <div class="col-xl-4 col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white py-3 border-bottom border-light">
+                <h6 class="mb-0 fw-bold"><i class="fas fa-chart-pie me-2 text-primary"></i>Statut des Candidatures</h6>
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center">
+                <canvas id="candidatureChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+
+    {# Chart 2: Offers by contract (Horizontal Bar) #}
+    <div class="col-xl-4 col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white py-3 border-bottom border-light">
+                <h6 class="mb-0 fw-bold"><i class="fas fa-chart-bar me-2 text-success"></i>Offres par Type de Contrat</h6>
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center">
+                <canvas id="contractChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+
+    {# Chart 3: Monthly registrations (Line) #}
+    <div class="col-xl-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white py-3 border-bottom border-light">
+                <h6 class="mb-0 fw-bold"><i class="fas fa-chart-line me-2 text-warning"></i>Inscriptions (6 derniers mois)</h6>
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center">
+                <canvas id="registrationChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ============ TABLE + TOP RECRUITERS ROW ============ #}
+<div class="row g-4">
+    {# Recent offers table #}
+    <div class="col-xl-8">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white py-3 border-bottom border-light">
+                <h6 class="mb-0 fw-bold"><i class="fas fa-list me-2 text-muted"></i>Dernières Offres Publiées</h6>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Offre</th>
+                                <th>Recruteur</th>
+                                <th>Lieu</th>
+                                <th>Contrat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for offre in recent_offers %}
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="fw-bold">{{ offre.nomOffre }}</div>
+                                        <small class="text-muted">{{ offre.nbrePoste }} poste(s)</small>
+                                    </td>
+                                    <td>{{ offre.recruteur.nomEntreprise }}</td>
+                                    <td><i class="fas fa-map-marker-alt text-muted me-1"></i>{{ offre.adresse }}</td>
+                                    <td><span class="badge bg-info-soft text-info rounded-pill">{{ offre.typeContrat }}</span></td>
+                                </tr>
+                            {% else %}
+                                <tr><td colspan="4" class="text-center py-4 text-muted">Aucune offre trouvée</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Top recruiters list #}
+    <div class="col-xl-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white py-3 border-bottom border-light">
+                <h6 class="mb-0 fw-bold"><i class="fas fa-trophy me-2 text-warning"></i>Top Recruteurs</h6>
+            </div>
+            <div class="card-body">
+                {% if top_recruteurs is empty %}
+                    <p class="text-muted text-center mt-4">Aucun recruteur</p>
+                {% endif %}
+                {% for r in top_recruteurs %}
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="icon-shape bg-primary-soft" style="width:36px;height:36px;font-size:0.85rem;">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <div class="fw-semibold small">{{ r.nom_et_prenom }}</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">{{ r.nb_offres }} offres</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+Chart.defaults.plugins.legend.position = 'bottom';
+
+// ---- Chart 1: Candidature status (Doughnut) ----
+new Chart(document.getElementById('candidatureChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['En attente', 'Acceptée', 'Refusée'],
+        datasets: [{
+            data: [
+                {{ candidature_stats['en_attente'] }},
+                {{ candidature_stats['acceptee'] }},
+                {{ candidature_stats['refusée'] }}
+            ],
+            backgroundColor: ['#f59e0b', '#10b981', '#ef4444'],
+            borderWidth: 0,
+            hoverOffset: 8
+        }]
+    },
+    options: {
+        cutout: '70%',
+        plugins: { legend: { position: 'bottom' } }
+    }
+});
+
+// ---- Chart 2: Offers by contract type (Horizontal bar) ----
+new Chart(document.getElementById('contractChart'), {
+    type: 'bar',
+    data: {
+        labels: [{% for r in contract_rows %}'{{ r.type_contrat }}'{% if not loop.last %},{% endif %}{% endfor %}],
+        datasets: [{
+            label: 'Offres',
+            data: [{% for r in contract_rows %}{{ r.total }}{% if not loop.last %},{% endif %}{% endfor %}],
+            backgroundColor: ['#4361ee','#3f37c9','#7c3aed','#db2777','#059669','#d97706'],
+            borderRadius: 8,
+            borderSkipped: false
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: {
+            x: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { display: false } },
+            y: { grid: { display: false } }
+        }
+    }
+});
+
+// ---- Chart 3: Monthly registrations (Line) ----
+new Chart(document.getElementById('registrationChart'), {
+    type: 'line',
+    data: {
+        labels: [{% for r in month_rows %}'{{ r.month }}'{% if not loop.last %},{% endif %}{% endfor %}],
+        datasets: [{
+            label: 'Inscriptions',
+            data: [{% for r in month_rows %}{{ r.total }}{% if not loop.last %},{% endif %}{% endfor %}],
+            borderColor: '#4361ee',
+            backgroundColor: 'rgba(67,97,238,0.1)',
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#4361ee',
+            pointRadius: 5
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#f1f3f9' } },
+            x: { grid: { display: false } }
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -208,6 +208,198 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
         }
+
+        /* Premium Modal Styles */
+        .premium-modal .modal-content {
+            border: none;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .premium-modal .modal-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px 30px;
+            border: none;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .premium-modal .modal-header .btn-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+            transition: all 0.2s ease;
+        }
+
+        .premium-modal .modal-header .btn-close:hover {
+            opacity: 1;
+            transform: rotate(90deg);
+        }
+
+        .premium-modal .company-logo-container {
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+
+        .premium-modal .company-logo-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .premium-modal .modal-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .premium-modal .modal-company-subtitle {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            font-weight: 500;
+            color: #dbeafe;
+        }
+
+        .premium-modal .modal-body {
+            padding: 40px;
+            background-color: #fff;
+        }
+
+        .premium-modal .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .premium-modal .info-card {
+            background: #f8fafc;
+            padding: 15px 10px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .premium-modal .info-card:hover {
+            background: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .premium-modal .info-card i {
+            font-size: 1.4rem;
+            color: #3b82f6;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .premium-modal .info-card .label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .premium-modal .info-card .value {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .premium-modal .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .premium-modal .section-title i {
+            width: 32px;
+            height: 32px;
+            background: #eff6ff;
+            color: #3b82f6;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .premium-modal .content-box {
+            background: #f8fafc;
+            padding: 24px;
+            border-radius: 20px;
+            line-height: 1.8;
+            color: #475569;
+            margin-bottom: 35px;
+            white-space: pre-line;
+            border: 1px solid #f1f5f9;
+        }
+
+        .premium-modal .modal-footer {
+            padding: 25px 40px 35px;
+            border: none;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .premium-modal .btn-secondary {
+            background: #f1f5f9;
+            color: #64748b;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .premium-modal .btn-secondary:hover {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .premium-modal .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border: none;
+            padding: 14px 40px;
+            border-radius: 14px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s;
+        }
+
+        .premium-modal .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.5);
+            filter: brightness(1.1);
+        }
         
         /* ============================== */
         /* FIN DES STYLES AJUSTÉS */
@@ -784,82 +976,113 @@
     </div>
 
     <!-- Modal Bootstrap pour les détails de l'offre -->
-    <div class="modal fade" id="jobModal" tabindex="-1" aria-labelledby="jobModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
+    <!-- PREMIUM JOB MODAL -->
+    <div class="modal fade premium-modal" id="jobModal" tabindex="-1" aria-labelledby="modal-nom" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="jobModalLabel">Détails de l'Offre</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    
+                    <div class="company-logo-container">
+                        <img id="modal-logo" src="" alt="Entreprise Logo">
+                    </div>
+                    
+                    <h2 class="modal-title" id="modal-nom"></h2>
+                    <div class="modal-company-subtitle">
+                        <i class="bi bi-building me-2"></i><span id="modal-entreprise"></span>
+                    </div>
                 </div>
+
                 <div class="modal-body">
-                    <div class="row mb-4">
-                        <div class="col-md-2">
-                            <img id="modal-logo" src="" class="company-logo" alt="Logo entreprise">
+                    <!-- Key Information Grid -->
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <i class="bi bi-briefcase"></i>
+                            <span class="label">Contrat</span>
+                            <span class="value" id="modal-contrat"></span>
                         </div>
-                        <div class="col-md-10">
-                            <h4 id="modal-nom" class="mb-2"></h4>
-                            <h5 id="modal-entreprise" class="text-primary mb-3"></h5>
-                            <div class="d-flex flex-wrap gap-3">
-                                <span class="badge bg-primary" id="modal-type"></span>
-                                <span class="badge bg-success" id="modal-contrat"></span>
-                                <span class="badge bg-info" id="modal-adresse"></span>
-                                <span class="badge bg-warning" id="modal-salaire"></span>
+                        <div class="info-card">
+                            <i class="bi bi-clock"></i>
+                            <span class="label">Type</span>
+                            <span class="value" id="modal-type"></span>
+                        </div>
+                        <div class="info-card">
+                            <i class="bi bi-geo-alt"></i>
+                            <span class="label">Lieu</span>
+                            <span class="value" id="modal-adresse"></span>
+                        </div>
+                        <div class="info-card">
+                            <i class="bi bi-clock"></i>
+                            <span class="label">Expérience</span>
+                            <span class="value" id="modal-experience"></span>
+                        </div>
+                        <div class="info-card">
+                            <i class="bi bi-cash-stack"></i>
+                            <span class="label">Salaire</span>
+                            <span class="value" id="modal-salaire"></span>
+                        </div>
+                        <div class="info-card">
+                            <i class="bi bi-mortarboard"></i>
+                            <span class="label">Études</span>
+                            <span class="value" id="modal-etudes"></span>
+                        </div>
+                        <div class="info-card">
+                            <i class="bi bi-person-check"></i>
+                            <span class="label">Postes</span>
+                            <span class="value" id="modal-postes"></span>
+                        </div>
+                    </div>
+
+                    <!-- Details sections -->
+                    <div class="detail-sections">
+                        <div class="mb-4">
+                            <h5 class="section-title">
+                                <i class="bi bi-text-left"></i> Description du poste
+                            </h5>
+                            <div class="content-box" id="modal-description"></div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h5 class="section-title">
+                                <i class="bi bi-list-check"></i> Profil recherché & Exigences
+                            </h5>
+                            <div class="content-box" id="modal-exigence"></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="section-title">
+                                    <i class="bi bi-translate"></i> Langues
+                                </h5>
+                                <div class="content-box py-2 px-3" id="modal-langue"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="section-title">
+                                    <i class="bi bi-gender-ambiguous"></i> Genre
+                                </h5>
+                                <div class="content-box py-2 px-3" id="modal-genre"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="job-detail-item d-flex">
-                                <span class="job-detail-label">Postes disponibles:</span>
-                                <span class="job-detail-value" id="modal-postes"></span>
-                            </div>
-                            <div class="job-detail-item d-flex">
-                                <span class="job-detail-label">Expérience requise:</span>
-                                <span class="job-detail-value" id="modal-experience"></span>
-                            </div>
-                            <div class="job-detail-item d-flex">
-                                <span class="job-detail-label">Niveau d'études:</span>
-                                <span class="job-detail-value" id="modal-etudes"></span>
-                            </div>
-                            <div class="job-detail-item d-flex">
-                                <span class="job-detail-label">Langue:</span>
-                                <span class="job-detail-value" id="modal-langue"></span>
-                            </div>
+                    <!-- Contact Bar -->
+                    <div class="mt-4 p-3 rounded-4 bg-light border d-flex flex-wrap justify-content-center gap-4">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-telephone text-primary me-2"></i>
+                            <span id="modal-tel" class="fw-semibold"></span>
                         </div>
-                        <div class="col-md-6">
-                            <div class="job-detail-item d-flex">
-                                <span class="job-detail-label">Genre:</span>
-                                <span class="job-detail-value" id="modal-genre"></span>
-                            </div>
-                            <div class="job-detail-item d-flex">
-                                <span class="job-detail-label">Téléphone:</span>
-                                <span class="job-detail-value" id="modal-tel"></span>
-                            </div>
-                            <div class="job-detail-item d-flex">
-                                <span class="job-detail-label">Email:</span>
-                                <span class="job-detail-value" id="modal-email"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="job-detail-item">
-                        <h6 class="job-detail-label">Description du poste:</h6>
-                        <div class="description-box">
-                            <p id="modal-description"></p>
-                        </div>
-                    </div>
-
-                    <div class="job-detail-item">
-                        <h6 class="job-detail-label">Exigences et compétences:</h6>
-                        <div class="description-box">
-                            <p id="modal-exigence"></p>
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-envelope text-primary me-2"></i>
+                            <span id="modal-email" class="fw-semibold"></span>
                         </div>
                     </div>
                 </div>
+
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
-                    <button type="button" class="btn btn-primary" id="postuler-btn">Postuler maintenant</button>
+                    <button type="button" class="btn btn-primary px-5" id="postuler-btn">
+                        <i class="bi bi-send me-2"></i>Postuler maintenant
+                    </button>
                 </div>
             </div>
         </div>
@@ -1442,8 +1665,16 @@ function openApplyModal(button) {
         document.getElementById('modal-description').textContent = offreDescription;
         document.getElementById('modal-exigence').textContent = offreExigence;
         document.getElementById('modal-logo').src = offreLogo;
+        
+        // Stocker l'ID sur le bouton postuler du modal pour une recherche plus fiable
+        document.getElementById('postuler-btn').setAttribute('data-offre-id', button.getAttribute('data-offre-id'));
 
-        document.getElementById('jobModalLabel').textContent = offreNom + ' - ' + offreEntreprise;
+        // On n'utilise plus jobModalLabel car on a modal-nom et modal-entreprise pour plus de clarté
+        // Mais on garde l'ID pour éviter toute erreur JS si référencé ailleurs
+        const label = document.getElementById('jobModalLabel');
+        if (label) {
+            label.textContent = offreNom + ' - ' + offreEntreprise;
+        }
 
         if (jobModal) {
             jobModal.show();
@@ -1467,11 +1698,13 @@ function openApplyModal(button) {
             jobModal.hide();
         }
 
-        const offreNom = document.getElementById('modal-nom').textContent;
-        const applyButton = document.querySelector(`.apply-btn[data-offre-nom="${offreNom}"]`);
+        const offreId = this.getAttribute('data-offre-id');
+        const applyButton = document.querySelector(`.apply-btn[data-offre-id="${offreId}"]`);
 
         if (applyButton) {
             checkCvBeforeApply(applyButton);
+        } else {
+            console.error('Bouton postuler non trouvé pour l\'ID:', offreId);
         }
     });
 });

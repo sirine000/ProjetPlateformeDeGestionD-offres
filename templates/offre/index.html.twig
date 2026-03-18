@@ -1,134 +1,137 @@
 {% extends 'baseRecruteur.html.twig' %}
 
-{% block title %}Mes Offres{% endblock %}
+{% block title %}Mes Offres | ProLink{% endblock %}
 
 {% block body %}
-<div class="container">
-    <div class="d-flex justify-content-between align-items-center mb-5">
-        <div>
-            <h1 class="display-5 fw-bold text-dark mb-2">
-                <i class="bi bi-briefcase-fill me-3 text-primary"></i>Mes Offres
-            </h1>
-            <p class="text-muted fs-5">Gérez et suivez vos offres publiées</p>
-        </div>
-        <a href="{{ path('app_offre_new') }}" class="btn btn-primary btn-lg rounded-pill px-4 py-3 shadow-sm">
-            <i class="bi bi-plus-circle me-2"></i>Nouvelle Offre
-        </a>
-    </div>
-
-    {% if offres is empty %}
-        <div class="text-center py-5 my-5">
-            <div class="empty-state-icon mb-4">
-                <i class="bi bi-briefcase display-1 text-light bg-primary rounded-circle p-5"></i>
+<div class="main-container">
+    <div class="pd-ltr-20">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title">
+                        <h4>Mes Offres</h4>
+                    </div>
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{{ path('app_recruteur_dashboard') }}">Accueil</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Mes Offres</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="col-md-6 col-sm-12 text-right">
+                    <a href="{{ path('app_offre_new') }}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                        <i class="bi bi-plus-circle me-2"></i> Nouvelle Offre
+                    </a>
+                </div>
             </div>
-            <h3 class="text-dark mt-4 mb-3">Aucune offre créée</h3>
-            <p class="text-muted fs-5 mb-4">Commencez par créer votre première offre d'emploi.</p>
-            <a href="{{ path('app_offre_new') }}" class="btn btn-primary btn-lg rounded-pill px-4 py-3">
-                <i class="bi bi-plus-circle me-2"></i>Créer une offre
-            </a>
         </div>
-    {% else %}
-        <div class="row g-4">
-            {% for offre in offres %}
-                <div class="col-xxl-4 col-lg-6 col-md-6">
-                    <div class="card shadow-lg border-0 rounded-4 h-100 offre-card-hover">
-                        <div class="card-header bg-transparent border-0 pt-4 pb-0">
-                            <div class="d-flex justify-content-between align-items-start">
+
+        {% if offres is empty %}
+            <div class="card-box pd-20 height-100-p mb-30 text-center py-5">
+                <div class="empty-state-icon mb-4">
+                    <i class="dw dw-folder-1 display-1 text-light-blue"></i>
+                </div>
+                <h3 class="h4 text-blue mt-4 mb-3">Aucune offre créée</h3>
+                <p class="text-muted fs-5 mb-4">Commencez par créer votre première offre d'emploi pour attirer des talents.</p>
+                <a href="{{ path('app_offre_new') }}" class="btn btn-outline-primary rounded-pill px-4">
+                    <i class="bi bi-plus-circle me-1"></i> Créer ma première offre
+                </a>
+            </div>
+        {% else %}
+            <div class="row clearfix">
+                {% for offre in offres %}
+                    <div class="col-lg-4 col-md-6 col-sm-12 mb-30">
+                        <div class="card-box height-100-p pd-20 shadow-sm border-left-blue">
+                            <div class="d-flex justify-content-between align-items-center mb-10">
+                                <div class="badge badge-pill badge-primary">{{ offre.typeEmploi }}</div>
+                                <div class="dropdown">
+                                    <a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+                                        <i class="dw dw-more"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+                                        <a class="dropdown-item" href="{{ path('app_offre_show', {'id': offre.id}) }}"><i class="dw dw-eye"></i> Voir détails</a>
+                                        <a class="dropdown-item" href="{{ path('app_offre_edit', {'id': offre.id}) }}"><i class="dw dw-edit2"></i> Modifier</a>
+                                        <form method="post" action="{{ path('app_offre_delete', {'id': offre.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?');" style="display:inline-block; width: 100%;">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ offre.id) }}">
+                                            <button class="dropdown-item text-danger border-0 bg-transparent w-100 text-left">
+                                                <i class="dw dw-delete-3"></i> Supprimer
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="offre-header d-flex align-items-center mb-15">
                                 {% if offre.logo and offre.logo != 'null' %}
                                     <img src="{{ asset('Uploads/logos/' ~ offre.logo) }}" 
                                          alt="Logo {{ offre.entreprise }}" 
-                                         class="img-thumbnail rounded-4 me-3" 
-                                         style="width: 80px; height: 80px; object-fit: contain;">
+                                         class="rounded mr-3 shadow-xs" 
+                                         style="width: 50px; height: 50px; object-fit: contain; border: 1px solid #eee;">
                                 {% else %}
-                                    <div class="bg-light rounded-4 d-flex align-items-center justify-content-center me-3" 
-                                         style="width: 80px; height: 80px;">
-                                        <i class="bi bi-building display-6 text-muted"></i>
+                                    <div class="bg-light rounded d-flex align-items-center justify-content-center mr-3" 
+                                         style="width: 50px; height: 50px; border: 1px solid #eee;">
+                                        <i class="dw dw-building text-muted font-20"></i>
                                     </div>
                                 {% endif %}
-                                <span class="badge bg-primary rounded-pill fs-6 px-3 py-2">{{ offre.typeEmploi }}</span>
-                            </div>
-                        </div>
-                        
-                        <div class="card-body pt-4">
-                            <h3 class="card-title fw-bold text-dark mb-3 fs-4">{{ offre.nomOffre }}</h3>
-                            
-                            <div class="d-flex align-items-center mb-3">
-                                <i class="bi bi-building me-2 text-primary fs-5"></i>
-                                <span class="text-dark fw-medium fs-5">{{ offre.entreprise }}</span>
-                            </div>
-                            
-                            <div class="d-flex align-items-center mb-4">
-                                <i class="bi bi-geo-alt me-2 text-primary fs-5"></i>
-                                <span class="text-muted fs-5">{{ offre.adresse }}</span>
-                            </div>
-                            
-                            <div class="bg-light rounded-3 p-3 mb-4">
-                                <div class="row text-center">
-                                    <div class="col-12">
-                                        <div class="text-primary fw-bold fs-4">{{ offre.nbrePoste }}</div>
-                                        <div class="text-muted small">Poste(s) disponible(s)</div>
-                                    </div>
+                                <div class="offre-title-block">
+                                    <h5 class="h5 mb-0 weight-600 text-blue line-clamp-1">{{ offre.nomOffre }}</h5>
+                                    <small class="text-secondary weight-500"><i class="dw dw-apartment mr-1"></i>{{ offre.entreprise }}</small>
                                 </div>
                             </div>
-                        </div>
-                        
-                        <div class="card-footer bg-transparent border-0 pb-4 pt-0">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <small class="text-muted fs-6">
-                                    {{ offre.nbrePoste }} poste(s)
-                                </small>
-                                <div class="btn-group">
-                                    <a href="{{ path('app_offre_show', {'id': offre.id}) }}" 
-                                       class="btn btn-outline-primary rounded-pill px-3 py-2 d-flex align-items-center">
-                                        <i class="bi bi-eye me-2"></i>Voir
-                                    </a>
-                                    <a href="{{ path('app_offre_edit', {'id': offre.id}) }}" 
-                                       class="btn btn-outline-secondary rounded-pill px-3 py-2 d-flex align-items-center">
-                                        <i class="bi bi-pencil me-2"></i>Modifier
-                                    </a>
-                                </div>
+
+                            <div class="offre-meta mb-20">
+                                <p class="mb-1 text-muted"><i class="dw dw-pin mr-2"></i>{{ offre.adresse }}</p>
+                                <p class="mb-0 text-muted"><i class="dw dw-user-1 mr-2"></i><strong>{{ offre.nbrePoste }}</strong> poste{{ offre.nbrePoste > 1 ? 's' : '' }} disponible{{ offre.nbrePoste > 1 ? 's' : '' }}</p>
+                                {% if offre.langue %}
+                                <p class="mb-0 text-muted mt-1"><i class="dw dw-chat3 mr-2"></i>{{ offre.langue }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="offre-footer pt-15 border-top d-flex justify-content-between align-items-center">
+                                <a href="{{ path('app_offre_show', {'id': offre.id}) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                    Gérer les candidatures
+                                </a>
+                                <span class="text-secondary font-12"><i class="dw dw-calendar1 mr-1"></i> Publiée récemment</span>
                             </div>
                         </div>
                     </div>
-                </div>
-            {% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="footer-wrap pd-20 mb-20 card-box">
+            ProLink - Portail Recruteur © {{ "now"|date("Y") }}
         </div>
-    {% endif %}
+    </div>
 </div>
 
 <style>
-.container {
-    margin-top: 80px;
+.border-left-blue {
+    border-left: 5px solid #1b00ff;
 }
-
-.offre-card-hover {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
 }
-
-.offre-card-hover:hover {
+.shadow-xs {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.empty-state-icon i {
+    font-size: 80px;
+    opacity: 0.5;
+}
+.card-box {
+    transition: all 0.3s ease;
+}
+.card-box:hover {
     transform: translateY(-5px);
-    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
 }
-
-.empty-state-icon {
-    animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-
-.card {
-    border: none;
-}
-
-.badge {
-    font-size: 0.85rem;
-}
-
-.btn-group .btn {
-    margin-left: 0.5rem;
+.breadcrumb {
+    background: transparent;
+    padding: 0;
 }
 </style>
 {% endblock %}

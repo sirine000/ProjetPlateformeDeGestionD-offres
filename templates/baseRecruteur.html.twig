@@ -109,8 +109,7 @@
 			<div class="header-search">
 				<form>
 					<div class="form-group mb-0">
-						<i class="dw dw-search2 search-icon"></i>
-						<input type="text" class="form-control search-input" placeholder="rechercher...">
+
 						<div class="dropdown">
 							<a class="dropdown-toggle no-arrow" href="#" role="button" data-toggle="dropdown">
 								<i class="ion-arrow-down-c"></i>
@@ -143,20 +142,10 @@
 				</form>
 			</div>
 		</div>
-		<div class="header-right">
-			<div class="dashboard-setting user-notification">
-				<div class="dropdown">
-					<a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="right-sidebar">
-						<i class="dw dw-settings2"></i>
-					</a>
-				</div>
-			</div>
+	
 			<div class="user-notification">
 				<div class="dropdown">
-					<a class="dropdown-toggle no-arrow" href="#" role="button" data-toggle="dropdown">
-						<i class="icon-copy dw dw-notification"></i>
-						<span class="badge notification-active"></span>
-					</a>
+			
 					<div class="dropdown-menu dropdown-menu-right">
 						<div class="notification-list mx-h-350 customscroll">
 							<ul>
@@ -223,24 +212,15 @@
         </a>
         <div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
             {% if app.user %}
-                {# <a class="dropdown-item" href="{{ path('app_profile') }}">
-                    <i class="dw dw-user1"></i> Mon Profil
+                <a class="dropdown-item" href="{{ path('app_recruteur_dashboard') }}">
+                    <i class="dw dw-home"></i> Tableau de bord
                 </a>
-                <a class="dropdown-item" href="{{ path('app_candidat_dashboard')}}">
-                    <i class="dw dw-home"></i> Mon espace
-                </a>
-                <a class="dropdown-item" href="{{ path('app_mes_candidatures') }}">
-                    <i class="dw dw-file"></i> Mes Candidatures
-                </a>
-                <a class="dropdown-item" href="{{ path('app_settings') }}">
-                    <i class="dw dw-settings2"></i> Paramètres
-                </a> #}
                 <div class="dropdown-divider"></div>
                 <a class="dropdown-item" href="{{ path('app_logout') }}">
                     <i class="dw dw-logout"></i> Déconnexion
                 </a>
             {% else %}
-                {# <a class="dropdown-item" href="{{ path('app_login_admin') }}"> #}
+                <a class="dropdown-item" href="{{ path('app_login') }}">
                     <i class="dw dw-login"></i> Connexion
                 </a>
                 <a class="dropdown-item" href="{{ path('app_register') }}">
@@ -349,8 +329,7 @@
 							<span class="micon dw dw-house-1"></span><span class="mtext">Accueil</span>
 						</a>
 						<ul class="submenu">
-							<li><a href="index.html">Dashboard style 1</a></li>
-							<li><a href="index2.html">Dashboard style 2</a></li>
+							<li><a href="{{ path('app_recruteur_dashboard') }}">Dashboard</a></li>
 						</ul>
 					</li>
 					<li class="dropdown">
@@ -366,37 +345,23 @@
 					</li>
 					<li class="dropdown">
 						<a href="javascript:;" class="dropdown-toggle">
-							<span class="micon dw dw-library"></span><span class="mtext">Candidat</span>
+							<span class="micon dw dw-library"></span><span class="mtext">Calendrier</span>
 						</a>
 						<ul class="submenu">
-							<li><a href="{{path('app_meeting_calendar')}}">Lcalendrier</a></li>
-							<li><a href="datatable.html"></a></li>
+							<li><a href="{{path('app_meeting_calendar')}}">Calendrier</a></li>
+							
 						</ul>
 					</li>
 
 
 
-						<li class="dropdown">
-						<a href="javascript:;" class="dropdown-toggle">
-							<span class="micon dw dw-library"></span><span class="mtext">Paramètres</span>
-						</a>
-						<ul class="submenu">
-							<li><a href="basic-table.html">Mon compte</a></li>
-							<li><a href="datatable.html"></a></li>
-						</ul>
-					</li>
+					
 				</ul>
 			</div>
 		</div>
 	</div>
     
     {% block body %}
-
-	  <div class="container">
-        <h1>Bienvenue, {{ app.user.nomEtPrenom }} !</h1>
-        <p>Vous êtes connecté en tant que Recruteur. Gérez vos offres d'emploi.</p>
-        <a href="{{ path('app_logout') }}" class="btn btn-secondary">Se déconnecter</a>
-    </div>
     {% endblock %}
 
     {% block javascripts %}

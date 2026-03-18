@@ -17,6 +17,6 @@ framework:
     mailer:
         dsn: '%env(MAILER_DSN)%'
         envelope:
-            sender: 'noreply@prolink.tn'
+            sender: 'sirine.meteoui@gmail.com'
         headers:
-            from: 'ProLink <noreply@prolink.tn>'
+            from: 'ProLink <sirine.meteoui@gmail.com>'

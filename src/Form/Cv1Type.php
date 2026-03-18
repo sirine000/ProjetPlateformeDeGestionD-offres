@@ -41,19 +41,20 @@ class Cv1Type extends AbstractType
                 'attr' => ['class' => 'form-control rounded-3', 'rows' => 5],
             ])
             ->add('experiences', CollectionType::class, [
-                'entry_type' => ExperienceType::class, // Assume this exists
+                'entry_type' => ExperienceType::class,
                 'allow_add' => true,
                 'allow_delete' => true,
                 'by_reference' => false,
                 'label' => 'Expériences',
             ])
             ->add('educations', CollectionType::class, [
-                'entry_type' => EducationType::class, // Assume this exists
+                'entry_type' => EducationType::class,
                 'allow_add' => true,
                 'allow_delete' => true,
                 'by_reference' => false,
                 'label' => 'Éducations',
             ])
+
             ->add('langue', TextType::class, [
                 'label' => 'Langues',
                 'attr' => ['class' => 'form-control rounded-3'],
@@ -80,6 +81,7 @@ class Cv1Type extends AbstractType
                 'mapped' => false,
                 'required' => false,
             ]);
+
 
         // Add other fields if present in your Cv entity
     }

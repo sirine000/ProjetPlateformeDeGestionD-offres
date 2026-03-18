@@ -3,468 +3,262 @@
 {% block title %}Créer une Offre d'Emploi{% endblock %}
 
 {% block body %}
-<div class="container my-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-10">
-            <div class="card shadow-sm border-0 rounded-4">
-                <div class="card-body p-5">
-                    <h2 class="form-title text-center mb-5">
-                        <i class="bi bi-briefcase-fill me-2 text-primary"></i>Créer une Offre d'Emploi
-                    </h2>
-
-                    {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': true, 'enctype': 'multipart/form-data', 'id': 'offreForm'}}) }}
-                    
-                    <div class="row g-4">
-                        <!-- Nom Offre -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.nomOffre, 'Nom de l\'offre', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.nomOffre, {'attr': {'class': 'form-control rounded-3', 'placeholder': '', 'required': 'required'}}) }}
-                                <div class="form-text text-muted small">Nom public de l'offre d'emploi</div>
-                                <div class="form-error invalid-feedback">{{ form_errors(form.nomOffre) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Logo -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.logo_file, 'Logo de l\'entreprise', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                <div class="file-upload-wrapper">
-                                    {{ form_widget(form.logo_file, {'attr': {'class': 'file-upload-input', 'onchange': 'previewImage(this)'}}) }}
-                                    <button type="button" class="btn btn-primary rounded-pill px-3 file-upload-button" onclick="document.getElementById('{{ form.logo_file.vars.id }}').click()">
-                                        <i class="bi bi-upload me-1"></i> Parcourir
-                                    </button>
-                                    <span class="file-upload-filename ms-2 text-muted" id="fileName">Aucun fichier choisi</span>
-                                </div>
-                                <div class="form-text text-muted small">Formats acceptés: JPG, PNG, GIF. Taille max: 2MB.</div>
-                                <div class="preview-container mt-3 text-center" id="previewContainer">
-                                    <p class="small text-muted mb-2">Aperçu du logo :</p>
-                                    <img id="imagePreview" src="" alt="Aperçu du logo" class="img-thumbnail shadow-sm rounded-3" style="max-height: 120px; transition: opacity 0.3s ease;">
-                                    <div class="mt-3">
-                                        <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="removeImage()">
-                                            <i class="bi bi-trash me-1"></i> Supprimer
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="form-error invalid-feedback">{{ form_errors(form.logo_file) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Entreprise -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.entreprise, 'Entreprise', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.entreprise, {'attr': {'class': 'form-control rounded-3', 'placeholder': '', 'required': 'required'}}) }}
-                                <div class="form-error invalid-feedback">{{ form_errors(form.entreprise) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Description Entreprise -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.DescripionEntreprise, 'Description de l\'entreprise', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.DescripionEntreprise, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Ex: À propos de votre entreprise', 'rows': 5}}) }}
-                                <div class="form-text text-muted small">Décrivez votre entreprise et sa culture</div>
-                                <div class="form-error invalid-feedback">{{ form_errors(form.DescripionEntreprise) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Adresse -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.adresse, 'Adresse', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.adresse, {'attr': {'class': 'form-control rounded-3', 'placeholder': '', 'required': 'required'}}) }}
-                                <div class="form-error invalid-feedback">{{ form_errors(form.adresse) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Nombre de Postes -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.nbrePoste, 'Nombre de postes', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.nbrePoste, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Ex: 2', 'type': 'number', 'min': '1', 'required': 'required'}}) }}
-                                <div class="form-text text-muted small">Nombre de postes à pourvoir</div>
-                                <div class="form-error invalid-feedback">{{ form_errors(form.nbrePoste) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Type d'Emploi -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.typeEmploi, 'Type d\'emploi', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.typeEmploi, {'attr': {'class': 'form-select rounded-3', 'required': 'required'}}) }}
-                                <div class="form-error invalid-feedback">{{ form_errors(form.typeEmploi) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Expérience -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.experience, 'Expérience', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.experience, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Ex: 2-5 ans', 'required': 'required'}}) }}
-                                <div class="form-text text-muted small">Années d'expérience requise</div>
-                                <div class="form-error invalid-feedback">{{ form_errors(form.experience) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Niveau d'Étude -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.niveauEtude, 'Niveau d\'étude', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.niveauEtude, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Ex: Bac+3', 'required': 'required'}}) }}
-                                <div class="form-error invalid-feedback">{{ form_errors(form.niveauEtude) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Rémunération -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.renumeration, 'Rémunération', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.renumeration, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'dt', 'required': 'required'}}) }}
-                                <div class="form-error invalid-feedback">{{ form_errors(form.renumeration) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Langue -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.langue, 'Langue', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.langue, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Ex: Français, Anglais', 'required': 'required'}}) }}
-                                <div class="form-error invalid-feedback">{{ form_errors(form.langue) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Genre -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.genre, 'Genre', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.genre, {'attr': {'class': 'form-select rounded-3', 'required': 'required'}}) }}
-                                <div class="form-error invalid-feedback">{{ form_errors(form.genre) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Description du Poste -->
-                        <div class="col-12">
-                            <div class="mb-4">
-                                {{ form_label(form.DescriptionPoste, 'Description du poste', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.DescriptionPoste, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Ex: Missions et responsabilités du poste', 'rows': 5, 'required': 'required'}}) }}
-                                <div class="form-text text-muted small">Décrivez les missions et responsabilités du poste</div>
-                                <div class="form-error invalid-feedback">{{ form_errors(form.DescriptionPoste) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Exigences -->
-                        <div class="col-12">
-                            <div class="mb-4">
-                                {{ form_label(form.exigence, 'Exigences', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.exigence, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Ex: Compétences et qualifications requises', 'rows': 5, 'required': 'required'}}) }}
-                                <div class="form-text text-muted small">Listez les compétences et qualifications requises</div>
-                                <div class="form-error invalid-feedback">{{ form_errors(form.exigence) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Type de Contrat -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.typeContrat, 'Type de contrat', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.typeContrat, {'attr': {'class': 'form-select rounded-3', 'required': 'required'}}) }}
-                                <div class="form-error invalid-feedback">{{ form_errors(form.typeContrat) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Téléphone -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.tel, 'Téléphone', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.tel, {'attr': {'class': 'form-control rounded-3', 'placeholder': '', 'type': 'tel',  'required': 'required'}}) }}
-                                <div class="form-text text-muted small"></div>
-                                <div class="form-error invalid-feedback">{{ form_errors(form.tel) }}</div>
-                            </div>
-                        </div>
-
-                        <!-- Email -->
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                {{ form_label(form.email, 'Email', {'label_attr': {'class': 'form-label fw-semibold text-dark'}}) }}
-                                {{ form_widget(form.email, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Ex: contact@entreprise.com', 'type': 'email', 'required': 'required'}}) }}
-                                <div class="form-error invalid-feedback">{{ form_errors(form.email) }}</div>
-                            </div>
-                        </div>
+<div class="main-container">
+    <div class="pd-ltr-20">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title">
+                        <h4>Créer une Offre</h4>
                     </div>
-
-                    <!-- Boutons d'action -->
-                    <div class="d-flex justify-content-center mt-5 pt-4 border-top">
-                        <button type="submit" class="btn btn-primary rounded-pill px-4 me-3" id="submit-button">
-                            <i class="bi bi-check-circle-fill me-2"></i>Enregistrer
-                        </button>
-                        <a href="{{ path('app_offre_index') }}" class="btn btn-outline-secondary rounded-pill px-4">
-                            <i class="bi bi-arrow-left-circle-fill me-2"></i>Retour à la liste
-                        </a>
-                    </div>
-
-                    {{ form_end(form) }}
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{{ path('app_recruteur_dashboard') }}">Accueil</a></li>
+                            <li class="breadcrumb-item"><a href="{{ path('app_offre_index') }}">Mes Offres</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Nouveau</li>
+                        </ol>
+                    </nav>
                 </div>
             </div>
+        </div>
+
+        <div class="pd-20 card-box mb-30">
+            <div class="clearfix mb-20">
+                <div class="pull-left">
+                    <h4 class="text-blue h4">Détails de l'Offre</h4>
+                    <p>Remplissez les informations ci-dessous pour publier votre offre d'emploi.</p>
+                </div>
+            </div>
+            
+            {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': true, 'enctype': 'multipart/form-data', 'id': 'offreForm'}}) }}
+            
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.nomOffre, 'Nom de l\'offre', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.nomOffre, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Développeur PHP Symfony', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.nomOffre) }}</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.logo_file, 'Logo de l\'entreprise', {'label_attr': {'class': 'weight-600'}}) }}
+                        <div class="custom-file">
+                            {{ form_widget(form.logo_file, {'attr': {'class': 'custom-file-input', 'onchange': 'previewImage(this)'}}) }}
+                            <label class="custom-file-label" id="fileNameLabel">Choisir un fichier</label>
+                        </div>
+                        <div id="previewContainer" class="mt-2 text-center" style="display:none;">
+                            <img id="imagePreview" src="" alt="Aperçu" class="img-thumbnail" style="max-height: 100px;">
+                        </div>
+                        <div class="form-error invalid-feedback">{{ form_errors(form.logo_file) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.entreprise, 'Entreprise', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.entreprise, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.entreprise) }}</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.DescripionEntreprise, 'À propos de l\'entreprise', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.DescripionEntreprise, {'attr': {'class': 'form-control', 'rows': 3}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.DescripionEntreprise) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.typeEmploi, 'Type d\'emploi', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.typeEmploi, {'attr': {'class': 'custom-select form-control', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.typeEmploi) }}</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.typeContrat, 'Type de contrat', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.typeContrat, {'attr': {'class': 'custom-select form-control', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.typeContrat) }}</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.nbrePoste, 'Nombre de postes', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.nbrePoste, {'attr': {'class': 'form-control', 'type': 'number', 'min': 1, 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.nbrePoste) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.DescriptionPoste, 'Description du poste', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.DescriptionPoste, {'attr': {'class': 'form-control', 'rows': 5, 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.DescriptionPoste) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.exigence, 'Exigences / Compétences', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.exigence, {'attr': {'class': 'form-control', 'rows': 5, 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.exigence) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.experience, 'Expérience requise', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.experience, {'attr': {'class': 'form-control', 'placeholder': 'Ex: 2-3 ans', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.experience) }}</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.niveauEtude, 'Niveau d\'étude', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.niveauEtude, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.niveauEtude) }}</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.renumeration, 'Rémunération', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.renumeration, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.renumeration) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.adresse, 'Localisation / Adresse', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.adresse, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.adresse) }}</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.langue, 'Langues requises', {'label_attr': {'class': 'weight-600'}}) }}
+                        <div class="row w-100 m-0">
+                            {% for child in form.langue %}
+                                <div class="col-6 mb-2">
+                                    <div class="custom-control custom-checkbox border rounded bg-white p-2">
+                                        {{ form_widget(child, {'attr': {'class': 'custom-control-input'}}) }}
+                                        {{ form_label(child, null, {'label_attr': {'class': 'custom-control-label font-14'}}) }}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="form-error invalid-feedback d-block">{{ form_errors(form.langue) }}</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.genre, 'Genre', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.genre, {'attr': {'class': 'custom-select form-control', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.genre) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row border-top pt-20 mt-20">
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.email, 'Email de contact', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.email, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.email) }}</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        {{ form_label(form.tel, 'Téléphone', {'label_attr': {'class': 'weight-600'}}) }}
+                        {{ form_widget(form.tel, {'attr': {'class': 'form-control', 'required': 'required'}}) }}
+                        <div class="form-error invalid-feedback">{{ form_errors(form.tel) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mb-0 text-center mt-30">
+                <button type="submit" class="btn btn-primary rounded-pill px-5 py-2 font-18" id="submit-button">
+                    <i class="dw dw-checked mr-2"></i> Publier l'offre
+                </button>
+                <a href="{{ path('app_offre_index') }}" class="btn btn-outline-secondary rounded-pill px-4 py-2 ml-2">
+                    Annuler
+                </a>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+
+        <div class="footer-wrap pd-20 mb-20 card-box">
+            ProLink - Portail Recruteur © {{ "now"|date("Y") }}
         </div>
     </div>
 </div>
 
 <style>
-    body {
-        background-color: #f5f7fa;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        color: #1a1a1a;
-    }
-    .container {
-        max-width: 1200px;
-        margin-top: 2rem;
-        margin-bottom: 2rem;
-        background-color: #ffffff;
-        border-radius: 20px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        padding: 2.5rem;
-    }
-    .card {
-        border-radius: 20px;
-        border: none;
-        background-color: #fff;
-        transition: box-shadow 0.3s ease;
-    }
-    .card:hover {
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-    }
-    .form-title {
-        color: #1a1a1a;
-        font-weight: 700;
-        font-size: 1.75rem;
-    }
-    .form-control, .form-select {
-        border-radius: 10px;
-        padding: 12px 15px;
-        border: 1px solid #ced4da;
-        transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .form-control:focus, .form-select:focus {
-        border-color: #007bff;
-        box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.2);
-        outline: none;
-    }
-    .form-control.is-invalid, .form-select.is-invalid {
-        border-color: #dc3545;
-    }
-    .form-label {
-        color: #1a1a1a;
-        font-weight: 600;
-        margin-bottom: 10px;
-    }
-    .form-text {
-        font-size: 0.85rem;
-        color: #6c757d;
-    }
-    .form-error.invalid-feedback {
-        display: none;
-        color: #dc3545;
-        font-size: 0.85rem;
-    }
-    .form-control.is-invalid ~ .form-error.invalid-feedback,
-    .form-select.is-invalid ~ .form-error.invalid-feedback {
-        display: block;
-    }
-    .btn {
-        padding: 10px 20px;
-        font-weight: 500;
-        transition: all 0.3s ease;
-    }
-    .btn-primary {
-        background-color: #007bff;
-        border-color: #007bff;
-    }
-    .btn-primary:hover {
-        background-color: #0056b3;
-        border-color: #0056b3;
-        transform: translateY(-2px);
-    }
-    .btn-outline-secondary {
-        border-color: #6c757d;
-        color: #6c757d;
-    }
-    .btn-outline-secondary:hover {
-        background-color: #6c757d;
+    .custom-file-label::after {
+        content: "Parcourir";
+        background-color: #1b00ff;
         color: #fff;
-        transform: translateY(-2px);
     }
-    .file-upload-wrapper {
-        position: relative;
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
     }
-    .file-upload-input {
-        width: 100%;
-        padding: 12px 15px;
-        border: 1px solid #ced4da;
-        border-radius: 10px;
-        background: #f8f9fa;
-        opacity: 0;
-        position: absolute;
-        z-index: 2;
-        cursor: pointer;
+    .weight-600 {
+        font-weight: 600;
     }
-    .file-upload-button {
-        z-index: 1;
-    }
-    .file-upload-filename {
-        font-style: italic;
-    }
-    .preview-container {
-        opacity: 0;
-        transform: translateY(10px);
-        transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-    .preview-container.show {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    .img-thumbnail:hover {
-        transform: scale(1.05);
-    }
-    .rounded-pill {
-        border-radius: 50rem !important;
-    }
-    @media (max-width: 768px) {
-        .container {
-            padding: 1.5rem;
-        }
-        .card-body {
-            padding: 1.5rem;
-        }
-        .btn {
-            padding: 8px 16px;
-        }
+    .text-blue {
+        color: #1b00ff;
     }
 </style>
 
-<!-- Bootstrap CSS and Icons -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+{# Redundant assets removed as they are provided by baseRecruteur.html.twig #}
 
 <!-- JavaScript pour validation et prévisualisation -->
 <script>
-    function previewImage(input) {
-        const previewContainer = document.getElementById('previewContainer');
-        const imagePreview = document.getElementById('imagePreview');
-        const fileName = document.getElementById('fileName');
-
-        if (input.files && input.files[0]) {
-            const file = input.files[0];
-            fileName.textContent = file.name;
-
-            // Vérifier la taille du fichier (max 2MB)
-            if (file.size > 2 * 1024 * 1024) {
-                alert('Le fichier est trop volumineux. Veuillez choisir un fichier de moins de 2MB.');
-                input.value = '';
-                fileName.textContent = 'Aucun fichier choisi';
-                previewContainer.style.display = 'none';
-                previewContainer.classList.remove('show');
-                return;
-            }
-
-            // Vérifier le type de fichier
-            const validImageTypes = ['image/jpeg', 'image/png', 'image/gif'];
-            if (!validImageTypes.includes(file.type)) {
-                alert('Veuillez sélectionner une image valide (JPG, PNG ou GIF).');
-                input.value = '';
-                fileName.textContent = 'Aucun fichier choisi';
-                previewContainer.style.display = 'none';
-                previewContainer.classList.remove('show');
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                imagePreview.src = e.target.result;
-                previewContainer.style.display = 'block';
-                previewContainer.classList.add('show');
-            };
-            reader.readAsDataURL(file);
-        } else {
-            previewContainer.style.display = 'none';
-            previewContainer.classList.remove('show');
-            fileName.textContent = 'Aucun fichier choisi';
-        }
-    }
-
-    function removeImage() {
-        const input = document.getElementById('{{ form.logo_file.vars.id }}');
-        const fileName = document.getElementById('fileName');
-        const previewContainer = document.getElementById('previewContainer');
-
-        input.value = '';
-        fileName.textContent = 'Aucun fichier choisi';
-        previewContainer.style.display = 'none';
-        previewContainer.classList.remove('show');
-    }
-
     document.addEventListener('DOMContentLoaded', function() {
         const form = document.getElementById('offreForm');
         const submitButton = document.getElementById('submit-button');
 
-        // Afficher l'aperçu si on revient sur la page avec une erreur de validation
-        const fileInput = document.getElementById('{{ form.logo_file.vars.id }}');
-        if (fileInput && fileInput.files.length > 0) {
-            previewImage(fileInput);
-        }
+        // Preview image function
+        window.previewImage = function(input) {
+            const previewContainer = document.getElementById('previewContainer');
+            const imagePreview = document.getElementById('imagePreview');
+            const fileNameLabel = document.getElementById('fileNameLabel');
 
-        // Validation côté client
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    previewContainer.style.display = 'block';
+                    fileNameLabel.textContent = input.files[0].name;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        };
+
+        // Validation client
         form.addEventListener('submit', function(event) {
-            let isValid = true;
-            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
-            const emailInput = document.getElementById('{{ form.email.vars.id }}');
-            const telInput = document.getElementById('{{ form.tel.vars.id }}');
-
-            // Valider les champs requis
-            inputs.forEach(input => {
-                if (!input.value.trim()) {
-                    isValid = false;
-                    input.classList.add('is-invalid');
-                    const errorElement = input.nextElementSibling;
-                    if (errorElement && errorElement.classList.contains('form-error')) {
-                        errorElement.textContent = 'Ce champ est requis.';
-                    }
-                } else {
-                    input.classList.remove('is-invalid');
-                }
-            });
-
-            // Valider le format de l'email
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (emailInput && !emailPattern.test(emailInput.value)) {
-                isValid = false;
-                emailInput.classList.add('is-invalid');
-                emailInput.nextElementSibling.textContent = 'Veuillez entrer un email valide.';
-            } else if (emailInput) {
-                emailInput.classList.remove('is-invalid');
-            }
-
-            // Valider le format du téléphone (+216 suivi de 8 chiffres)
-const telPattern = /^[0-9]{8}$/;
-            if (telInput && !telPattern.test(telInput.value)) {
-                isValid = false;
-                telInput.classList.add('is-invalid');
-                telInput.nextElementSibling.textContent = 'Veuillez entrer un numéro de téléphone valide ( de 8 chiffres).';
-            } else if (telInput) {
-                telInput.classList.remove('is-invalid');
-            }
-
-            if (!isValid) {
+            if (!form.checkValidity()) {
                 event.preventDefault();
-                alert('Veuillez remplir le formulaire.');
-                if (submitButton) {
-                    submitButton.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Enregistrer';
-                    submitButton.disabled = false;
-                }
-            } else if (submitButton) {
-                submitButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Enregistrement...';
-                submitButton.disabled = true;
+                event.stopPropagation();
             }
-        });
+            form.classList.add('was-validated');
+        }, false);
     });
 </script>
 {% endblock %}

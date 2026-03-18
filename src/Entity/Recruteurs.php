@@ -27,6 +27,7 @@ class Recruteurs extends User
 
     public function __construct()
     {
+        parent::__construct();
         $this->offres = new ArrayCollection();
     }
 

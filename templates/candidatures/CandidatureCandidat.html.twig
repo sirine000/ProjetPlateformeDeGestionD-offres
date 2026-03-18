@@ -14,7 +14,7 @@
                 <div class="alert alert-success alert-dismissible fade show">
                     <i class="bi bi-check-circle me-2"></i>
                     {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    <button type="button" class="btn-close" data-dismiss="alert"></button>
                 </div>
             {% endfor %}
 
@@ -30,6 +30,7 @@
                                         <th>Offre</th>
                                         <th>Entreprise</th>
                                         <th>Date candidature</th>
+                                        <th>Entretien</th>
                                         <th>Statut</th>
                                         <th>Réponse recruteur</th>
                                         <th>Actions</th>
@@ -51,6 +52,31 @@
                                             </td>
                                             <td>{{ candidature.dateCandidature|date('d/m/Y H:i') }}</td>
                                             <td>
+                                                {% set meeting = null %}
+                                                {% for m in meetings %}
+                                                    {% if m.offre.id == candidature.offre.id %}
+                                                        {% set meeting = m %}
+                                                    {% endif %}
+                                                {% endfor %}
+
+                                                {% if meeting %}
+                                                    <div class="d-flex flex-column">
+                                                        <span class="badge bg-info text-dark mb-1">
+                                                            <i class="bi bi-calendar-event me-1"></i>
+                                                            {{ meeting.startTime|date('d/m/Y H:i') }}
+                                                        </span>
+                                                        <button type="button" 
+                                                                class="btn btn-sm btn-link p-0 text-start" 
+                                                                data-toggle="modal" 
+                                                                data-target="#meetingModal{{ meeting.id }}">
+                                                            <small>Voir détails</small>
+                                                        </button>
+                                                    </div>
+                                                {% else %}
+                                                    <span class="text-muted small">Aucun entretien</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
                                                 {% if candidature.status == 'en_attente' %}
                                                     <span class="badge bg-warning">En attente</span>
                                                 {% elseif candidature.status == 'acceptee' %}
@@ -64,7 +90,7 @@
                                             <td>
                                                 {% if candidature.reponseRecruteur %}
                                                     <span class="badge bg-info" 
-                                                          data-bs-toggle="tooltip" 
+                                                          data-toggle="tooltip" 
                                                           title="Cliquez pour voir la réponse">
                                                         <i class="bi bi-chat-text me-1"></i>Réponse reçue
                                                     </span>
@@ -79,8 +105,8 @@
                                                     <!-- Bouton pour voir les détails complets -->
                                                     <button type="button" 
                                                             class="btn btn-outline-primary" 
-                                                            data-bs-toggle="modal" 
-                                                            data-bs-target="#detailsModal{{ candidature.id }}"
+                                                            data-toggle="modal" 
+                                                            data-target="#detailsModal{{ candidature.id }}"
                                                             title="Voir les détails">
                                                         <i class="bi bi-eye"></i>
                                                     </button>
@@ -88,8 +114,8 @@
                                                     <!-- Bouton pour voir/modifier la lettre -->
                                                     <button type="button" 
                                                             class="btn btn-outline-secondary" 
-                                                            data-bs-toggle="modal" 
-                                                            data-bs-target="#lettreModal{{ candidature.id }}"
+                                                            data-toggle="modal" 
+                                                            data-target="#lettreModal{{ candidature.id }}"
                                                             title="Lettre de motivation">
                                                         <i class="bi bi-envelope"></i>
                                                     </button>
@@ -173,7 +199,9 @@
                     <i class="bi bi-info-circle me-2"></i>
                     Détails de la candidature
                 </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
             <div class="modal-body">
                 <!-- Informations sur l'offre -->
@@ -210,9 +238,6 @@
                                         {% endif %}
                                     </span>
                                 </p>
-                                {# {% if candidature.dateReponse %}
-                                    <p><strong>Date de réponse :</strong> {{ candidature.dateReponse|date('d/m/Y H:i') }}</p>
-                                {% endif %} #}
                             </div>
                         </div>
                     </div>
@@ -237,12 +262,6 @@
                             <div class="bg-white p-3 rounded border">
                                 {{ candidature.reponseRecruteur|nl2br }}
                             </div>
-                            {# {% if candidature.dateReponse %}
-                                <small class="text-muted mt-2 d-block">
-                                    <i class="bi bi-clock me-1"></i>
-                                    Réponse reçue le : {{ candidature.dateReponse|date('d/m/Y à H:i') }}
-                                </small>
-                            {% endif %} #}
                         </div>
                     </div>
                 </div>
@@ -284,9 +303,63 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
                     <i class="bi bi-x-circle me-1"></i>Fermer
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<!-- Modals pour les entretiens -->
+{% for meeting in meetings %}
+<div class="modal fade" id="meetingModal{{ meeting.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-dark">
+                <h5 class="modal-title">
+                    <i class="bi bi-calendar-check me-2"></i>
+                    Détails de l'entretien
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="fw-bold">Sujet :</label>
+                    <p>{{ meeting.title }}</p>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <label class="fw-bold">Début :</label>
+                        <p>{{ meeting.startTime|date('d/m/Y H:i') }}</p>
+                    </div>
+                    <div class="col-6">
+                        <label class="fw-bold">Fin :</label>
+                        <p>{{ meeting.endTime|date('d/m/Y H:i') }}</p>
+                    </div>
+                </div>
+                {% if meeting.description %}
+                <div class="mb-3">
+                    <label class="fw-bold">Description :</label>
+                    <div class="bg-light p-2 rounded border">
+                        {{ meeting.description|nl2br }}
+                    </div>
+                </div>
+                {% endif %}
+                {% if meeting.meetingLink %}
+                <div class="mb-0">
+                    <label class="fw-bold d-block">Lien de la réunion :</label>
+                    <a href="{{ meeting.meetingLink }}" target="_blank" class="btn btn-outline-primary btn-sm mt-1">
+                        <i class="bi bi-camera-video me-1"></i>Rejoindre la réunion
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
             </div>
         </div>
     </div>
@@ -303,7 +376,9 @@
                     <i class="bi bi-envelope me-2"></i>
                     Lettre de motivation - {{ candidature.offre.nomOffre }}
                 </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
             <div class="modal-body">
                 <div class="mb-3">
@@ -319,7 +394,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
                     <i class="bi bi-x-circle me-1"></i>Fermer
                 </button>
             </div>
@@ -368,11 +443,10 @@
 <!-- JavaScript -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialiser les tooltips
-    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-    const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-        return new bootstrap.Tooltip(tooltipTriggerEl);
-    });
+    // Initialiser les tooltips (Bootstrap 4 format if needed, but let's stick to standard JS or jQuery)
+    if (window.jQuery) {
+        $('[data-toggle="tooltip"]').tooltip();
+    }
 
     // Auto-resize des textareas en lecture seule
     const textareas = document.querySelectorAll('textarea[readonly]');
@@ -385,13 +459,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const tableRows = document.querySelectorAll('tbody tr');
     tableRows.forEach(row => {
         row.addEventListener('click', function(e) {
-            // Ne pas déclencher si on clique sur un bouton
+            // Ne pas déclencher si on clique sur un bouton ou un lien
             if (!e.target.closest('button') && !e.target.closest('a')) {
-                const candidatureId = this.querySelector('td:first-child').textContent;
-                const modal = document.getElementById('detailsModal' + this.querySelector('button').getAttribute('data-bs-target').split('detailsModal')[1]);
-                if (modal) {
-                    const bsModal = new bootstrap.Modal(modal);
-                    bsModal.show();
+                // Trouver le bouton Eye (détails) dans cette ligne
+                const eyeBtn = this.querySelector('button[data-target^="#detailsModal"]');
+                if (eyeBtn && window.jQuery) {
+                    const modalId = eyeBtn.getAttribute('data-target');
+                    $(modalId).modal('show');
                 }
             }
         });

@@ -1,6 +1,12 @@
 {% extends 'baseCandidat.html.twig' %}
 
-{% block title %}Mon CV - {{ cv.posteRerchercher }}{% endblock %}
+{% block title %}
+    {% if cv %}
+        Mon CV - {{ cv.posteRerchercher }}
+    {% else %}
+        Mes Candidatures
+    {% endif %}
+{% endblock %}
 
 {% block body %}
 <div class="container-fluid offre-detail-container">
@@ -11,8 +17,8 @@
                 <div class="col-12">
                     <nav aria-label="breadcrumb" class="mb-3">
                         <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="{{ path('app_mon_cv') }}" class="text-decoration-none">Mon CV</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Détails du CV</li>
+                            <li class="breadcrumb-item"><a href="{{ path('app_accueil') }}" class="text-decoration-none">Accueil</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Mes candidatures</li>
                         </ol>
                     </nav>
                 </div>
@@ -21,8 +27,28 @@
 
         <div class="row justify-content-center">
             <div class="col-12">
-                <!-- Affichage du CV complet -->
-                <div class="card shadow-lg border-0">
+                {% if not cv %}
+                    <div class="alert alert-warning shadow-sm border-0 p-4 mb-5">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <i class="bi bi-exclamation-triangle-fill display-4 me-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h4 class="alert-heading fw-bold">CV non trouvé !</h4>
+                                <p class="mb-0">Vous n'avez pas encore créé votre CV. Pour postuler aux offres et voir vos candidatures détaillées, nous vous recommandons de créer votre CV dès maintenant.</p>
+                            </div>
+                            <div class="ms-auto">
+                                <a href="{{ path('app_cv_new') }}" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-plus-circle me-2"></i>Créer mon CV
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- Affichage du CV (si présent) -->
+                {% if cv %}
+                <div class="card shadow-lg border-0 mb-5">
                     <div class="card-header bg-primary text-white py-3">
                         <div class="d-flex justify-content-between align-items-center">
                             <h3 class="h4 mb-0">
@@ -237,9 +263,10 @@
                         </div>
                     </div>
                 </div>
+                {% endif %}
 
                 <!-- Section : Mes candidatures -->
-                {# <div class="card shadow-lg border-0 mt-4">
+                <div class="card shadow-lg border-0 mt-4">
                     <div class="card-header bg-warning text-dark py-3">
                         <h3 class="h4 mb-0 d-flex align-items-center">
                             <i class="bi bi-people-fill me-2"></i>
@@ -256,6 +283,7 @@
                                             <th scope="col">#</th>
                                             <th scope="col">Offre</th>
                                             <th scope="col">Date candidature</th>
+                                            <th scope="col">Entretien</th>
                                             <th scope="col">Statut</th>
                                             <th scope="col">Lettre de motivation</th>
                                         </tr>
@@ -265,12 +293,37 @@
                                             <tr>
                                                 <td>{{ loop.index }}</td>
                                                 <td>
-                                                    <strong>{{ candidature.offre.titre ?? 'Offre sans titre' }}</strong>
+                                                    <strong>{{ candidature.offre.nomOffre ?? 'Offre sans titre' }}</strong>
                                                 </td>
                                                 <td>
                                                     <small class="text-muted">{{ candidature.dateCandidature|date('d/m/Y') }}</small>
                                                     <br>
                                                     <small>{{ candidature.dateCandidature|date('H:i') }}</small>
+                                                </td>
+                                                <td>
+                                                    {% set meeting = null %}
+                                                    {% for m in meetings %}
+                                                        {% if m.offre.id == candidature.offre.id %}
+                                                            {% set meeting = m %}
+                                                        {% endif %}
+                                                    {% endfor %}
+
+                                                    {% if meeting %}
+                                                        <div class="d-flex flex-column">
+                                                            <span class="badge bg-info text-dark mb-1">
+                                                                <i class="bi bi-calendar-event me-1"></i>
+                                                                {{ meeting.startTime|date('d/m/Y H:i') }}
+                                                            </span>
+                                                            <button type="button" 
+                                                                    class="btn btn-sm btn-link p-0 text-start" 
+                                                                    data-toggle="modal" 
+                                                                    data-target="#meetingModal{{ meeting.id }}">
+                                                                <small>Voir détails</small>
+                                                            </button>
+                                                        </div>
+                                                    {% else %}
+                                                        <span class="text-muted small">Aucun entretien</span>
+                                                    {% endif %}
                                                 </td>
                                                 <td>
                                                     {% set status_class = {
@@ -293,8 +346,8 @@
                                                 <td>
                                                     {% if candidature.lettreDeMotivation %}
                                                         <button type="button" class="btn btn-sm btn-outline-info" 
-                                                                data-bs-toggle="modal" 
-                                                                data-bs-target="#lettreModal{{ candidature.id }}">
+                                                                data-toggle="modal" 
+                                                                data-target="#lettreModal{{ candidature.id }}">
                                                             <i class="bi bi-envelope"></i> Voir
                                                         </button>
                                                     {% else %}
@@ -318,26 +371,6 @@
             </div>
         </div>
     </div>
-</div> #}
-
-
-
-
-{# Debug section - À RETIRER EN PRODUCTION #}
-<div class="alert alert-info mb-4">
-    <h5><i class="bi bi-bug me-2"></i>Debug Info</h5>
-    <ul class="mb-0">
-        <li><strong>Variable 'candidatures_offre' définie :</strong> {{ candidatures_offre is defined ? '✅ Oui' : '❌ Non' }}</li>
-        {% if candidatures_offre is defined %}
-            <li><strong>Type :</strong> {{ candidatures_offre is iterable ? 'Iterable (Array/Collection)' : 'Autre type' }}</li>
-            <li><strong>Nombre d'éléments :</strong> {{ candidatures_offre|length }}</li>
-            {% if candidatures_offre|length > 0 %}
-                <li><strong>Premier candidat :</strong> {{ candidatures_offre|first.candidat.nomEtPrenom ?? 'Nom non disponible' }}</li>
-            {% endif %}
-        {% endif %}
-        <li><strong>Offre ID :</strong> {{ offre.id ?? 'Non définie' }}</li>
-        <li><strong>Nom de l'offre :</strong> {{ offre.nomOffre ?? 'Non définie' }}</li>
-    </ul>
 </div>
 
 <!-- Modals pour les lettres de motivation -->
@@ -351,23 +384,79 @@
                         <i class="bi bi-envelope me-2"></i>
                         Lettre de motivation
                     </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <strong>Offre :</strong> {{ candidature.offre.titre ?? 'Non spécifiée' }}
+                        <strong>Offre :</strong> {{ candidature.offre.nomOffre ?? 'Non spécifiée' }}
                     </div>
                     <div class="border p-3 bg-light rounded">
                         {{ candidature.lettreDeMotivation|nl2br }}
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
                 </div>
             </div>
         </div>
     </div>
     {% endif %}
+{% endfor %}
+
+<!-- Modals pour les entretiens -->
+{% for meeting in meetings %}
+<div class="modal fade" id="meetingModal{{ meeting.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-dark">
+                <h5 class="modal-title">
+                    <i class="bi bi-calendar-check me-2"></i>
+                    Détails de l'entretien
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="fw-bold">Sujet :</label>
+                    <p>{{ meeting.title }}</p>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <label class="fw-bold">Début :</label>
+                        <p>{{ meeting.startTime|date('d/m/Y H:i') }}</p>
+                    </div>
+                    <div class="col-6">
+                        <label class="fw-bold">Fin :</label>
+                        <p>{{ meeting.endTime|date('d/m/Y H:i') }}</p>
+                    </div>
+                </div>
+                {% if meeting.description %}
+                <div class="mb-3">
+                    <label class="fw-bold">Description :</label>
+                    <div class="bg-light p-2 rounded border">
+                        {{ meeting.description|nl2br }}
+                    </div>
+                </div>
+                {% endif %}
+                {% if meeting.meetingLink %}
+                <div class="mb-0">
+                    <label class="fw-bold d-block">Lien de la réunion :</label>
+                    <a href="{{ meeting.meetingLink }}" target="_blank" class="btn btn-outline-primary btn-sm mt-1">
+                        <i class="bi bi-camera-video me-1"></i>Rejoindre la réunion
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endfor %}
 
 <!-- Styles CSS -->

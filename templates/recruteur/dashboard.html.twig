@@ -1,0 +1,164 @@
+{% extends 'baseRecruteur.html.twig' %}
+
+{% block title %}Dashboard | ProLink Recruteur{% endblock %}
+
+{% block body %}
+<div class="main-container">
+    <div class="pd-ltr-20">
+        <div class="card-box pd-20 height-100-p mb-30">
+            <div class="row align-items-center">
+                <div class="col-md-4">
+                    <img src="{{ asset('vendors/images/banner-img.png') }}" alt="">
+                </div>
+                <div class="col-md-8">
+                    <h4 class="font-20 weight-500 mb-10 text-capitalize">
+                        Bienvenue, <div class="weight-600 font-30 text-blue">{{ app.user.nomEtPrenom }}!</div>
+                    </h4>
+                    <p class="font-18 max-width-600">Gérez vos offres et suivez vos candidatures en temps réel depuis votre tableau de bord ProLink.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xl-3 col-lg-3 col-md-6 mb-30">
+                <div class="card-box height-100-p widget-style1">
+                    <div class="d-flex flex-wrap align-items-center">
+                        <div class="progress-data">
+                            <div id="chart-offres"></div>
+                        </div>
+                        <div class="widget-data">
+                            <div class="h4 mb-0">{{ total_offres }}</div>
+                            <div class="weight-600 font-14">Offres publiées</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-md-6 mb-30">
+                <div class="card-box height-100-p widget-style1">
+                    <div class="d-flex flex-wrap align-items-center">
+                        <div class="progress-data">
+                            <div id="chart-candidatures"></div>
+                        </div>
+                        <div class="widget-data">
+                            <div class="h4 mb-0">{{ total_candidatures }}</div>
+                            <div class="weight-600 font-14">Postulations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-md-6 mb-30">
+                <div class="card-box height-100-p widget-style1">
+                    <div class="d-flex flex-wrap align-items-center ps-3">
+                        <div class="text-warning me-3">
+                            <i class="icon-copy dw dw-time-1" style="font-size: 40px;"></i>
+                        </div>
+                        <div class="widget-data">
+                            <div class="h4 mb-0 text-warning">{{ en_attente }}</div>
+                            <div class="weight-600 font-14">En attente</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-md-6 mb-30">
+                <div class="card-box height-100-p widget-style1">
+                    <div class="d-flex flex-wrap align-items-center ps-3">
+                        <div class="text-success me-3">
+                            <i class="icon-copy dw dw-checked" style="font-size: 40px;"></i>
+                        </div>
+                        <div class="widget-data">
+                            <div class="h4 mb-0 text-success">{{ status_data['acceptee'] }}</div>
+                            <div class="weight-600 font-14">Acceptées</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xl-8 mb-30">
+                <div class="card-box height-100-p pd-20">
+                    <h2 class="h4 mb-20 text-blue">Activités des Candidatures</h2>
+                    <div id="chart-evolution"></div>
+                </div>
+            </div>
+            <div class="col-xl-4 mb-30">
+                <div class="card-box height-100-p pd-20">
+                    <h2 class="h4 mb-20 text-blue">État des Candidatures</h2>
+                    <div id="chart-status"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xl-12 mb-30">
+                <div class="card-box height-100-p pd-20">
+                    <h2 class="h4 mb-20 text-blue">Dernières Candidatures</h2>
+                    <table class="table nowrap">
+                        <thead>
+                            <tr>
+                                <th>Candidat</th>
+                                <th>Offre</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for c in recent_candidatures %}
+                            <tr>
+                                <td>{{ c.nom_et_prenom }}</td>
+                                <td>{{ c.nom_offre }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if c.status == 'en_attente' %}badge-warning
+                                        {% elseif c.status == 'acceptee' %}badge-success
+                                        {% else %}badge-danger{% endif %} badge-pill">
+                                        {{ c.status }}
+                                    </span>
+                                </td>
+                                <td>{{ c.date_candidature|date('d/m') }}</td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="4" class="text-center">Aucune candidature récente</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-wrap pd-20 mb-20 card-box">
+            ProLink - Portail Recruteur © {{ "now"|date("Y") }}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // --- Evolution des candidatures (Line) ---
+        var optionsEvolution = {
+            series: [{
+                name: "Candidatures",
+                data: [{% for r in monthly_rows %}{{ r.total }}{% if not loop.last %},{% endif %}{% endfor %}]
+            }],
+            chart: { height: 350, type: 'line', toolbar: { show: false } },
+            stroke: { width: 4, curve: 'smooth' },
+            xaxis: {
+                categories: [{% for r in monthly_rows %}'{{ r.month }}'{% if not loop.last %},{% endif %}{% endfor %}]
+            },
+            colors: ['#1b00ff']
+        };
+        new ApexCharts(document.querySelector("#chart-evolution"), optionsEvolution).render();
+
+        // --- Status des candidatures (Donut) ---
+        var optionsStatus = {
+            series: [{{ status_data['en_attente'] }}, {{ status_data['acceptee'] }}, {{ status_data['refusée'] }}],
+            labels: ['En attente', 'Acceptées', 'Refusées'],
+            chart: { type: 'donut', height: 350 },
+            colors: ['#f59e0b', '#10b981', '#ef4444'],
+            legend: { position: 'bottom' }
+        };
+        new ApexCharts(document.querySelector("#chart-status"), optionsStatus).render();
+    </script>
+{% endblock %}
